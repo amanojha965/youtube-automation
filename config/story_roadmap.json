@@ -1,0 +1,318 @@
+{
+  "universe_name": "Sanatana Dharma 365-Episode Cinematic Anthology",
+  "total_planned_episodes": 365,
+  "sagas": [
+    {
+      "saga_id": "ramayana",
+      "series_name": "Ramayana",
+      "source_scripture": "Valmiki Ramayana (Public Domain Sanskrit Epic)",
+      "episode_range": [1, 120],
+      "chapters": [
+        {
+          "start_ep": 1,
+          "end_ep": 20,
+          "arc": "Bala Kanda",
+          "mood_profile": "devotional",
+          "featured_characters": ["King Dasharatha", "Shri Ram", "Lakshmana", "Rishi Vishwamitra", "Mata Sita", "Ravana"],
+          "beats": [
+            "Ayodhya splendor, King Dasharatha's Putrakameshti Yajna & Agni Dev's divine payas",
+            "Birth of Shri Ram, Bharata, Lakshmana, and Shatrughna; childhood Bal Leelas",
+            "Rishi Vishwamitra arrives; Tataka Vadha, Siddhashrama defense, Subahu defeat",
+            "Ahalya Uddhara; journey to Mithila; King Janaka's Shiva Dhanush challenge",
+            "Shri Ram lifts and breaks Pinaka bow; Sita Swayamvara, Parashurama encounter, Royal Wedding"
+          ]
+        },
+        {
+          "start_ep": 21,
+          "end_ep": 42,
+          "arc": "Ayodhya Kanda",
+          "mood_profile": "calm",
+          "featured_characters": ["Shri Ram", "Mata Sita", "Lakshmana", "King Dasharatha"],
+          "beats": [
+            "Coronation preparations; Manthara poisons Kaikeyi's mind; two fateful boons",
+            "Shri Ram accepts 14-year exile calmly; Sita and Lakshmana insist on accompanying him",
+            "Departure from weeping Ayodhya; Nishada Raj Guha hospitality; crossing the Ganga",
+            "King Dasharatha's tragic passing; Bharata rejects the throne and meets Ram at Chitrakoot",
+            "Bharata-Milap and placing Shri Ram's Padukas on Nandigram throne"
+          ]
+        },
+        {
+          "start_ep": 43,
+          "end_ep": 64,
+          "arc": "Aranya Kanda",
+          "mood_profile": "intense",
+          "featured_characters": ["Shri Ram", "Mata Sita", "Lakshmana", "Ravana"],
+          "beats": [
+            "Dandakaranya forest; meeting Agastya Muni and receiving divine Vaishnava bow",
+            "Peaceful Panchavati hut; Shurpanakha encounter and Khara-Dushana battle",
+            "Ravana plots with Maricha; golden deer illusion lures Shri Ram and Lakshmana",
+            "Abduction of Mata Sita; brave Jatayu fights Ravana in the sky and sacrifices his life",
+            "Grief-stricken search; meeting Kabandha and pure-hearted Shabari's sweet berries"
+          ]
+        },
+        {
+          "start_ep": 65,
+          "end_ep": 80,
+          "arc": "Kishkindha Kanda",
+          "mood_profile": "devotional",
+          "featured_characters": ["Shri Ram", "Lakshmana", "Hanuman"],
+          "beats": [
+            "Meeting Shri Hanuman in disguise on Rishyamooka mountain; alliance with Sugriva",
+            "Shri Ram tests his strength through seven sala trees; Vali-Sugriva duel",
+            "Monsoon wait at Prasravana mountain; Lakshmana reminds Sugriva of his vow",
+            "Vanara search legions dispatched in four directions; Sampati reveals Lanka across ocean",
+            "Jambavan awakens Hanuman's forgotten cosmic strength at the southern shore"
+          ]
+        },
+        {
+          "start_ep": 81,
+          "end_ep": 96,
+          "arc": "Sundara Kanda",
+          "mood_profile": "intense",
+          "featured_characters": ["Hanuman", "Mata Sita", "Ravana", "Shri Ram"],
+          "beats": [
+            "Hanuman's cosmic leap across the ocean; overcoming Mainaka, Surasa, and Simhika",
+            "Entering golden Lanka; Lankini defeat; searching palace for Mata Sita",
+            "Ashoka Vatika; Ravana threatens Sita; Hanuman delivers Shri Ram's signet ring",
+            "Destroying Ashoka Vatika; Akshayakumara defeated; Brahmastra capture by Indrajit",
+            "Hanuman's tail set ablaze; Lanka Dahan; returning with Chudamani jewel"
+          ]
+        },
+        {
+          "start_ep": 97,
+          "end_ep": 112,
+          "arc": "Yuddha Kanda",
+          "mood_profile": "intense",
+          "featured_characters": ["Shri Ram", "Lakshmana", "Hanuman", "Ravana", "Mata Sita"],
+          "beats": [
+            "Vibhishana seeks Shri Ram's refuge; Samudra prayer and Nala-Neela building Ram Setu",
+            "Angada's peace embassy; epic siege of Lanka; Kumbhakarna's awakening and fall",
+            "Lakshmana struck by Shakti; Hanuman lifts Dronagiri mountain with Sanjeevani herb",
+            "Indrajit's Nikumbhila defeat by Lakshmana; Agastya reveals Aditya Hridayam to Shri Ram",
+            "Final chariot duel of Shri Ram and Ravana; Brahmastra victory; Vibhishana crowned; return on Pushpaka"
+          ]
+        },
+        {
+          "start_ep": 113,
+          "end_ep": 120,
+          "arc": "Uttara Kanda",
+          "mood_profile": "calm",
+          "featured_characters": ["Shri Ram", "Mata Sita", "Lakshmana", "Hanuman"],
+          "beats": [
+            "Glorious Rajyabhisheka and golden age of Ram Rajya dharma",
+            "Valmiki Ashram sanctuary; birth and Gurukul training of brave twins Lava and Kusha",
+            "Ashvamedha Yajna; Lava and Kusha recite Valmiki Ramayana in Ayodhya court",
+            "Eternal dharma message and Shri Ram's serene return to the Sarayu and Vaikuntha"
+          ]
+        }
+      ]
+    },
+    {
+      "saga_id": "mahabharata",
+      "series_name": "Mahabharata",
+      "source_scripture": "Vyasa Mahabharata (Public Domain Sanskrit Epic)",
+      "episode_range": [121, 270],
+      "chapters": [
+        {
+          "start_ep": 121,
+          "end_ep": 145,
+          "arc": "Adi Parva",
+          "mood_profile": "intense",
+          "featured_characters": ["Bhishma", "Arjuna", "Karna", "Draupadi", "Shri Krishna"],
+          "beats": [
+            "Ganga and Shantanu; Devavrata's Bhishma Pratigya; Hastinapura lineage",
+            "Birth of Pandavas and Kauravas; Gurukul rivalry under Guru Dronacharya; Ekalavya",
+            "Rangabhoomi tournament: Arjuna vs Karna; Duryodhana crowns Karna King of Anga",
+            "Varanavata Lakshagriha wax palace escape; Bhima defeats Hidimba & Bakasura",
+            "Arjuna pierces rotating fish eye at Draupadi Swayamvara; building magnificent Indraprastha"
+          ]
+        },
+        {
+          "start_ep": 146,
+          "end_ep": 162,
+          "arc": "Sabha Parva",
+          "mood_profile": "intense",
+          "featured_characters": ["Shri Krishna", "Arjuna", "Draupadi", "Karna", "Bhishma"],
+          "beats": [
+            "Maya Danava's illusion palace; Jarasandha duel; grand Rajasuya Yajna",
+            "Shishupala crosses 100 insults and meets Shri Krishna's Sudarshana Chakra",
+            "Duryodhana's envy; Shakuni's rigged game of dice; Yudhishthira loses everything",
+            "Draupadi's courtroom challenge to dharma; Shri Krishna's infinite Vastra-harana grace",
+            "Second dice match seals 12 years of forest exile and 1 year incognito"
+          ]
+        },
+        {
+          "start_ep": 163,
+          "end_ep": 185,
+          "arc": "Vana & Virata Parvas",
+          "mood_profile": "calm",
+          "featured_characters": ["Arjuna", "Shri Krishna", "Draupadi", "Karna"],
+          "beats": [
+            "Kamyaka forest; Shri Krishna visits; Arjuna's Himalayas penance & Kirata Shiva duel",
+            "Bhima meets elder brother Hanuman; Durvasa Muni's Akshaya Patra test saved by Krishna",
+            "Yaksha Prashna philosophical dialogue saving the Pandavas; Indra's test of Karna's Kavacha",
+            "Virata kingdom incognito disguise; Kichaka's end; Arjuna as Brihannala defends Virata cows"
+          ]
+        },
+        {
+          "start_ep": 186,
+          "end_ep": 205,
+          "arc": "Udyoga Parva",
+          "mood_profile": "intense",
+          "featured_characters": ["Shri Krishna", "Arjuna", "Karna", "Bhishma", "Draupadi"],
+          "beats": [
+            "Arjuna and Duryodhana choose between Narayani Sena and unarmed Shri Krishna",
+            "Shri Krishna's Shanti Doot mission requesting just five villages for peace",
+            "Duryodhana attempts to capture Krishna; blinding Vishwaroopa in Hastinapura court",
+            "Krishna reveals Karna's birth secret; Kunti's emotional plea to Karna; armies march to Kurukshetra"
+          ]
+        },
+        {
+          "start_ep": 206,
+          "end_ep": 232,
+          "arc": "Bhishma Parva & Bhagavad Gita",
+          "mood_profile": "devotional",
+          "featured_characters": ["Shri Krishna", "Arjuna", "Bhishma"],
+          "beats": [
+            "Conches blow on Kurukshetra; Arjuna's Gandiva slips seeing elders and gurus",
+            "Bhagavad Gita: Atman immortality, Nishkama Karma Yoga, and Samatvam wisdom",
+            "Grand cosmic Vishwaroopa Darshana revealed to Arjuna on the battlefield",
+            "First 10 days of war; Bhishma's unstoppable wrath; Krishna lifts chariot wheel",
+            "Shikhandi stands before Bhishma; Pitamaha falls onto an immortal bed of arrows"
+          ]
+        },
+        {
+          "start_ep": 233,
+          "end_ep": 254,
+          "arc": "Drona, Karna & Shalya Parvas",
+          "mood_profile": "intense",
+          "featured_characters": ["Arjuna", "Karna", "Shri Krishna", "Draupadi"],
+          "beats": [
+            "Day 13: Teenage Abhimanyu breaches the Chakravyuha and falls fighting seven warriors",
+            "Arjuna's fiery vow; Krishna hides the sun momentarily; Jayadratha falls before sunset",
+            "Night battle of Day 14; Ghatotkacha forces Karna to spend Vasavi Shakti; Drona's end",
+            "Day 17: Karna vs Arjuna cosmic chariot clash; Karna's cursed wheel sinks and Anjalika strikes",
+            "Day 18: Bhima vs Duryodhana final mace duel at Dvaipayana lake"
+          ]
+        },
+        {
+          "start_ep": 255,
+          "end_ep": 270,
+          "arc": "Sauptika to Svargarohanika Parvas",
+          "mood_profile": "calm",
+          "featured_characters": ["Shri Krishna", "Arjuna", "Bhishma", "Draupadi"],
+          "beats": [
+            "Ashwatthama's nocturnal raid and Brahmastra curse; Krishna shields Parikshit in womb",
+            "Bhishma's immortal Vishnu Sahasranama and Rajadharma teachings from arrow bed",
+            "Yudhishthira's Ashvamedha Yajna; Krishna departs for Dwaraka and completes earthly Leela",
+            "Pandavas' final Mahaprasthana ascent up the Himalayas and Dharma's final fidelity test"
+          ]
+        }
+      ]
+    },
+    {
+      "saga_id": "dashavatara_vishnu",
+      "series_name": "Dashavatara & Vishnu Purana",
+      "source_scripture": "Vishnu Purana & Srimad Bhagavatam (Public Domain Texts)",
+      "episode_range": [271, 330],
+      "chapters": [
+        {
+          "start_ep": 271,
+          "end_ep": 280,
+          "arc": "Matsya & Kurma Avatars",
+          "mood_profile": "devotional",
+          "featured_characters": ["Shri Krishna"],
+          "beats": [
+            "Tiny golden fish in King Satyavrata's hands grows to cosmic scale; rescuing Vedas in Pralaya",
+            "Devas and Asuras churn the cosmic Milk Ocean using Mount Mandara and Vasuki",
+            "Lord Vishnu takes Kurma tortoise form to anchor Mandara; Dhanvantari & Mohini distribute Amrita"
+          ]
+        },
+        {
+          "start_ep": 281,
+          "end_ep": 290,
+          "arc": "Varaha & Narasimha Avatars",
+          "mood_profile": "intense",
+          "featured_characters": ["Narasimha"],
+          "beats": [
+            "Hiranyaksha drags Earth into cosmic waters; Varaha lifts Bhudevi on luminous tusks",
+            "Boy devotee Prahlada refuses to bow to tyrant Hiranyakashipu; surviving poison, fire, and cliffs",
+            "Twilight at the palace threshold: Lord Narasimha bursts from the stone pillar to protect Prahlada"
+          ]
+        },
+        {
+          "start_ep": 291,
+          "end_ep": 300,
+          "arc": "Vamana & Parashurama Avatars",
+          "mood_profile": "devotional",
+          "featured_characters": ["Shri Ram"],
+          "beats": [
+            "Generous Asura king Bali's grand yajna; tiny radiant Vamana asks only three paces of land",
+            "Trivikrama expands across earth and heavens; Bali humbly offers his own head for the third step",
+            "Sage-warrior Parashurama upholds dharmic balance across kingdoms before passing the mantle to Ram"
+          ]
+        },
+        {
+          "start_ep": 301,
+          "end_ep": 322,
+          "arc": "Shri Krishna Leelas",
+          "mood_profile": "devotional",
+          "featured_characters": ["Shri Krishna"],
+          "beats": [
+            "Stormy Midnight in Mathura prison; Vasudeva carries infant Krishna across surging Yamuna to Gokul",
+            "Makhan-Chor childhood wonders, Putana liberation, and Mother Yashoda seeing the cosmos in Krishna's mouth",
+            "Taming venomous Kaliya atop his hoods; lifting Govardhan Parvata for seven days on one finger",
+            "Autumn Rasa Leela flute magic; freeing Mathura from Kansa; Dwaraka golden city & Sudama's Poha"
+          ]
+        },
+        {
+          "start_ep": 323,
+          "end_ep": 330,
+          "arc": "Buddha & Kalki Prophecy",
+          "mood_profile": "calm",
+          "featured_characters": ["Shri Krishna"],
+          "beats": [
+            "Compassionate awakening spreading non-violence and inner truth across the world",
+            "Sacred Puranic prophecy of the end of Kali Yuga and the white-steed Kalki Avatar ushering Satya Yuga"
+          ]
+        }
+      ]
+    },
+    {
+      "saga_id": "shiva_devi",
+      "series_name": "Shiva Purana & Devi Mahatmyam",
+      "source_scripture": "Shiva Purana & Markandeya Purana / Devi Mahatmyam (Public Domain Texts)",
+      "episode_range": [331, 365],
+      "chapters": [
+        {
+          "start_ep": 331,
+          "end_ep": 348,
+          "arc": "Shiva Purana",
+          "mood_profile": "devotional",
+          "featured_characters": ["Shiva", "Maa Parvati", "Ganesha", "Kartikeya"],
+          "beats": [
+            "Infinite blazing Jyotirlinga pillar of light settling the cosmic debate of Brahma and Vishnu",
+            "Devi Sati's devotion and Daksha Yajna sacrifice; Shiva's fierce grief and cosmic stillness",
+            "Goddess Parvati's Himalayan tapasya; Kamadeva's test; grand celestial Shiva-Parvati wedding",
+            "Lord Shiva consumes deadly Halahala poison to become Neelakantha; Tripurasura single-arrow victory",
+            "Birth of brave Kartikeya and wise Ganesha; wisdom race around parents; the 12 sacred Jyotirlingas"
+          ]
+        },
+        {
+          "start_ep": 349,
+          "end_ep": 365,
+          "arc": "Devi Mahatmyam",
+          "mood_profile": "intense",
+          "featured_characters": ["Devi Durga", "Shiva"],
+          "beats": [
+            "Brahma invokes Yoganidra Devi to awaken Vishnu against Madhu and Kaitabha",
+            "Devas combine their radiant Tejas to manifest ten-armed Maa Durga riding a fierce lion",
+            "Epic Mahishasura Mardini battle ending the shape-shifting tyranny of Mahishasura",
+            "Fierce Maa Kali emerges from Durga's brow to vanquish Chanda, Munda, and Raktabija",
+            "Final victory over Shumbha-Nishumbha and cosmic peace of Devi Aparadhakshamapana"
+          ]
+        }
+      ]
+    }
+  ]
+}

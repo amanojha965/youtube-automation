@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+client_secrets.json
+client_secret*.json
+*client_secret*.json
+*credentials*.json
+token*.json
+*.pem
+*.key
+
+# Generated episode outputs & temp media
+output/
+*.mp4
+*.mp3
+*.wav
+*.srt
+
+# Optional local large BGM audio files (keep README)
+assets/bgm/*.mp3
+assets/bgm/*.wav
+assets/bgm/*.m4a
+!assets/bgm/README.md
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

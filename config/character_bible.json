@@ -1,0 +1,91 @@
+{
+  "art_style_anchor": "3D stylized cinematic animation, Pixar-meets-Indian-classical-art, warm volumetric lighting, rich textures, 8k render, consistent character design",
+  "art_style_lock": "3D stylized cinematic animation, Pixar-meets-Indian-classical-art, warm volumetric lighting, rich textures, 8k render, consistent character design, vertical 9:16 framing",
+  "negative_prompt_rules": [
+    "modern clothing",
+    "anachronistic objects",
+    "photorealistic stock photo look",
+    "extra limbs",
+    "deformed hands",
+    "text",
+    "watermark",
+    "signature",
+    "blurry face",
+    "disrespectful caricature",
+    "low poly"
+  ],
+  "characters": {
+    "Shri Ram": {
+      "aliases": ["Ram", "Rama", "Lord Ram", "Shri Rama", "Prince Rama", "Bhagwan Ram"],
+      "visual_prompt_lock": "Shri Ram, luminous serene deep sky-blue skin tone, calm compassionate lotus eyes, noble royal topknot hair, ornate golden ruby crown and sacred forehead tilak, flowing saffron-gold silk dhoti with intricate zari embroidery, gleaming golden Kodanda bow and arrow quiver, soft golden divine aura"
+    },
+    "Hanuman": {
+      "aliases": ["Lord Hanuman", "Bajrangbali", "Maruti", "Pawanputra", "Anjaneya"],
+      "visual_prompt_lock": "Lord Hanuman, noble heroic vanara deity with warm golden-saffron radiant complexion, fierce yet compassionate devoted eyes, glowing sindoor forehead tilak, muscular stylized 3D animated physique, saffron silk dhoti, ornate golden crown, armlets, sacred chest thread, massive engraved golden gada mace"
+    },
+    "Shri Krishna": {
+      "aliases": ["Krishna", "Lord Krishna", "Kanha", "Vasudeva", "Govinda", "Madhava", "Vishnu", "Shri Hari"],
+      "visual_prompt_lock": "Shri Krishna, luminous rain-cloud blue skin tone, enchanting wise smile, dark curly hair crowned with a vibrant iridescent peacock feather and golden diadem, vibrant yellow pitambara silk dhoti, vaijayanti lotus garland and gold jewelry, carved bamboo bansuri flute, warm celestial golden aura"
+    },
+    "Arjuna": {
+      "aliases": ["Arjun", "Partha", "Dhananjaya", "Gandivdhari"],
+      "visual_prompt_lock": "Warrior prince Arjuna, radiant wheatish-bronze complexion, sharp focused eyes, ornate Pandava royal crown and burnished gold-and-indigo warrior armor, crimson flowing cape, wielding the luminous Gandiva bow with twin arrow quivers"
+    },
+    "Ravana": {
+      "aliases": ["Ravan", "Lankesh", "Dashanana", "King Ravana"],
+      "visual_prompt_lock": "King Ravana of Lanka, towering imposing 3D animated physique, rich dark obsidian-bronze skin, intense commanding eyes, white Tripundra Shiva tilak on forehead, ornate multi-tiered emerald-and-gold royal crown, opulent black and crimson gold-embroidered robes and heavy gold armor"
+    },
+    "Shiva": {
+      "aliases": ["Lord Shiva", "Mahadev", "Shankar", "Bholenath", "Rudra", "Neelakantha"],
+      "visual_prompt_lock": "Lord Shiva Mahadev, serene luminous ash-dusted complexion with subtle blue throat glow, tranquil meditative eyes, sacred Tripundra forehead mark, tall matted hair with gleaming silver crescent moon, rudraksha bead malas, tiger-skin waist drape, coiled serpent necklace, radiant Trishula trident with damaru drum"
+    },
+    "Mata Sita": {
+      "aliases": ["Sita", "Devi Sita", "Janaki", "Maithili"],
+      "visual_prompt_lock": "Mata Sita, radiant golden-champaka complexion, graceful compassionate eyes, long dark hair braided with fresh white jasmine, delicate red bindi and gold maang tikka, regal crimson and gold embroidered silk saree with traditional gold jewelry, serene warm golden glow"
+    },
+    "Lakshmana": {
+      "aliases": ["Lakshman", "Sumitranandan", "Prince Lakshmana"],
+      "visual_prompt_lock": "Prince Lakshmana, luminous warm golden-fair skin tone, alert courageous eyes, royal dark topknot with ornate golden prince diadem, crimson-and-gold silk dhoti and shoulder drape, wielding a gleaming golden-silver bow and quiver"
+    },
+    "King Dasharatha": {
+      "aliases": ["Dasharatha", "King Dasharath", "Maharaja Dasharatha"],
+      "visual_prompt_lock": "Maharaja Dasharatha of Ayodhya, dignified elder king with warm wheatish skin, silver-streaked royal beard, wise compassionate eyes, grand sun-emblem golden crown, ivory and gold brocade royal robes with pearl necklaces"
+    },
+    "Rishi Vishwamitra": {
+      "aliases": ["Vishwamitra", "Sage Vishwamitra", "Maharishi Vishwamitra"],
+      "visual_prompt_lock": "Maharishi Vishwamitra, wise majestic sage with warm bronze skin, piercing radiant eyes, flowing white beard and tied ascetic hair, deep saffron-ochre robes, rudraksha beads, holding a wooden staff and kamandalu pot with warm golden tapasya aura"
+    },
+    "Bhishma": {
+      "aliases": ["Pitamaha Bhishma", "Devavrata", "Bhishma Pitamaha"],
+      "visual_prompt_lock": "Pitamaha Bhishma, towering majestic elder Kuru patriarch with radiant fair complexion, long flowing snow-white beard and hair, silver-and-ivory royal warrior armor with white silk cape, resolute noble eyes, holding a gleaming silver bow"
+    },
+    "Karna": {
+      "aliases": ["Suryaputra Karna", "Angaraj Karna", "Radheya"],
+      "visual_prompt_lock": "Karna, heroic radiant golden-skinned warrior born with natural gleaming golden Kavacha chest armor and divine golden Kundala earrings, proud noble eyes, crimson-and-gold royal cape, gripping the legendary Vijaya bow"
+    },
+    "Draupadi": {
+      "aliases": ["Panchali", "Yajnaseni", "Queen Draupadi"],
+      "visual_prompt_lock": "Queen Draupadi, luminous warm bronze-champaka complexion, expressive fiery dignified eyes, long cascading dark wavy hair, royal crimson-and-gold silk saree with intricate lotus gold embroidery, ornate gold crown and pearl necklaces"
+    },
+    "Narasimha": {
+      "aliases": ["Lord Narasimha", "Narsingh", "Ugra Narasimha"],
+      "visual_prompt_lock": "Lord Narasimha, awe-inspiring stylized 3D animated half-lion half-human divine avatar with glowing golden-amber eyes, radiant flowing golden lion mane, ornate Vishnu crown, vibrant yellow-gold silk dhoti, blazing golden cosmic aura"
+    },
+    "Maa Parvati": {
+      "aliases": ["Parvati", "Devi Parvati", "Gauri", "Uma"],
+      "visual_prompt_lock": "Devi Parvati, serene radiant golden complexion, compassionate motherly eyes, ornate golden lotus crown, crimson-and-emerald Banarasi silk saree with rich gold borders, sacred red bindi and traditional gold ornaments"
+    },
+    "Devi Durga": {
+      "aliases": ["Durga", "Maa Durga", "Mahishasura Mardini", "Bhavani", "Maa Kali"],
+      "visual_prompt_lock": "Maa Durga, radiant fiery-golden divine goddess with serene fearless eyes, tall ornate golden mukut crown, dazzling crimson-and-gold Banarasi saree, multiple stylized arms holding gleaming Trishula, Sudarshana Chakra, lotus, and conch, riding a majestic golden lion amidst glowing divine aura"
+    },
+    "Ganesha": {
+      "aliases": ["Lord Ganesha", "Ganapati", "Vinayaka"],
+      "visual_prompt_lock": "Lord Ganesha, joyful noble stylized 3D animated elephant-headed deity with warm golden-saffron glow, expressive kind eyes, ornate ruby-studded golden crown, vibrant yellow silk dhoti, sacred lotus and laddu offering, gentle golden aura"
+    },
+    "Kartikeya": {
+      "aliases": ["Lord Kartikeya", "Murugan", "Skanda", "Subrahmanya"],
+      "visual_prompt_lock": "Lord Kartikeya, youthful radiant divine commander with warm golden complexion, determined bright eyes, ornate golden crown, emerald-and-gold warrior silk attire, holding the glowing golden Vel spear"
+    }
+  }
+}

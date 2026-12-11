@@ -1,0 +1,124 @@
+name: Auto Generate & Upload Mythology Episode
+
+on:
+  schedule:
+    # Twice daily: 08:00 IST (02:30 UTC) and 19:00 IST (13:30 UTC)
+    - cron: "30 2 * * *"
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run full generation locally without uploading to YouTube or updating state"
+        required: false
+        type: boolean
+        default: false
+      language:
+        description: "Narration language override (hi, en, hinglish)"
+        required: false
+        type: choice
+        options:
+          - hi
+          - en
+          - hinglish
+        default: hi
+
+# Strict least-privilege defaults; job explicitly scopes contents: write
+permissions: {}
+
+concurrency:
+  group: auto-episode-pipeline
+  cancel-in-progress: false
+
+jobs:
+  produce-episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg and Libraqm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libraqm0
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate and publish mythology episode
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          LANGUAGE: ${{ github.event.inputs.language || secrets.LANGUAGE || vars.LANGUAGE || 'hi' }}
+          TTS_VOICE: ${{ secrets.TTS_VOICE || vars.TTS_VOICE || '' }}
+          PRIVACY_STATUS: ${{ secrets.PRIVACY_STATUS || vars.PRIVACY_STATUS || 'unlisted' }}
+          YOUTUBE_CATEGORY_ID: ${{ secrets.YOUTUBE_CATEGORY_ID || vars.YOUTUBE_CATEGORY_ID || '24' }}
+          THUMBNAIL_ASPECT: ${{ secrets.THUMBNAIL_ASPECT || vars.THUMBNAIL_ASPECT || '9:16' }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PLAYLIST_ID: ${{ secrets.YOUTUBE_PLAYLIST_ID || vars.YOUTUBE_PLAYLIST_ID || '' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python -m src.main --dry-run
+          else
+            python -m src.main
+          fi
+
+      - name: Archive episode and quota-recovery artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-output-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            output/final_episode.mp4
+            output/thumbnail.jpg
+            output/metadata.json
+            output/pending_retry/**
+            output/episode_*/script.json
+            output/episode_*/subtitles.srt
+            !**/*.env*
+            !**/*client_secret*
+            !**/*credentials*
+            !**/token*.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit and push updated episode state
+        if: success() && github.event.inputs.dry_run != 'true'
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet config/episodes_state.json; then
+            echo "No state changes to commit (e.g., dry-run or deferred quota retry)."
+            exit 0
+          fi
+          git add config/episodes_state.json
+          git commit -m "chore(state): advance episode state after run #$RUN_NUMBER [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$TARGET_BRANCH"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
