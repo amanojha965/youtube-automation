@@ -1,10 +1,10 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 4,
-  "total_episodes_published": 3,
-  "last_episode_summary": "Queens Kausalya, Kaikeyi, and Sumitra consume Agni Dev's payas. On Chaitra Navami, Shri Ram takes birth in Ayodhya, filling the cosmos with divine joy.",
-  "last_cliffhanger": "क्या नन्हे राम का सामना जल्द ही भयानक राक्षसों से होने वाला था?",
+  "next_episode_number": 5,
+  "total_episodes_published": 4,
+  "last_episode_summary": "Ayodhya celebrates the birth of the four princes with unmatched splendor. Maharishi Vashistha names the eldest prince 'Ram', as deep divine bonds form among the brothers while shadows of evil loom afar.",
+  "last_cliffhanger": "क्या जंगल से कोई राक्षस अयोध्या पर हमला करने वाला था?",
   "story_memory_summary": [
     {
       "episode_number": 1,
@@ -23,6 +23,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "Queens Kausalya, Kaikeyi, and Sumitra consume Agni Dev's payas. On Chaitra Navami, Shri Ram takes birth in Ayodhya, filling the cosmos with divine joy."
+    },
+    {
+      "episode_number": 4,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Ayodhya celebrates the birth of the four princes with unmatched splendor. Maharishi Vashistha names the eldest prince 'Ram', as deep divine bonds form among the brothers while shadows of evil loom afar."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -53,6 +59,15 @@
       "summary": "Queens Kausalya, Kaikeyi, and Sumitra consume Agni Dev's payas. On Chaitra Navami, Shri Ram takes birth in Ayodhya, filling the cosmos with divine joy.",
       "cliffhanger": "क्या नन्हे राम का सामना जल्द ही भयानक राक्षसों से होने वाला था?",
       "video_id": "LikOA3iFHlQ"
+    },
+    {
+      "episode_number": 4,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "श्री राम का नामकरण और भयानक खतरा! 😱 | Ep 4 #Shorts",
+      "summary": "Ayodhya celebrates the birth of the four princes with unmatched splendor. Maharishi Vashistha names the eldest prince 'Ram', as deep divine bonds form among the brothers while shadows of evil loom afar.",
+      "cliffhanger": "क्या जंगल से कोई राक्षस अयोध्या पर हमला करने वाला था?",
+      "video_id": "q8MI2LcFFuQ"
     }
   ]
 }
