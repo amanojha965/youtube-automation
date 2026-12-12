@@ -22,8 +22,8 @@ DEFAULT_CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 DEFAULT_FALLBACK_MODELS = [
     "gemini-3.5-flash",
     "gemini-3.5-flash-lite",
-    "gemini-3.8-flash",
     "gemini-2.5-flash",
+    "gemini-2.0-flash",
 ]
 
 DEFAULT_ART_STYLE_ANCHOR = (
@@ -793,8 +793,18 @@ def generate_episode_script(
                 safe_err = redact_secrets(exc)
                 logger.warning("Gemini (%s) attempt %d failed: %s", model_name, attempt, safe_err)
                 msg = safe_err.lower()
-                if "404" in msg or "not_found" in msg or "no longer available" in msg:
-                    logger.info("Model %s unavailable; falling back to next Gemini model.", model_name)
+                if (
+                    "404" in msg
+                    or "not_found" in msg
+                    or "no longer available" in msg
+                    or "429" in msg
+                    or "quota" in msg
+                    or "resource_exhausted" in msg
+                ):
+                    logger.info(
+                        "Model %s unavailable or quota-limited; falling back to next Gemini model.",
+                        model_name,
+                    )
                     break
                 if "getaddrinfo" in msg or "nameresolutionerror" in msg:
                     break

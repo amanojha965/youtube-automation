@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import platform
 import subprocess
 from pathlib import Path
 
@@ -39,15 +40,40 @@ CAMERA_CHOREOGRAPHY_CYCLE = [
 
 
 def _resolve_subtitle_font(fonts_dir: Path) -> tuple[str, str | None]:
-    """Resolve bundled OFL Noto font family and relative/POSIX fontsdir for libass."""
+    """Resolve bundled OFL Noto font family or safe Linux/Windows system fallback."""
     explicit = os.getenv("SUBTITLE_FONT", "").strip()
     lang = os.getenv("LANGUAGE", "hi").strip().lower()
-    default_family = "Noto Sans Devanagari" if lang in ("hi", "hindi") else "Noto Sans"
-    font_name = explicit or default_family
+    is_hi = lang in ("hi", "hindi")
+    is_windows = platform.system().lower() == "windows"
 
-    if fonts_dir.is_dir():
-        return font_name, fonts_dir.resolve().as_posix()
-    return font_name, None
+    bundled_deva = (fonts_dir / "NotoSansDevanagari-Bold.ttf").is_file()
+    bundled_latin = (fonts_dir / "NotoSans-Bold.ttf").is_file()
+    if fonts_dir.is_dir() and ((is_hi and bundled_deva) or (not is_hi and bundled_latin)):
+        default_family = "Noto Sans Devanagari" if is_hi else "Noto Sans"
+        return explicit or default_family, fonts_dir.resolve().as_posix()
+
+    if is_windows:
+        fallback_family = "Nirmala UI" if is_hi else "Arial"
+    else:
+        fallback_family = "Noto Sans Devanagari" if is_hi else "DejaVu Sans"
+    return explicit or fallback_family, None
+
+
+def _validate_media_inputs(
+    image_paths: list[Path],
+    scene_audios: list[SceneAudioResult],
+) -> None:
+    """Verify every scene image and audio clip exists and is non-empty before FFmpeg."""
+    for idx, img_path in enumerate(image_paths, start=1):
+        if not img_path.is_file() or img_path.stat().st_size <= 0:
+            raise FileNotFoundError(
+                f"Missing or empty scene {idx} image file before FFmpeg: {img_path}"
+            )
+    for item in scene_audios:
+        if not item.audio_path.is_file() or item.audio_path.stat().st_size <= 0:
+            raise FileNotFoundError(
+                f"Missing or empty scene {item.scene_id} audio file before FFmpeg: {item.audio_path}"
+            )
 
 
 def _choreograph_motions(script: EpisodeScript) -> list[str]:
@@ -233,6 +259,7 @@ def compose_episode_video(
             f"{len(script.scenes)} / {len(image_paths)} / {len(scene_audios)}"
         )
 
+    _validate_media_inputs(image_paths, scene_audios)
     ffmpeg_bin = resolve_ffmpeg_binary()
     raw_fade = max(float(os.getenv("SCENE_CROSSFADE_SEC", "0.13")), 0.0)
     # Cap crossfade <= 0.133s (4 frames) so 0.15s inter-scene padding never overlaps speech
@@ -309,9 +336,9 @@ def compose_episode_video(
         v_chain_label = "vconcat"
 
     # 2. Burn centered lower-third subtitles using bundled SIL OFL fonts
-    font_name, _ = _resolve_subtitle_font(BUNDLED_FONTS_DIR)
+    font_name, fonts_dir_str = _resolve_subtitle_font(BUNDLED_FONTS_DIR)
     srt_rel = srt_path.name
-    fonts_opt = _format_fontsdir_option(BUNDLED_FONTS_DIR, work_dir)
+    fonts_opt = _format_fontsdir_option(Path(fonts_dir_str), work_dir) if fonts_dir_str else ""
 
     force_style = (
         f"FontName={font_name},"

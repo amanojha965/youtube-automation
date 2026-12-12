@@ -352,12 +352,18 @@ async def _generate_episode_audio_async(
             last_error = None
         else:
             last_error = None
-            attempts = 2 if dry_run else max_retries
+            attempts = max_retries
+            fallback_voice = (
+                "hi-IN-SwaraNeural"
+                if voice.startswith("hi-")
+                else ("en-IN-NeerjaNeural" if voice.startswith("en-") else voice)
+            )
             for attempt in range(1, attempts + 1):
+                active_voice = fallback_voice if (attempt == attempts and fallback_voice != voice) else voice
                 try:
                     word_events = await _synthesize_scene_edge_tts(
                         text=scene.narration_text,
-                        voice=voice,
+                        voice=active_voice,
                         rate=rate,
                         out_path=mp3_path,
                     )
@@ -366,8 +372,9 @@ async def _generate_episode_audio_async(
                 except Exception as exc:
                     last_error = exc
                     logger.warning(
-                        "Scene %d Edge-TTS attempt %d/%d failed: %s",
+                        "Scene %d Edge-TTS (%s) attempt %d/%d failed: %s",
                         scene.scene_id,
+                        active_voice,
                         attempt,
                         attempts,
                         redact_secrets(exc),
@@ -380,17 +387,19 @@ async def _generate_episode_audio_async(
                         await asyncio.sleep((2 ** attempt) + random.uniform(0.2, 1.3))
 
         if last_error is not None:
-            if dry_run:
+            allow_fallback = dry_run or os.getenv("TTS_OFFLINE_FALLBACK", "true").strip().lower() == "true"
+            if allow_fallback:
                 logger.warning(
-                    "Scene %d falling back to offline dry-run audio because Edge-TTS was unreachable.",
+                    "Scene %d falling back to synthesized local audio after Edge-TTS failure (%s).",
                     scene.scene_id,
+                    redact_secrets(last_error),
                 )
                 wav_path = audio_dir / f"scene_{scene.scene_id:02d}.wav"
                 audio_path = _generate_offline_dry_run_audio(scene.narration_text, wav_path)
                 word_events = []
             else:
                 raise RuntimeError(
-                    f"Edge-TTS failed for scene {scene.scene_id}: {last_error}"
+                    f"Edge-TTS failed for scene {scene.scene_id}: {redact_secrets(last_error)}"
                 ) from last_error
 
         audio_dur = probe_audio_duration(audio_path, ffmpeg_bin=ffmpeg_bin)

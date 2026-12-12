@@ -48,10 +48,10 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install FFmpeg and Libraqm
+      - name: Install FFmpeg, Devanagari Fonts, and Libraqm
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg libraqm0
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-core libraqm0
 
       - name: Install Python dependencies
         run: |
@@ -115,7 +115,7 @@ jobs:
           git add config/episodes_state.json
           git commit -m "chore(state): advance episode state after run #$RUN_NUMBER [skip ci]"
           for attempt in 1 2 3; do
-            git pull --rebase origin "$TARGET_BRANCH"
+            git pull --rebase -X ours origin "$TARGET_BRANCH" || (git rebase --abort || true)
             if git push origin "HEAD:$TARGET_BRANCH"; then
               exit 0
             fi

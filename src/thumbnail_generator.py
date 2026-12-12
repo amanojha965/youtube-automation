@@ -281,7 +281,8 @@ def generate_thumbnail(
         script.thumbnail_overlay_text,
     )
 
-    saved_raw, _ = generate_single_image(
+    fallback_scene = work_dir / "images" / "scene_01.png"
+    saved_raw, _, _ = generate_single_image(
         prompt=script.thumbnail_prompt,
         negative_prompt=negative_prompt,
         seed=seed,
@@ -291,6 +292,7 @@ def generate_thumbnail(
         dry_run=dry_run,
         label="Thumbnail",
         palette_index=(script.episode_number % 4),
+        previous_valid_path=fallback_scene if fallback_scene.is_file() else None,
     )
 
     with Image.open(saved_raw) as base:
