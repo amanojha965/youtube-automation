@@ -62,18 +62,18 @@ jobs:
         env:
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || vars.GEMINI_MODEL || 'gemini-3.5-flash' }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-          LANGUAGE: ${{ github.event.inputs.language || secrets.LANGUAGE || vars.LANGUAGE || 'hi' }}
-          TTS_VOICE: ${{ secrets.TTS_VOICE || vars.TTS_VOICE || '' }}
-          PRIVACY_STATUS: ${{ secrets.PRIVACY_STATUS || vars.PRIVACY_STATUS || 'unlisted' }}
-          YOUTUBE_CATEGORY_ID: ${{ secrets.YOUTUBE_CATEGORY_ID || vars.YOUTUBE_CATEGORY_ID || '24' }}
-          THUMBNAIL_ASPECT: ${{ secrets.THUMBNAIL_ASPECT || vars.THUMBNAIL_ASPECT || '9:16' }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YOUTUBE_PLAYLIST_ID: ${{ secrets.YOUTUBE_PLAYLIST_ID || vars.YOUTUBE_PLAYLIST_ID || '' }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          YOUTUBE_PLAYLIST_ID: ${{ secrets.YOUTUBE_PLAYLIST_ID }}
+          GEMINI_MODEL: "gemini-3.5-flash"
+          LANGUAGE: ${{ github.event.inputs.language || 'hi' }}
+          TTS_VOICE: ${{ (github.event.inputs.language == 'en' || github.event.inputs.language == 'hinglish') && 'en-IN-PrabhatNeural' || 'hi-IN-MadhurNeural' }}
+          PRIVACY_STATUS: "unlisted"
+          YOUTUBE_CATEGORY_ID: "24"
+          THUMBNAIL_ASPECT: "9:16"
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             python -m src.main --dry-run
