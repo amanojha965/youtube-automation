@@ -46,11 +46,19 @@ class ImageGenerationError(RuntimeError):
     """Raised when a remote image provider fails."""
 
 
+MAX_POLLINATIONS_SEED = 2_147_483_647
+
+
+def _clamp_seed(seed: int) -> int:
+    """Normalize any integer seed into Pollinations' signed 32-bit range [1, 2147483647]."""
+    return (abs(int(seed)) % (MAX_POLLINATIONS_SEED - 1)) + 1
+
+
 def compute_scene_seed(episode_number: int, scene_id: int) -> int:
     """Derive a deterministic positive integer seed per episode & scene."""
     offset = int(os.getenv("IMAGE_SEED_OFFSET", "0"))
     digest = hashlib.sha256(f"ep-{episode_number}-scene-{scene_id}-{offset}".encode()).hexdigest()
-    return int(digest[:8], 16)
+    return _clamp_seed(int(digest[:8], 16))
 
 
 def _load_art_style_anchor() -> str:
@@ -77,14 +85,18 @@ def _ensure_style_anchor(prompt: str, art_style_anchor: str | None = None) -> st
     return f"{anchor}. {clean}"
 
 
-def _sanitize_pollinations_prompt(prompt: str, max_len: int = 260) -> str:
-    """Strip newlines/URL-breaking chars and truncate on word boundary <= 260 chars."""
-    cleaned = re.sub(r"[\r\n\t]+", " ", prompt)
-    cleaned = re.sub(r"[?#%/\"';&<>\{\}\[\]|\\]+", " ", cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip(" ,.-")
+def _sanitize_pollinations_prompt(prompt: str, max_len: int = 200) -> str:
+    """Keep only alphanumeric words and single spaces (zero punctuation) <= max_len chars."""
+    compact = prompt
+    if len(compact) > max_len:
+        anchor_head = "3D stylized cinematic animation"
+        if compact.lower().startswith(anchor_head.lower()) and "." in compact:
+            _, rest = compact.split(".", 1)
+            compact = f"3D stylized Pixar Indian epic animation warm volumetric lighting {rest}"
+    cleaned = " ".join(re.sub(r"[^A-Za-z0-9\s]", " ", compact).split())
     if len(cleaned) <= max_len:
         return cleaned
-    truncated = cleaned[:max_len].rsplit(" ", 1)[0].rstrip(" ,.-")
+    truncated = cleaned[:max_len].rsplit(" ", 1)[0].strip()
     return truncated if truncated else cleaned[:max_len]
 
 
@@ -168,7 +180,7 @@ def _mark_unauth_pollinations_used() -> None:
 
 
 def _fetch_pollinations_authenticated(
-    encoded_prompt: str,
+    raw_prompt: str,
     seed: int,
     output_path: Path,
     api_key: str,
@@ -182,9 +194,12 @@ def _fetch_pollinations_authenticated(
         "Authorization": f"Bearer {api_key}",
         "User-Agent": "MythologyAutoStudio/1.0 (+https://github.com/mythology-auto-studio)",
     }
+    clean_prompt = _sanitize_pollinations_prompt(raw_prompt, max_len=200)
+    encoded_prompt = quote(clean_prompt, safe="")
+    safe_seed = _clamp_seed(seed)
     url = (
         f"https://gen.pollinations.ai/image/{encoded_prompt}"
-        f"?width={width}&height={height}&seed={seed}&model={model}&nologo=true"
+        f"?width={width}&height={height}&seed={safe_seed}&model={model}&nologo=true"
     )
 
     last_error: Exception | None = None
@@ -197,19 +212,43 @@ def _fetch_pollinations_authenticated(
                 width,
                 height,
                 model,
-                seed,
+                safe_seed,
             )
             resp = requests.get(url, headers=headers, timeout=75)
+            if 400 <= resp.status_code < 500:
+                logger.warning(
+                    "Authenticated Pollinations HTTP %d response: %s",
+                    resp.status_code,
+                    redact_secrets(resp.text[:300]),
+                )
             if resp.status_code in (401, 402, 403):
                 logger.warning(
-                    "Authenticated Pollinations rejected request (HTTP %d); switching to paced keyless fallback.",
+                    "Authenticated Pollinations rejected request (HTTP %d); switching to fallback.",
                     resp.status_code,
                 )
-                raise ImageGenerationError(f"Auth Pollinations HTTP {resp.status_code}")
+                return Path(), False
+            if resp.status_code == 400:
+                minimal_prompt = _sanitize_pollinations_prompt(raw_prompt, max_len=120)
+                minimal_url = (
+                    f"https://gen.pollinations.ai/image/{quote(minimal_prompt, safe='')}"
+                    "?width=768&height=1344&model=flux&nologo=true"
+                )
+                logger.info("Retrying authenticated Pollinations once with minimal 768x1344 prompt...")
+                min_resp = requests.get(minimal_url, headers=headers, timeout=75)
+                if min_resp.status_code == 200:
+                    return _validate_and_save_image(min_resp.content, output_path, width, height), True
+                logger.warning(
+                    "Authenticated Pollinations minimal fallback HTTP %d: %s",
+                    min_resp.status_code,
+                    redact_secrets(min_resp.text[:300]),
+                )
+                raise ImageGenerationError(
+                    f"Authenticated Pollinations HTTP 400: {redact_secrets(resp.text[:300])}"
+                )
             if resp.status_code in (429, 500, 502, 503, 504):
                 wait_s = _extract_retry_delay(resp, attempt)
                 last_error = requests.HTTPError(
-                    f"HTTP {resp.status_code}: {redact_secrets(resp.text[:200])}"
+                    f"HTTP {resp.status_code}: {redact_secrets(resp.text[:300])}"
                 )
                 if attempt < max_retries:
                     time.sleep(wait_s + random.uniform(0.2, 1.2))
@@ -222,7 +261,7 @@ def _fetch_pollinations_authenticated(
 
             return _validate_and_save_image(resp.content, output_path, width, height), True
         except ImageGenerationError:
-            return Path(), False
+            raise
         except Exception as exc:
             last_error = exc
             logger.warning(
@@ -241,7 +280,7 @@ def _fetch_pollinations_authenticated(
 
 
 def _fetch_pollinations_unauthenticated(
-    encoded_prompt: str,
+    raw_prompt: str,
     seed: int,
     output_path: Path,
     width: int = TARGET_WIDTH,
@@ -254,6 +293,9 @@ def _fetch_pollinations_unauthenticated(
     headers = {
         "User-Agent": "MythologyAutoStudio/1.0 (+https://github.com/mythology-auto-studio)"
     }
+    clean_prompt = _sanitize_pollinations_prompt(raw_prompt, max_len=200)
+    encoded_prompt = quote(clean_prompt, safe="")
+    safe_seed = _clamp_seed(seed)
     last_error: Exception | None = None
 
     for attempt in range(1, max_retries + 1):
@@ -261,7 +303,7 @@ def _fetch_pollinations_unauthenticated(
         model_qs = f"&model={chosen_model}" if chosen_model else ""
         url = (
             f"https://image.pollinations.ai/prompt/{encoded_prompt}"
-            f"?width={width}&height={height}&seed={seed}{model_qs}&nologo=true"
+            f"?width={width}&height={height}&seed={safe_seed}{model_qs}&nologo=true"
         )
         if not skip_pacing:
             _wait_for_unauth_pollinations_slot()
@@ -274,15 +316,43 @@ def _fetch_pollinations_unauthenticated(
                 width,
                 height,
                 chosen_model or "default",
-                seed,
+                safe_seed,
             )
             resp = requests.get(url, headers=headers, timeout=75)
+
+            if 400 <= resp.status_code < 500:
+                logger.warning(
+                    "Unauthenticated Pollinations HTTP %d response: %s",
+                    resp.status_code,
+                    redact_secrets(resp.text[:300]),
+                )
+
+            if resp.status_code == 400:
+                minimal_prompt = _sanitize_pollinations_prompt(raw_prompt, max_len=120)
+                minimal_url = (
+                    f"https://image.pollinations.ai/prompt/{quote(minimal_prompt, safe='')}"
+                    "?width=768&height=1344&model=flux&nologo=true"
+                )
+                logger.info("Retrying unauthenticated Pollinations once with minimal 768x1344 prompt...")
+                min_resp = requests.get(minimal_url, headers=headers, timeout=75)
+                if min_resp.status_code == 200:
+                    _mark_unauth_pollinations_used()
+                    return _validate_and_save_image(min_resp.content, output_path, width, height)
+                logger.warning(
+                    "Unauthenticated Pollinations minimal fallback HTTP %d: %s",
+                    min_resp.status_code,
+                    redact_secrets(min_resp.text[:300]),
+                )
+                raise ImageGenerationError(
+                    f"Unauthenticated Pollinations HTTP 400: {redact_secrets(resp.text[:300])}"
+                )
+
             _mark_unauth_pollinations_used()
 
             if resp.status_code in (402, 429, 500, 502, 503, 504):
                 wait_s = max(_extract_retry_delay(resp, attempt), 12.0)
                 last_error = requests.HTTPError(
-                    f"HTTP {resp.status_code}: {redact_secrets(resp.text[:200])}"
+                    f"HTTP {resp.status_code}: {redact_secrets(resp.text[:300])}"
                 )
                 logger.warning(
                     "Unauthenticated Pollinations attempt %d returned HTTP %d.",
@@ -299,6 +369,8 @@ def _fetch_pollinations_unauthenticated(
                 raise ValueError(f"Unexpected Content-Type from Pollinations: {content_type}")
 
             return _validate_and_save_image(resp.content, output_path, width, height)
+        except ImageGenerationError:
+            raise
         except Exception as exc:
             last_error = exc
             logger.warning(
@@ -634,8 +706,6 @@ def generate_single_image(
     Returns (output_path, offline_detected, auth_pollinations_still_enabled).
     """
     anchored_prompt = _ensure_style_anchor(prompt, art_style_anchor)
-    clean_pollinations = _sanitize_pollinations_prompt(anchored_prompt, max_len=260)
-    encoded_pollinations = quote(clean_pollinations, safe="")
 
     if dry_run and offline_hint:
         return (
@@ -653,7 +723,7 @@ def generate_single_image(
     if auth_usable:
         try:
             saved, key_ok = _fetch_pollinations_authenticated(
-                encoded_prompt=encoded_pollinations,
+                raw_prompt=anchored_prompt,
                 seed=seed,
                 output_path=output_path,
                 api_key=pollinations_key,
@@ -678,7 +748,7 @@ def generate_single_image(
     # 2. Unauthenticated Paced Pollinations fallback (image.pollinations.ai >= 47s spacing)
     try:
         saved = _fetch_pollinations_unauthenticated(
-            encoded_prompt=encoded_pollinations,
+            raw_prompt=anchored_prompt,
             seed=seed,
             output_path=output_path,
             width=width,
