@@ -1,10 +1,10 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 3,
-  "total_episodes_published": 2,
-  "last_episode_summary": "King Dasharatha distributes Agni Dev's divine payas to Queens Kausalya, Kaikeyi, and Sumitra. A divine blue light envelopes Ayodhya as the moment of Shri Ram's incarnation nears.",
-  "last_cliffhanger": "क्या राम का जन्म सिर्फ अयोध्या की खुशी था, या रावण के अंत की शुरुआत?",
+  "next_episode_number": 4,
+  "total_episodes_published": 3,
+  "last_episode_summary": "Queens Kausalya, Kaikeyi, and Sumitra consume Agni Dev's payas. On Chaitra Navami, Shri Ram takes birth in Ayodhya, filling the cosmos with divine joy.",
+  "last_cliffhanger": "क्या नन्हे राम का सामना जल्द ही भयानक राक्षसों से होने वाला था?",
   "story_memory_summary": [
     {
       "episode_number": 1,
@@ -17,6 +17,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "King Dasharatha distributes Agni Dev's divine payas to Queens Kausalya, Kaikeyi, and Sumitra. A divine blue light envelopes Ayodhya as the moment of Shri Ram's incarnation nears."
+    },
+    {
+      "episode_number": 3,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Queens Kausalya, Kaikeyi, and Sumitra consume Agni Dev's payas. On Chaitra Navami, Shri Ram takes birth in Ayodhya, filling the cosmos with divine joy."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -38,6 +44,15 @@
       "summary": "King Dasharatha distributes Agni Dev's divine payas to Queens Kausalya, Kaikeyi, and Sumitra. A divine blue light envelopes Ayodhya as the moment of Shri Ram's incarnation nears.",
       "cliffhanger": "क्या राम का जन्म सिर्फ अयोध्या की खुशी था, या रावण के अंत की शुरुआत?",
       "video_id": "TqJ5uLPXe2o"
+    },
+    {
+      "episode_number": 3,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "श्री राम का जन्म! 🌸 | Ep 3 #Shorts",
+      "summary": "Queens Kausalya, Kaikeyi, and Sumitra consume Agni Dev's payas. On Chaitra Navami, Shri Ram takes birth in Ayodhya, filling the cosmos with divine joy.",
+      "cliffhanger": "क्या नन्हे राम का सामना जल्द ही भयानक राक्षसों से होने वाला था?",
+      "video_id": "LikOA3iFHlQ"
     }
   ]
 }
