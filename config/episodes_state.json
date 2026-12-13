@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 6,
-  "total_episodes_published": 5,
-  "last_episode_summary": "The four princes grow up in Ayodhya, captivating everyone with their sweet childhood activities and deep brotherly affection, until Maharishi Vishwamitra arrives at the court.",
-  "last_cliffhanger": "आखिर क्यों ऋषि विश्वामित्र छोटे राम को अपने साथ ले जाना चाहते थे?",
+  "next_episode_number": 7,
+  "total_episodes_published": 6,
+  "last_episode_summary": "Shri Ram and his brothers grow up in Ayodhya, charming everyone with their divine childhood acts and infinite love.",
+  "last_cliffhanger": "अब आगे क्या करेंगे विश्वामित्र?",
   "story_memory_summary": [
-    {
-      "episode_number": 1,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "King Dasharatha conducts the sacred Putrakameshti Yajna in Ayodhya to seek an heir. Agni Dev emerges from the sacrificial fire carrying divine payas, promising the birth of four glorious sons."
-    },
     {
       "episode_number": 2,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "The four princes grow up in Ayodhya, captivating everyone with their sweet childhood activities and deep brotherly affection, until Maharishi Vishwamitra arrives at the court."
+    },
+    {
+      "episode_number": 6,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Shri Ram and his brothers grow up in Ayodhya, charming everyone with their divine childhood acts and infinite love."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -83,6 +83,15 @@
       "summary": "The four princes grow up in Ayodhya, captivating everyone with their sweet childhood activities and deep brotherly affection, until Maharishi Vishwamitra arrives at the court.",
       "cliffhanger": "आखिर क्यों ऋषि विश्वामित्र छोटे राम को अपने साथ ले जाना चाहते थे?",
       "video_id": "yV6Gf0nL_AQ"
+    },
+    {
+      "episode_number": 6,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "श्री राम का बचपन! 🌸 | Ep 6 #Shorts",
+      "summary": "Shri Ram and his brothers grow up in Ayodhya, charming everyone with their divine childhood acts and infinite love.",
+      "cliffhanger": "अब आगे क्या करेंगे विश्वामित्र?",
+      "video_id": "kmoll0b5XR8"
     }
   ]
 }
