@@ -10,7 +10,7 @@ Zero-cost, fully automated **Hindu Mythology 3D Cartoon** YouTube Shorts & episo
 .
 ├── .github/
 │   └── workflows/
-│       └── auto_episode.yml       # Daily cron job + state auto-commit
+│       └── auto_episode.yml       # 3x daily IST cron schedule + state auto-commit
 ├── assets/
 │   ├── bgm/                       # Mood-matched BGM tracks (or procedural FFmpeg Tanpura fallback)
 │   └── fonts/                     # Bundled SIL OFL NotoSansDevanagari-Bold.ttf & NotoSans-Bold.ttf
@@ -117,7 +117,7 @@ By default, `src/image_generator.py` uses **Pollinations.ai** (`image.pollinatio
    | `POLLINATIONS_API_KEY` | Optional | Pollinations API key for higher image throughput |
    | `YOUTUBE_PLAYLIST_ID` | Optional | Playlist ID (e.g. `PL...`) for series auto-grouping |
 
-4. Non-secret defaults (`GEMINI_MODEL="gemini-3.5-flash"`, `LANGUAGE="hi"`, `TTS_VOICE="hi-IN-MadhurNeural"`, `PRIVACY_STATUS="unlisted"`, `YOUTUBE_CATEGORY_ID="24"`, `THUMBNAIL_ASPECT="9:16"`) are already preconfigured directly in [`.github/workflows/auto_episode.yml`](.github/workflows/auto_episode.yml) (and you can override `language` when triggering manually via **Run workflow**).
+4. Non-secret defaults (`GEMINI_MODEL="gemini-3.5-flash"`, `LANGUAGE="hi"`, `TTS_PROVIDER="edge"`, `TTS_VOICE="hi-IN-SwaraNeural"`, `TTS_RATE="-3%"`, `TTS_PITCH="-2Hz"`, `PRIVACY_STATUS="public"`, `YOUTUBE_CATEGORY_ID="24"`, `THUMBNAIL_ASPECT="9:16"`) and the 3x daily IST cron schedule (~9:00 AM, ~1:00 PM, and ~5:30 PM IST, triggered 5 minutes early at `25 3 * * *`, `25 7 * * *`, and `55 11 * * *` UTC) are already preconfigured directly in [`.github/workflows/auto_episode.yml`](.github/workflows/auto_episode.yml) (and you can override `language` when triggering manually via **Run workflow**).
 
 5. Verify **Settings -> Actions -> General -> Workflow permissions** is set to **Read and write permissions** (so the workflow can commit updated `config/episodes_state.json`).
 6. Open the **Actions** tab -> **Auto Generate & Upload Mythology Episode** -> **Run workflow** (try `dry_run: true` first, then run live!).

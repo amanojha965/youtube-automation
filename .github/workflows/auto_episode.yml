@@ -2,9 +2,9 @@ name: Auto Generate & Upload Mythology Episode
 
 on:
   schedule:
-    # Twice daily: 08:00 IST (02:30 UTC) and 19:00 IST (13:30 UTC)
-    - cron: "30 2 * * *"
-    - cron: "30 13 * * *"
+    - cron: '25 3 * * *'   # ~9:00 AM IST (starts 8:55 AM IST / 03:25 UTC)
+    - cron: '25 7 * * *'   # ~1:00 PM IST (starts 12:55 PM IST / 07:25 UTC)
+    - cron: '55 11 * * *'  # ~5:30 PM IST (starts 5:25 PM IST / 11:55 UTC)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -70,8 +70,12 @@ jobs:
           YOUTUBE_PLAYLIST_ID: ${{ secrets.YOUTUBE_PLAYLIST_ID }}
           GEMINI_MODEL: "gemini-3.5-flash"
           LANGUAGE: ${{ github.event.inputs.language || 'hi' }}
-          TTS_VOICE: ${{ (github.event.inputs.language == 'en' || github.event.inputs.language == 'hinglish') && 'en-IN-PrabhatNeural' || 'hi-IN-MadhurNeural' }}
-          PRIVACY_STATUS: "unlisted"
+          TTS_PROVIDER: "edge"
+          TTS_GENDER: "female"
+          TTS_VOICE: ${{ (github.event.inputs.language == 'en' || github.event.inputs.language == 'hinglish') && 'en-IN-NeerjaNeural' || 'hi-IN-SwaraNeural' }}
+          TTS_RATE: "-3%"
+          TTS_PITCH: "-2Hz"
+          PRIVACY_STATUS: "public"
           YOUTUBE_CATEGORY_ID: "24"
           THUMBNAIL_ASPECT: "9:16"
         run: |

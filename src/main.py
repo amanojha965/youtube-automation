@@ -22,7 +22,7 @@ from src.story_generator import (
 )
 from src.thumbnail_generator import generate_thumbnail
 from src.video_composer import compose_episode_video
-from src.voice_generator import generate_episode_audio
+from src.voice_generator import generate_audio_auditions, generate_episode_audio
 from src.youtube_uploader import YouTubeRecoverableUploadError, upload_video
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -66,6 +66,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Render final video, metadata, and thumbnail locally without uploading to YouTube.",
     )
     parser.add_argument(
+        "--audio-audition",
+        action="store_true",
+        help=(
+            "Generate only one script + 6 full-episode Hindi vocal audition MP3s into "
+            "output/audio_finalize/ (skips images, video, thumbnail, upload, and state updates)."
+        ),
+    )
+    parser.add_argument(
         "--language",
         choices=["hi", "en", "hinglish"],
         default=None,
@@ -90,6 +98,8 @@ def _write_metadata_bundle(script: EpisodeScript, out_path: Path) -> Path:
         "seo_description": script.seo_description,
         "tags": script.tags,
         "thumbnail_overlay_text": script.thumbnail_overlay_text,
+        "thumbnail_question": script.thumbnail_question,
+        "thumbnail_subhook": script.thumbnail_subhook,
         "episode_summary": script.episode_summary,
         "cliffhanger_hook": script.cliffhanger_hook,
     }
@@ -131,6 +141,71 @@ def _archive_recoverable_bundle(
     return bundle_dir
 
 
+def _run_audio_audition(language_override: str | None = None) -> int:
+    """Generate one episode script + 6 vocal audition MP3s in output/audio_finalize/."""
+    logger = logging.getLogger("src.main")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    if not language_override and not os.getenv("LANGUAGE", "").strip():
+        os.environ["LANGUAGE"] = "hi"
+
+    logger.info(
+        "=== Mythology Auto Studio Audio Audition Mode (language=%s) ===",
+        os.getenv("LANGUAGE", "hi"),
+    )
+
+    script, _, _ = generate_episode_script(
+        config_dir=CONFIG_DIR,
+        dry_run=True,
+    )
+
+    audition_dir = OUTPUT_ROOT / "audio_finalize"
+    audition_dir.mkdir(parents=True, exist_ok=True)
+    script_txt_path = audition_dir / "script.txt"
+    lines = [
+        f"Episode {script.episode_number}: {script.series_name} - {script.arc_name}",
+        f"Title: {script.viral_title}",
+        f"Mood: {script.bgm_mood}",
+        "=" * 72,
+        "",
+    ]
+    for scene in script.scenes:
+        lines.append(f"[Scene {scene.scene_id:02d}] ({scene.mood}) {scene.narration_text}")
+    script_txt_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    logger.info("Saved audition narration script to %s", script_txt_path)
+
+    results = generate_audio_auditions(
+        script=script,
+        out_dir=audition_dir,
+        dry_run=True,
+    )
+
+    header = (
+        f"{'File':<32} | {'TTS_PROVIDER':<17} | {'TTS_VOICE':<19} | "
+        f"{'TTS_RATE':<8} | {'TTS_PITCH':<9} | {'Dur':<6} | Engine Used"
+    )
+    divider = "-" * len(header)
+    print("\n" + divider)
+    print(f"Audio Audition Output Directory: {audition_dir}")
+    print(f"Episode Narration Script      : {script_txt_path}")
+    print(divider)
+    print(header)
+    print(divider)
+    for res in results:
+        print(
+            f"{res.filename:<32} | {res.tts_provider:<17} | {res.voice:<19} | "
+            f"{res.rate:<8} | {res.pitch:<9} | {res.duration_sec:>5.1f}s | {res.engine_used}"
+        )
+    print(divider)
+    print(
+        "Once you pick a favorite MP3 above, set its exact TTS_PROVIDER, TTS_VOICE, "
+        "TTS_RATE, and TTS_PITCH in .env (and .github/workflows/auto_episode.yml)."
+    )
+    print(divider + "\n")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     load_dotenv(PROJECT_ROOT / ".env")
     args = parse_args(argv)
@@ -139,6 +214,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.language:
         os.environ["LANGUAGE"] = args.language
+
+    if args.audio_audition:
+        return _run_audio_audition(language_override=args.language)
 
     logger.info(
         "=== Mythology Auto Studio Starting (dry_run=%s, language=%s) ===",
@@ -193,6 +271,8 @@ def main(argv: list[str] | None = None) -> int:
         work_dir=ep_work_dir,
         final_output_path=OUTPUT_ROOT / "thumbnail.jpg",
         dry_run=args.dry_run,
+        thumbnail_question=script.thumbnail_question,
+        thumbnail_subhook=script.thumbnail_subhook,
     )
     metadata_path = _write_metadata_bundle(script, OUTPUT_ROOT / "metadata.json")
 

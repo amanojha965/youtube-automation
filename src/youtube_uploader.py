@@ -219,10 +219,11 @@ def upload_video(
     if not video_path.is_file():
         raise FileNotFoundError(f"Video file not found for upload: {video_path}")
 
-    privacy_status = os.getenv("PRIVACY_STATUS", "unlisted").strip().lower()
+    raw_privacy = os.getenv("PRIVACY_STATUS", "").strip().lower()
+    privacy_status = raw_privacy or "public"
     if privacy_status not in {"private", "unlisted", "public"}:
-        logger.warning("Invalid PRIVACY_STATUS '%s'; defaulting to 'unlisted'.", privacy_status)
-        privacy_status = "unlisted"
+        logger.warning("Invalid PRIVACY_STATUS '%s'; defaulting to 'public'.", privacy_status)
+        privacy_status = "public"
 
     category_id = os.getenv("YOUTUBE_CATEGORY_ID", "24").strip() or "24"
     language = os.getenv("LANGUAGE", "hi").strip().lower()
