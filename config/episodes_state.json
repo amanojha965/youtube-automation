@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 8,
-  "total_episodes_published": 7,
-  "last_episode_summary": "Shri Ram and his brothers bring immense joy to Ayodhya with their childhood play, but Rishi Vishwamitra arrives and stuns King Dasharatha by asking for young Shri Ram to fight forest demons.",
-  "last_cliffhanger": "क्या राजा दशरथ अपने प्यारे बेटे को जंगल भेजेंगे?",
+  "next_episode_number": 9,
+  "total_episodes_published": 8,
+  "last_episode_summary": "Shri Ram and his brothers enjoy their divine childhood in Ayodhya while Maharishi Vishwamitra arrives to ask King Dasharatha for help against forest demons.",
+  "last_cliffhanger": "क्या राजा दशरथ अपने प्रिय बेटे को जंगल भेजेंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 3,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Queens Kausalya, Kaikeyi, and Sumitra consume Agni Dev's payas. On Chaitra Navami, Shri Ram takes birth in Ayodhya, filling the cosmos with divine joy."
-    },
     {
       "episode_number": 4,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "Shri Ram and his brothers bring immense joy to Ayodhya with their childhood play, but Rishi Vishwamitra arrives and stuns King Dasharatha by asking for young Shri Ram to fight forest demons."
+    },
+    {
+      "episode_number": 8,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Shri Ram and his brothers enjoy their divine childhood in Ayodhya while Maharishi Vishwamitra arrives to ask King Dasharatha for help against forest demons."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -101,6 +101,15 @@
       "summary": "Shri Ram and his brothers bring immense joy to Ayodhya with their childhood play, but Rishi Vishwamitra arrives and stuns King Dasharatha by asking for young Shri Ram to fight forest demons.",
       "cliffhanger": "क्या राजा दशरथ अपने प्यारे बेटे को जंगल भेजेंगे?",
       "video_id": "E6ADfH1g_fA"
+    },
+    {
+      "episode_number": 8,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "राम जी का बचपन और महर्षि की मांग! 😱 | Ep 8 #Shorts",
+      "summary": "Shri Ram and his brothers enjoy their divine childhood in Ayodhya while Maharishi Vishwamitra arrives to ask King Dasharatha for help against forest demons.",
+      "cliffhanger": "क्या राजा दशरथ अपने प्रिय बेटे को जंगल भेजेंगे?",
+      "video_id": "8elvvplwHT0"
     }
   ]
 }
