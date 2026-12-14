@@ -1,4 +1,4 @@
-"""FFmpeg video assembly pipeline: choreographed Ken Burns, 0.25s crossfades, BGM/SFX ducking, and OFL captions."""
+"""FFmpeg video assembly pipeline: choreographed Ken Burns, 0.15s crossfades, BGM/SFX ducking, and OFL captions."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from src.audio_sfx import (
 from src.story_generator import EpisodeScript
 from src.voice_generator import (
     SceneAudioResult,
+    compute_scene_frame_count,
     resolve_ffmpeg_binary,
     write_synchronized_srt,
 )
@@ -178,8 +179,7 @@ def _render_scene_clips(
 ) -> tuple[list[Path], list[float], float]:
     """Render individual choreographed Ken Burns scene clips at exact frame counts."""
     clips_dir.mkdir(parents=True, exist_ok=True)
-    fade_frames = int(round(crossfade_sec * VIDEO_FPS)) if crossfade_sec > 0 else 0
-    fade_dur = fade_frames / VIDEO_FPS
+    fade_dur = crossfade_sec if crossfade_sec > 0 else 0.0
     motions = _choreograph_motions(script)
 
     clip_paths: list[Path] = []
@@ -188,9 +188,13 @@ def _render_scene_clips(
     for idx, (scene, img_path, audio_info, motion) in enumerate(
         zip(script.scenes, image_paths, scene_audios, motions)
     ):
-        min_dur = max(audio_info.scene_duration, fade_dur + 0.5)
-        n_frames = max(int(round(min_dur * VIDEO_FPS)), fade_frames + 15)
-        actual_dur = n_frames / VIDEO_FPS
+        has_next = idx < len(script.scenes) - 1
+        n_frames, actual_dur = compute_scene_frame_count(
+            scene_duration=audio_info.scene_duration,
+            fade_dur=fade_dur,
+            has_next=has_next,
+            fps=VIDEO_FPS,
+        )
 
         is_hook = idx == 0 or scene.scene_id == 1
         clip_path = clips_dir / f"scene_{scene.scene_id:02d}.mp4"
@@ -210,7 +214,9 @@ def _render_scene_clips(
             "-c:v",
             "libx264",
             "-preset",
-            "fast",
+            "veryfast",
+            "-threads",
+            "2",
             "-crf",
             "18",
             "-pix_fmt",
@@ -263,7 +269,7 @@ def compose_episode_video(
     final_output_path: Path,
     bgm_dir: Path | None = None,
 ) -> Path:
-    """Assemble scene clips, 0.25s crossfades, mood BGM/SFX ducking, and OFL captions."""
+    """Assemble scene clips, 0.15s crossfades, mood BGM/SFX ducking, and OFL captions."""
     if not (len(script.scenes) == len(image_paths) == len(scene_audios)):
         raise ValueError(
             "Mismatch between scenes, images, and audio clips: "
@@ -272,9 +278,8 @@ def compose_episode_video(
 
     _validate_media_inputs(image_paths, scene_audios)
     ffmpeg_bin = resolve_ffmpeg_binary()
-    raw_fade = max(float(os.getenv("SCENE_CROSSFADE_SEC", "0.13")), 0.0)
-    # Cap crossfade <= 0.133s (4 frames) so 0.15s inter-scene padding never overlaps speech
-    crossfade_sec = min(raw_fade, 0.1333) if len(script.scenes) > 1 else 0.0
+    raw_fade = max(float(os.getenv("SCENE_CROSSFADE_SEC", "0.15")), 0.0)
+    crossfade_sec = raw_fade if len(script.scenes) > 1 else 0.0
 
     clips_dir = work_dir / "clips"
     clip_paths, start_offsets, total_duration = _render_scene_clips(
@@ -295,8 +300,7 @@ def compose_episode_video(
     srt_path = work_dir / "subtitles.srt"
     write_synchronized_srt(scene_audios, start_offsets, srt_path)
 
-    fade_frames = int(round(crossfade_sec * VIDEO_FPS)) if crossfade_sec > 0 else 0
-    fade_dur = fade_frames / VIDEO_FPS
+    fade_dur = crossfade_sec if crossfade_sec > 0 else 0.0
 
     bgm_folder = bgm_dir or (PROJECT_ROOT / "assets" / "bgm")
     bgm_path = resolve_or_generate_bgm(
@@ -445,7 +449,9 @@ def compose_episode_video(
             "-c:v",
             "libx264",
             "-preset",
-            "medium",
+            "veryfast",
+            "-threads",
+            "2",
             "-crf",
             "20",
             "-pix_fmt",

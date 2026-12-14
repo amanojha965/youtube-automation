@@ -72,8 +72,8 @@ jobs:
           LANGUAGE: ${{ github.event.inputs.language || 'hi' }}
           TTS_PROVIDER: "edge"
           TTS_GENDER: "female"
-          TTS_VOICE: ${{ (github.event.inputs.language == 'en' || github.event.inputs.language == 'hinglish') && 'en-IN-NeerjaNeural' || 'hi-IN-SwaraNeural' }}
-          TTS_RATE: "-3%"
+          TTS_VOICE: "hi-IN-SwaraNeural"
+          TTS_RATE: "+0%"
           TTS_PITCH: "-2Hz"
           PRIVACY_STATUS: "public"
           YOUTUBE_CATEGORY_ID: "24"

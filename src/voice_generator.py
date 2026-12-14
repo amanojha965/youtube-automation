@@ -32,7 +32,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_NARRATOR_REF_WAV = PROJECT_ROOT / "assets" / "narrator_ref.wav"
 DEFAULT_NARRATOR_REF_TXT = PROJECT_ROOT / "assets" / "narrator_ref.txt"
 
-SCENE_PADDING_SECONDS = 0.15
+SCENE_PADDING_SECONDS = 0.035
 TARGET_MIN_DURATION_SEC = 42.0
 TARGET_IDEAL_DURATION_SEC = 45.0
 TARGET_MAX_DURATION_SEC = 47.0
@@ -54,8 +54,8 @@ DEFAULT_PARLER_FEMALE_DESC = (
     "with clear Hindi pronunciation and studio-grade clarity."
 )
 
-DEFAULT_HINDI_TTS_RATE = "-3%"
-DEFAULT_ENGLISH_TTS_RATE = "-3%"
+DEFAULT_HINDI_TTS_RATE = "+0%"
+DEFAULT_ENGLISH_TTS_RATE = "+0%"
 DEFAULT_TTS_PITCH = "-2Hz"
 
 MOOD_PROSODY_OFFSETS: dict[str, tuple[int, int]] = {
@@ -78,13 +78,15 @@ SWARA_WARM_EQ_FILTER = (
     "highpass=f=85,"
     "equalizer=f=180:width_type=o:width=1.2:g=3.0,"
     "equalizer=f=3000:width_type=o:width=1.4:g=1.8,"
-    "acompressor=threshold=-19dB:ratio=2.3:attack=15:release=125,"
+    "acompressor=threshold=-20dB:ratio=2.5:attack=12:release=120,"
     "loudnorm=I=-16:TP=-1.5:LRA=9"
 )
 STUDIO_VOCAL_POLISH_FILTER = SWARA_WARM_EQ_FILTER
-SILENCE_LEAD_FILTER = "silenceremove=start_periods=1:start_duration=0.015:start_threshold=-38dB"
-SILENCE_TRAIL_FILTER = (
-    "areverse,silenceremove=start_periods=1:start_duration=0.025:start_threshold=-38dB,areverse"
+SILENCE_LEAD_FILTER = "silenceremove=start_periods=1:start_duration=0.01:start_threshold=-42dB"
+SILENCE_TRAIL_FILTER = "silenceremove=stop_periods=-1:stop_duration=0.04:stop_threshold=-42dB"
+SILENCE_TIGHT_FILTER = (
+    "silenceremove=start_periods=1:start_duration=0.01:start_threshold=-42dB:"
+    "stop_periods=-1:stop_duration=0.04:stop_threshold=-42dB"
 )
 
 DEFAULT_VOICE_MAP = {
@@ -188,19 +190,19 @@ def resolve_tts_prosody(
     voice: str | None = None,
     is_hook: bool = False,
 ) -> tuple[str, str]:
-    """Resolve mood-adjusted Edge-TTS (rate, pitch) centered on Swara -3%/-2Hz preset."""
+    """Resolve mood-adjusted Edge-TTS (rate, pitch) centered on Swara +0%/-2Hz preset."""
     active_voice = (voice or resolve_tts_voice()).strip()
     lang = os.getenv("LANGUAGE", "hi").strip().lower()
     is_hindi = active_voice.lower().startswith("hi-") or lang in ("hi", "hindi")
     default_rate = DEFAULT_HINDI_TTS_RATE if is_hindi else DEFAULT_ENGLISH_TTS_RATE
 
     base_rate = _parse_signed_int(
-        os.getenv("TTS_RATE", default_rate), "%", -3
+        os.getenv("TTS_RATE", default_rate), "%", 0
     )
     base_pitch = _parse_signed_int(os.getenv("TTS_PITCH", DEFAULT_TTS_PITCH), "Hz", -2)
 
     if is_hook:
-        hook_rate = _parse_signed_int(os.getenv("HOOK_TTS_RATE", "+0%"), "%", 0)
+        hook_rate = _parse_signed_int(os.getenv("HOOK_TTS_RATE", f"{base_rate:+d}%"), "%", base_rate)
         hook_pitch = _parse_signed_int(os.getenv("HOOK_TTS_PITCH", f"{base_pitch:+d}Hz"), "Hz", base_pitch)
         final_rate = max(-50, min(50, hook_rate))
         final_pitch = max(-40, min(40, hook_pitch))
@@ -410,7 +412,7 @@ def _trim_chunk_for_stitching(
                     source_path = lead_tmp
             af_chain = SILENCE_TRAIL_FILTER
         else:
-            af_chain = f"{SILENCE_LEAD_FILTER},{SILENCE_TRAIL_FILTER}"
+            af_chain = SILENCE_TIGHT_FILTER
 
         trim_proc = _run_ffmpeg_audio(
             [
@@ -515,7 +517,7 @@ def master_scene_audio(
                     source_for_master = lead_tmp
             af_chain = f"{SILENCE_TRAIL_FILTER},{STUDIO_VOCAL_POLISH_FILTER}"
         elif trim_silence:
-            af_chain = f"{SILENCE_LEAD_FILTER},{SILENCE_TRAIL_FILTER},{STUDIO_VOCAL_POLISH_FILTER}"
+            af_chain = f"{SILENCE_TIGHT_FILTER},{STUDIO_VOCAL_POLISH_FILTER}"
         else:
             # Chunk-stitched Katha narration keeps intentional internal breathing pauses intact
             af_chain = STUDIO_VOCAL_POLISH_FILTER
@@ -1145,8 +1147,8 @@ def _generate_offline_dry_run_audio(
 ) -> Path:
     """Create a deep warm tanpura harmonic audio chunk when remote TTS providers are offline."""
     word_count = max(len(narration_text.split()), 2)
-    per_word = 0.36 if is_hook else 0.50
-    duration = min(max(word_count * per_word, 0.8), 4.2)
+    per_word = 0.36 if is_hook else 0.44
+    duration = min(max(word_count * per_word, 0.8), 6.2)
     total_samples = int(duration * TARGET_SAMPLE_RATE)
 
     out_wav_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1339,11 +1341,20 @@ async def _synthesize_single_phrase_async(
         bool(word_events),
     )
 
-    if word_events and lead_trim > 0.0:
+    if word_events:
+        shifted: list[tuple[float, float, str]] = []
+        for s, e, w in word_events:
+            ns = max(s - lead_trim, 0.0)
+            ne = max(e - lead_trim, ns + 0.02)
+            shifted.append((ns, ne, w))
+        max_end = max((e for _, e, _ in shifted), default=0.0)
+        if chunk_dur > 0.0 and max_end > chunk_dur:
+            scale = chunk_dur / max_end
+            shifted = [(s * scale, e * scale, w) for s, e, w in shifted]
         word_events = [
-            (max(s - lead_trim, 0.0), min(max(e - lead_trim, 0.0), chunk_dur), w)
-            for s, e, w in word_events
-            if max(s - lead_trim, 0.0) < chunk_dur
+            (min(s, chunk_dur), min(e, chunk_dur), w)
+            for s, e, w in shifted
+            if s < chunk_dur
         ]
 
     return norm_path, chunk_dur, word_events, provider_used
@@ -1633,24 +1644,51 @@ async def _generate_episode_audio_async(
     return results
 
 
+def compute_scene_frame_count(
+    scene_duration: float,
+    fade_dur: float,
+    has_next: bool,
+    fps: int = 30,
+) -> tuple[int, float]:
+    """Compute ceiling-aligned frame count so visual crossfades never overlap scene audio."""
+    fade_frames = int(round(fade_dur * fps)) if fade_dur > 0 else 0
+    target_dur = scene_duration + (fade_dur if has_next else 0.0)
+    min_dur = max(target_dur, fade_dur + 0.5)
+    n_frames = max(int(math.ceil(min_dur * fps)), fade_frames + 15)
+    return n_frames, n_frames / fps
+
+
+def _estimate_scene_offsets(
+    scene_audios: list[SceneAudioResult],
+    fps: int = 30,
+) -> tuple[list[float], float]:
+    """Estimate frame-aligned scene start offsets and total timeline duration."""
+    if not scene_audios:
+        return [], 0.0
+    raw_fade = max(float(os.getenv("SCENE_CROSSFADE_SEC", "0.15")), 0.0)
+    fade_dur = raw_fade if (raw_fade > 0 and len(scene_audios) > 1) else 0.0
+
+    offsets: list[float] = []
+    cursor = 0.0
+    for idx, item in enumerate(scene_audios):
+        offsets.append(cursor)
+        has_next = idx < len(scene_audios) - 1
+        _, actual_dur = compute_scene_frame_count(
+            scene_duration=item.scene_duration,
+            fade_dur=fade_dur,
+            has_next=has_next,
+            fps=fps,
+        )
+        cursor += actual_dur - (fade_dur if has_next else 0.0)
+    return offsets, cursor
+
+
 def _estimate_timeline_duration(
     scene_audios: list[SceneAudioResult],
     fps: int = 30,
 ) -> float:
     """Estimate exact frame-aligned video timeline duration matching video_composer."""
-    if not scene_audios:
-        return 0.0
-    raw_fade = max(float(os.getenv("SCENE_CROSSFADE_SEC", "0.13")), 0.0)
-    effective_fade = min(raw_fade, 0.1333) if len(scene_audios) > 1 else 0.0
-    fade_frames = int(round(effective_fade * fps)) if effective_fade > 0 else 0
-    fade_dur = fade_frames / fps
-
-    total = 0.0
-    for idx, item in enumerate(scene_audios):
-        min_dur = max(item.scene_duration, fade_dur + 0.5)
-        n_frames = max(int(round(min_dur * fps)), fade_frames + 15)
-        actual_dur = n_frames / fps
-        total += actual_dur - (fade_dur if idx < len(scene_audios) - 1 else 0.0)
+    _, total = _estimate_scene_offsets(scene_audios, fps=fps)
     return total
 
 
@@ -1820,22 +1858,16 @@ def generate_episode_audio(
     )
     scene_audios = _enforce_duration_guardrail(scene_audios, ffmpeg_bin=ffmpeg_bin)
 
-    offsets: list[float] = []
-    cursor = 0.0
-    for item in scene_audios:
-        offsets.append(cursor)
-        cursor += item.scene_duration
+    offsets, _ = _estimate_scene_offsets(scene_audios)
 
     srt_path = output_dir / "subtitles.srt"
     write_synchronized_srt(scene_audios, offsets, srt_path)
     return scene_audios, srt_path
 
 
-AUDITION_SCENE_GAP_MS = 90
-AUDITION_LEAD_FILTER = "silenceremove=start_periods=1:start_duration=0.015:start_threshold=-38dB"
-AUDITION_TRAIL_FILTER = (
-    "areverse,silenceremove=start_periods=1:start_duration=0.025:start_threshold=-38dB,areverse"
-)
+AUDITION_SCENE_GAP_MS = 35
+AUDITION_LEAD_FILTER = SILENCE_LEAD_FILTER
+AUDITION_TRAIL_FILTER = SILENCE_TRAIL_FILTER
 
 
 @dataclass(frozen=True)
@@ -1927,7 +1959,7 @@ AUDITION_PRESETS: tuple[AuditionPreset, ...] = (
         filename="05_swara_warm_storyteller.mp3",
         tts_provider="edge",
         voice="hi-IN-SwaraNeural",
-        rate="-3%",
+        rate="+0%",
         pitch="-2Hz",
         eq_filter=SWARA_WARM_EQ_FILTER,
     ),
@@ -1970,7 +2002,7 @@ def _trim_audition_scene_wav(
                 "-i",
                 str(raw_path),
                 "-af",
-                f"{AUDITION_LEAD_FILTER},{AUDITION_TRAIL_FILTER}",
+                SILENCE_TIGHT_FILTER,
                 "-ar",
                 str(TARGET_SAMPLE_RATE),
                 "-ac",

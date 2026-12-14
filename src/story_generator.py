@@ -67,9 +67,9 @@ class SceneScript(BaseModel):
     scene_id: int = Field(ge=1, description="Sequential 1-based scene index.")
     narration_text: str = Field(
         description=(
-            "Dramatic voiceover line in simple spoken Hindi (or configured LANGUAGE): "
-            "scene 1 MUST be a 7-10 word 3-second scroll-stopper hook; scenes 2+ are "
-            "9-11 word Katha beats using clean pauses ('।', '...', and ',')."
+            "Smooth, connected spoken Hindi voiceover line (or configured LANGUAGE) with NO "
+            "'...' ellipses or fragmented stops: scene 1 MUST be an 8-10 word 3-second hook; "
+            "scenes 2+ flow smoothly in complete conversational sentences using ',' and '।'."
         )
     )
     characters_present: list[str] = Field(
@@ -166,8 +166,8 @@ class EpisodeScript(BaseModel):
         min_length=7,
         max_length=8,
         description=(
-            "Exactly 7 to 8 punchy sequential scenes totaling 75 to 85 spoken words "
-            "combined (~42-47 seconds with slow Katha pacing and dramatic pauses)."
+            "Exactly 7 to 8 punchy sequential scenes totaling 95 to 105 spoken words "
+            "combined (~42-47 seconds with natural continuous Swara narration flow)."
         ),
     )
 
@@ -460,14 +460,19 @@ def _language_instructions(language: str) -> str:
         return (
             "Write `narration_text`, `viral_title`, `seo_description`, and "
             "`thumbnail_overlay_text` in SIMPLE, RELATABLE, EVERYDAY SPOKEN HINDI "
-            "(bolchaal ki saral Hindi) in clean Devanagari script—like a deep, "
-            "calm Katha storyteller talking directly to viewers across India. "
-            "WORD SPLIT ACROSS 7-8 SCENES (75-85 words total): "
-            "`scenes[0]` MUST be a punchy 7-10 word 3-second scroll-stopper hook in "
-            "Devanagari (e.g. 'एक ऐसा श्राप, जिसने बदल दिया पूरा रामायण...', "
-            "'क्या आप जानते हैं राम जी का जन्म कैसे हुआ? अगर नहीं, तो जानिए...', or "
-            "'आखिर क्यों रो पड़े थे स्वयं महादेव? सच जानकर चौंक जाएंगे!'). "
-            "`scenes[1:]` MUST hold the remaining 68-76 words across 6-7 scenes. "
+            "(bolchaal ki saral Hindi) in clean Devanagari script—like a gripping "
+            "storyteller talking smoothly and continuously to viewers across India. "
+            "WORD SPLIT ACROSS 7-8 SCENES (95-105 words total): "
+            "`scenes[0]` MUST be a crisp 8-10 word 3-second scroll-stopper hook in "
+            "Devanagari with NO ellipses (e.g. 'एक ऐसा श्राप जिसने बदल दी पूरी अयोध्या की किस्मत!', "
+            "'क्या आप जानते हैं श्रीराम के जन्म की असली कहानी?', or "
+            "'आखिर क्यों रो पड़े थे स्वयं महादेव, जानकर चौंक जाएंगे!'). "
+            "`scenes[1:]` MUST hold the remaining 85-97 words across 6-7 scenes "
+            "(~12-14 words per scene) written as smooth, connected everyday Hindi "
+            "sentences so Swara's natural speaking flow fills 42-47 seconds seamlessly. "
+            "STRICT CONTINUOUS FLOW RULE: NEVER use '...' or '…' ellipses, broken half-"
+            "clauses, or fragmented stops inside `narration_text`; use only natural ',' "
+            "and end-of-sentence '।'/'!'/'?' punctuation so narration sounds unbroken. "
             "STRICTLY FORBIDDEN INTRO WORDS IN SCENE 1 OR ANYWHERE ELSE: NEVER start with "
             "'नमस्कार', 'स्वागत है', 'आज की कहानी में', 'दोस्तों', or slow greetings. "
             "STRICTLY FORBIDDEN HEAVY/ARCHAIC WORDS: NEVER use stiff Sanskritized "
@@ -475,10 +480,9 @@ def _language_instructions(language: str) -> str:
             "'किंकर्तव्यविमूढ़', 'पुत्रहीनता', 'अट्टहास', 'प्राकट्य', or 'संपूर्ण'. "
             "Instead ALWAYS use natural everyday Hindi words everyone understands, "
             "such as 'बदला', 'हैरान कर देने वाला', 'सोचा भी नहीं था', 'भयानक', "
-            "'गायब', 'समझ नहीं आ रहा था', 'कोई बच्चा नहीं था', 'हंसी', 'जन्म', 'पूरा'. "
+            "'गायब', 'समझ नहीं आ रहा था', 'कोई संतान नहीं थी', 'हंसी', 'जन्म', 'पूरा'. "
             "Keep everything in clean Devanagari script (no Latin letters inside Hindi "
-            "lines) with deliberate ',', '...', and '।' pauses so the slow baritone "
-            "Katha narration breathes naturally. Keep Sanskrit shlokas minimal—use at most 1 "
+            "lines). Keep Sanskrit shlokas minimal—use at most 1 "
             "short iconic phrase ONLY if truly impactful, and immediately explain its "
             "simple Hindi meaning right after. For `thumbnail_question`, write a bold, "
             "punchy everyday Hindi curiosity question (6-10 words in Devanagari) "
@@ -491,16 +495,18 @@ def _language_instructions(language: str) -> str:
     if lang == "hinglish":
         return (
             "Write `narration_text` in crisp, everyday conversational Hinglish (Roman "
-            "script, 7-10 word 3-second hook in Scene 1 with ZERO greetings, plus 68-76 "
-            "words across Scenes 2-8; 75-85 words total, using ',', '...', and '.' pauses). "
+            "script, 8-10 word 3-second hook in Scene 1 with ZERO greetings, plus 85-97 "
+            "words across Scenes 2-8; 95-105 words total using smooth connected sentences "
+            "with NO '...' ellipses or fragmented stops). "
             "Write a 6-10 word curiosity `thumbnail_question`, a 4-6 word `thumbnail_subhook` "
             "(e.g. 'Agar Nahi, To Main Batata Hoon!'), simple `viral_title`, and "
             "`thumbnail_overlay_text` (2-3 punchy words, max 18 chars)."
         )
     return (
-        "Write `narration_text` in sharp, conversational storytelling English (7-10 word "
-        "3-second scroll-stopper hook in Scene 1 with zero intro greetings, plus 68-76 "
-        "words across Scenes 2-8; 75-85 words total, using ',', '...', and '.' cadence). "
+        "Write `narration_text` in sharp, conversational storytelling English (8-10 word "
+        "3-second scroll-stopper hook in Scene 1 with zero intro greetings, plus 85-97 "
+        "words across Scenes 2-8; 95-105 words total using smooth connected sentences "
+        "with NO '...' ellipses or fragmented stops). "
         "Write a crisp 6-10 word `thumbnail_question`, a 4-6 word `thumbnail_subhook` "
         "(e.g. 'If Not, Let Me Tell You!'), simple `viral_title`, and "
         "`thumbnail_overlay_text` (2-3 punchy words, max 18 chars)."
@@ -527,16 +533,15 @@ def _build_system_instruction(
         "and epic heroes.\n\n"
         "STRICT 45-SECOND HIGH-RETENTION STRUCTURE & WORD BUDGET:\n"
         "- SCENE COUNT: Generate EXACTLY 7 to 8 scenes.\n"
-        "- TOTAL WORD COUNT: Strictly 75 to 85 spoken words total (~42-47s total Short):\n"
-        "1. MANDATORY 0-3s SCROLL-STOPPER HOOK (`scenes[0]`): Strictly 7-10 spoken Hindi "
-        "words in Devanagari (~2.8-3.5 seconds) engineered to stop scrolling immediately "
-        "(e.g. 'एक ऐसा श्राप, जिसने बदल दिया पूरा रामायण...', 'क्या आप जानते हैं राम जी "
-        "का जन्म कैसे हुआ? अगर नहीं, तो जानिए...', 'आखिर क्यों रो पड़े थे स्वयं महादेव? "
-        "सच जानकर चौंक जाएंगे!'). STRICTLY FORBIDDEN: 'नमस्कार', 'स्वागत है', "
-        "'आज की कहानी में', 'Namaskar doston', 'Swagat hai', 'Welcome back'.\n"
-        "2. MAIN KATHA STORYTELLING (`scenes[1]` through `scenes[N-1]`): Hold the main story "
-        "arc in 68-76 spoken words across the remaining 6-7 scenes (~9-11 words per scene) "
-        "with natural Katha pauses.\n"
+        "- TOTAL WORD COUNT: Strictly 95 to 105 spoken words total (~42-47s at +0% natural flow):\n"
+        "1. MANDATORY 0-3s SCROLL-STOPPER HOOK (`scenes[0]`): Strictly 8-10 spoken Hindi "
+        "words in Devanagari (~2.8-3.5 seconds) engineered to stop scrolling immediately, "
+        "with NO '...' ellipses (e.g. 'एक ऐसा श्राप जिसने बदल दी पूरी अयोध्या की किस्मत!', "
+        "'क्या आप जानते हैं श्रीराम के जन्म की असली कहानी?'). STRICTLY FORBIDDEN: "
+        "'नमस्कार', 'स्वागत है', 'आज की कहानी में', 'Namaskar doston', 'Swagat hai', 'Welcome back'.\n"
+        "2. CONTINUOUS STORYTELLING (`scenes[1]` through `scenes[N-1]`): Hold the main story "
+        "arc in 85-97 spoken words across the remaining 6-7 scenes (~12-14 words per scene) "
+        "using smooth, connected sentences with ZERO '...' ellipses or fragmented stops.\n"
         "3. CLIFFHANGER ENDING (Final Scene): Tight dramatic unresolved tension so "
         "viewers immediately watch the next episode.\n\n"
         "VISUAL & AUDIO CHOREOGRAPHY:\n"
@@ -602,8 +607,9 @@ def _build_user_prompt(
         f"Previous Episode Summary: {last_summary or 'None (Series Premiere)'}\n"
         f"Previous Cliffhanger to Resolve/Continue: {last_cliffhanger or 'None (Open immediately with dramatic hook)'}\n\n"
         "Return strictly valid JSON matching EpisodeScript with 7-8 scenes: "
-        "Scene 1 = 7-10 word 3-second scroll-stopper hook (no greetings); "
-        "Scenes 2+ = 68-76 words total (75-85 overall) in simple everyday spoken language."
+        "Scene 1 = 8-10 word 3-second scroll-stopper hook (no greetings, no '...'); "
+        "Scenes 2+ = 85-97 words total (95-105 overall) in smooth connected everyday "
+        "sentences with NO '...' ellipses or fragmented stops."
     )
 
 
@@ -621,14 +627,14 @@ def _build_dry_run_fallback_script(
 
     if lang in ("hi", "hindi"):
         narrations = [
-            "एक ऐसा श्राप, जिसने बदल दिया पूरा रामायण...",
-            "सोने की लंका से, रावण का डर फैल रहा था।",
-            "राजा दशरथ भी दुखी थे, उनके कोई संतान नहीं थी।",
-            "तब गुरु वशिष्ठ ने, संतान प्राप्ति का बड़ा यज्ञ करवाया।",
-            "मंत्र गूंजे... और अचानक यज्ञ की आग से रोशनी निकली!",
-            "अग्नि से, अमृत खीर लेकर एक दिव्य देव बाहर आए।",
-            "स्वर्ग से आवाज आई, अब खुद भगवान धरती पर आएंगे!",
-            "क्या रावण का अंत शुरू हो गया... देखिए अगला भाग!",
+            "एक ऐसा श्राप जिसने बदल दी पूरी अयोध्या की किस्मत!",
+            "सोने की लंका से रावण का खौफ तीनों लोकों में फैल रहा था।",
+            "उधर अयोध्या में राजा दशरथ अपने खाली सिंहासन को देखकर बेहद दुखी थे।",
+            "तब गुरु वशिष्ठ की सलाह पर उन्होंने संतान के लिए बड़ा यज्ञ करवाया।",
+            "सरयू के किनारे मंत्र गूंजे और अचानक यज्ञ की आग आसमान छूने लगी।",
+            "उसी आग के बीच से दिव्य देव पवित्र अमृत खीर लेकर बाहर आए।",
+            "आकाश से आवाज आई कि अब स्वयं भगवान धरती पर जन्म लेने वाले हैं।",
+            "क्या यहीं से रावण के अंत की शुरुआत हुई, देखिए अगले भाग में!",
         ]
         viral_title = f"रावण क्यों कांप उठा था? 😱 | Ramayana Ep {ep_num} #Shorts"
         overlay_text = "आगे क्या हुआ?"
@@ -646,14 +652,14 @@ def _build_dry_run_fallback_script(
         )
     elif lang == "hinglish":
         narrations = [
-            "Ek aisa shraap, jisne badal diya poora Ramayana...",
-            "Sone ki Lanka se, Ravan ka dar phail raha tha.",
-            "Raja Dasharatha dukhi the, unke ghar koi santaan nahi thi.",
-            "Tab Guru Vashishtha ne, ek paavan yajna ka aarambh karwaya.",
-            "Ved mantr goonje... aur achanak agni se tez roshni nikli!",
-            "Yajna kund se, amrit kheer lekar divya dev baahar aaye.",
-            "Aakashvani hui, ab swayam Shri Hari dharti par avtar lenge!",
-            "Kya Lanka ka ant shuru ho gaya... dekhiye agla bhaag!",
+            "Ek aisa shraap jisne badal di poori Ayodhya ki kismat!",
+            "Sone ki Lanka se Ravan ka khauf teeno lokon mein phail raha tha.",
+            "Udhar Ayodhya mein Raja Dasharatha apne khaali singhasan ko dekhkar behad dukhi the.",
+            "Tab Guru Vashishtha ki salaah par unhone santaan ke liye bada yajna karwaya.",
+            "Saryu ke kinaare mantr goonje aur achanak yajna ki aag aasman chhoone lagi.",
+            "Usi aag ke beech se divya dev pavitra amrit kheer lekar baahar aaye.",
+            "Aakash se aawaz aayi ki ab swayam Bhagwan dharti par janm lene waale hain.",
+            "Kya yahin se Ravan ke ant ki shuruaat hui, dekhiye agle bhaag mein!",
         ]
         viral_title = f"Ayodhya Yajna Se Kyon Kaanpa Ravan? 😱 | Ep {ep_num} #Shorts"
         overlay_text = "Lanka Ka Ant Shuru!"
@@ -670,14 +676,14 @@ def _build_dry_run_fallback_script(
         )
     else:
         narrations = [
-            "Why did golden Lanka tremble before Ram was born?",
-            "From golden Lanka, Ravana's fierce terror shook every sacred realm.",
-            "Beside the Sarayu, noble King Dasharatha mourned an empty throne.",
-            "Guided by Guru Vashishtha, the king ignited a sacred fire.",
-            "Ancient Vedic chants echoed... as golden flames pierced the sky!",
-            "Suddenly, a radiant celestial messenger rose holding divine golden nectar.",
-            "Heaven thundered, Lord Vishnu himself walks toward earth tonight!",
-            "Has Ravana's final countdown begun... watch the next episode!",
+            "Why did golden Lanka tremble even before Ram was born?",
+            "From his golden palace, demon king Ravana spread dark terror across every realm.",
+            "Beside the sacred Sarayu, noble King Dasharatha worried deeply over his empty throne.",
+            "Following Guru Vashishtha's advice, the king began a sacred fire ritual for children.",
+            "Ancient Vedic chants echoed loudly as soaring golden flames touched the evening sky.",
+            "Out of that blazing fire stepped a radiant messenger holding sweet celestial nectar.",
+            "A voice from heaven declared that Lord Vishnu himself would soon walk earth.",
+            "Had Ravana's final countdown truly begun now, watch our next exciting episode!",
         ]
         viral_title = f"Why Lanka Trembled Before Ram's Birth 😱 | Ep {ep_num} #Shorts"
         overlay_text = "Doom Of Lanka!"
@@ -866,14 +872,14 @@ def generate_episode_script(
 
                 if best_fallback_script is None or (
                     total_words > sum(len(s.narration_text.split()) for s in best_fallback_script.scenes)
-                    and total_words <= 88
+                    and total_words <= 108
                 ):
                     best_fallback_script = enriched
 
-                if total_words < 75 and attempt < max_retries:
+                if total_words < 95 and attempt < max_retries:
                     logger.warning(
                         "Gemini (%s) draft under word budget (%d total words: hook=%d, story=%d; "
-                        "target 75-85 across 7-8 scenes); refining...",
+                        "target 95-105 across 7-8 scenes); refining...",
                         model_name,
                         total_words,
                         hook_words,
@@ -882,9 +888,9 @@ def generate_episode_script(
                     active_prompt = (
                         f"{user_prompt}\n\nIMPORTANT WORD-BUDGET CORRECTION: Your previous draft "
                         f"had {total_words} words across {len(enriched.scenes)} scenes. Generate "
-                        "EXACTLY 8 scenes totaling 78-85 spoken words: Scene 1 = 7-10 word 3s hook "
-                        "(no greetings), Scenes 2-8 = 68-76 words combined (10-11 words per scene "
-                        "using ',' and '...' for dramatic Katha pauses)."
+                        "EXACTLY 8 scenes totaling 95-105 spoken words: Scene 1 = 8-10 word 3s hook "
+                        "(no greetings, no '...'), Scenes 2-8 = 85-97 words combined (~12-14 words "
+                        "per scene using smooth connected sentences with zero '...' ellipses)."
                     )
                     continue
 
