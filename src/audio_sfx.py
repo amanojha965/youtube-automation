@@ -174,14 +174,15 @@ def resolve_or_generate_bgm(
 def synthesize_transition_sfx(
     work_dir: Path,
     ffmpeg_bin: str | None = None,
-) -> tuple[Path, Path]:
-    """Synthesize subtle stereo whoosh and dramatic impact transition SFX clips."""
+) -> tuple[Path, Path, Path]:
+    """Synthesize subtle stereo whoosh, dramatic impact, and sacred bell transition SFX."""
     ff = ffmpeg_bin or resolve_ffmpeg_binary()
     sfx_dir = work_dir / "sfx"
     sfx_dir.mkdir(parents=True, exist_ok=True)
 
     whoosh_path = sfx_dir / "whoosh.wav"
     impact_path = sfx_dir / "impact.wav"
+    bell_path = sfx_dir / "bell.wav"
 
     whoosh_graph = (
         f"anoisesrc=color=pink:r={AUDIO_SAMPLE_RATE}:d=0.45,"
@@ -201,14 +202,30 @@ def synthesize_transition_sfx(
         f"aevalsrc='{impact_expr}|{impact_expr}':s={AUDIO_SAMPLE_RATE}:d=0.60,"
         "lowpass=f=280,"
         "afade=t=out:st=0.38:d=0.22,"
-        "volume=0.26[out]"
+        "volume=0.24[out]"
     )
     _run_ffmpeg_audio(
         [ff, "-y", "-filter_complex", impact_graph, "-map", "[out]", "-c:a", "pcm_s16le", str(impact_path.resolve())],
         label="sfx_impact",
     )
 
-    return whoosh_path, impact_path
+    # Warm temple ghanti chime (528 Hz + harmonic partials) for devotional hook lock
+    bell_expr = (
+        "(0.55*sin(2*PI*528*t)*exp(-3.4*t)+0.28*sin(2*PI*1056*t)*exp(-5.0*t)"
+        "+0.12*sin(2*PI*1584*t)*exp(-6.5*t))"
+    )
+    bell_graph = (
+        f"aevalsrc='{bell_expr}|{bell_expr}':s={AUDIO_SAMPLE_RATE}:d=0.90,"
+        "lowpass=f=2600,"
+        "afade=t=out:st=0.55:d=0.35,"
+        "volume=0.15[out]"
+    )
+    _run_ffmpeg_audio(
+        [ff, "-y", "-filter_complex", bell_graph, "-map", "[out]", "-c:a", "pcm_s16le", str(bell_path.resolve())],
+        label="sfx_bell",
+    )
+
+    return whoosh_path, impact_path, bell_path
 
 
 def build_transition_sfx_cues(
@@ -216,20 +233,32 @@ def build_transition_sfx_cues(
     start_offsets: list[float],
     work_dir: Path,
     ffmpeg_bin: str | None = None,
-    max_cues: int = 4,
+    max_cues: int = 5,
 ) -> list[SfxCue]:
-    """Generate transition SFX and select up to max_cues clean placement timestamps."""
+    """Generate transition SFX with opening impact + guaranteed hook-to-story accent."""
     if not script.scenes or len(script.scenes) != len(start_offsets):
         return []
 
-    whoosh_path, impact_path = synthesize_transition_sfx(work_dir, ffmpeg_bin=ffmpeg_bin)
+    whoosh_path, impact_path, bell_path = synthesize_transition_sfx(work_dir, ffmpeg_bin=ffmpeg_bin)
     cues: list[SfxCue] = []
 
-    # Opening hook accent
+    # Opening 0.0s hook impact to capture immediate scroll attention
     cues.append(SfxCue(sfx_path=impact_path, start_sec=0.0, kind="impact"))
 
-    prev_mood = script.scenes[0].mood
-    for idx in range(1, len(script.scenes)):
+    # Subtle bell/whoosh right at the ~3.0s transition from Scene 1 hook to main Katha story
+    if len(script.scenes) > 1:
+        hook_end_cue = max(start_offsets[1] - 0.12, 0.25)
+        hook_sfx = bell_path if script.bgm_mood == "devotional" else whoosh_path
+        cues.append(
+            SfxCue(
+                sfx_path=hook_sfx,
+                start_sec=hook_end_cue,
+                kind="bell" if script.bgm_mood == "devotional" else "whoosh",
+            )
+        )
+
+    prev_mood = script.scenes[1].mood if len(script.scenes) > 1 else script.scenes[0].mood
+    for idx in range(2, len(script.scenes)):
         if len(cues) >= max_cues:
             break
         scene = script.scenes[idx]
@@ -240,7 +269,6 @@ def build_transition_sfx_cues(
         if not is_major_shift:
             continue
 
-        # Place whoosh slightly leading into the scene transition (or at offset)
         cue_time = max(start_offsets[idx] - 0.15, 0.0)
         if scene.mood == "intense" and scene.transition_sfx:
             cues.append(SfxCue(sfx_path=impact_path, start_sec=cue_time, kind="impact"))

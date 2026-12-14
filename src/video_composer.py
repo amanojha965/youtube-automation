@@ -77,9 +77,12 @@ def _validate_media_inputs(
 
 
 def _choreograph_motions(script: EpisodeScript) -> list[str]:
-    """Ensure dynamic alternating camera choreography without consecutive repeats."""
+    """Ensure Scene 1 opens with energetic zoom_in and alternating subsequent motions."""
     chosen: list[str] = []
     for idx, scene in enumerate(script.scenes):
+        if idx == 0:
+            chosen.append("zoom_in")
+            continue
         candidate = scene.camera_motion or CAMERA_CHOREOGRAPHY_CYCLE[idx % len(CAMERA_CHOREOGRAPHY_CYCLE)]
         if chosen and candidate == chosen[-1]:
             # Pick next distinct motion in choreography cycle
@@ -93,15 +96,21 @@ def _choreograph_motions(script: EpisodeScript) -> list[str]:
     return chosen
 
 
-def _build_zoompan_filter(motion: str, total_frames: int) -> str:
-    """Construct smooth 2x-oversampled zoompan filter for 5 dynamic Ken Burns motions."""
+def _build_zoompan_filter(motion: str, total_frames: int, is_hook: bool = False) -> str:
+    """Construct smooth 2x-oversampled zoompan filter, with 1.00->1.12 hook zoom on Scene 1."""
     n = max(total_frames - 1, 1)
     pre = (
         f"scale={VIDEO_WIDTH * 2}:{VIDEO_HEIGHT * 2}:force_original_aspect_ratio=increase,"
         f"crop={VIDEO_WIDTH * 2}:{VIDEO_HEIGHT * 2},setsar=1"
     )
 
-    if motion == "zoom_out":
+    if is_hook:
+        zp = (
+            f"zoompan=z='1.0+0.12*(on/{n})':"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"d={total_frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS}"
+        )
+    elif motion == "zoom_out":
         zp = (
             f"zoompan=z='1.14-0.14*(on/{n})':"
             f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
@@ -176,15 +185,16 @@ def _render_scene_clips(
     clip_paths: list[Path] = []
     clip_durations: list[float] = []
 
-    for scene, img_path, audio_info, motion in zip(
-        script.scenes, image_paths, scene_audios, motions
+    for idx, (scene, img_path, audio_info, motion) in enumerate(
+        zip(script.scenes, image_paths, scene_audios, motions)
     ):
         min_dur = max(audio_info.scene_duration, fade_dur + 0.5)
         n_frames = max(int(round(min_dur * VIDEO_FPS)), fade_frames + 15)
         actual_dur = n_frames / VIDEO_FPS
 
+        is_hook = idx == 0 or scene.scene_id == 1
         clip_path = clips_dir / f"scene_{scene.scene_id:02d}.mp4"
-        vf = _build_zoompan_filter(motion, n_frames)
+        vf = _build_zoompan_filter(motion, n_frames, is_hook=is_hook)
 
         cmd = [
             ffmpeg_bin,
@@ -208,13 +218,14 @@ def _render_scene_clips(
             "-an",
             str(clip_path),
         ]
-        _run_ffmpeg(cmd, step_name=f"scene_{scene.scene_id:02d}_{motion}")
+        step_label = "scene_01_hook_zoom_in" if is_hook else f"scene_{scene.scene_id:02d}_{motion}"
+        _run_ffmpeg(cmd, step_name=step_label)
         clip_paths.append(clip_path)
         clip_durations.append(actual_dur)
         logger.info(
             "Rendered scene %02d clip (%s, %d frames, %.2fs).",
             scene.scene_id,
-            motion,
+            "hook_zoom_in" if is_hook else motion,
             n_frames,
             actual_dur,
         )
