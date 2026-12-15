@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 11,
-  "total_episodes_published": 10,
-  "last_episode_summary": "Shri Ram defeats Tataka and defends Siddhashrama by defeating Subahu to protect Rishi Vishwamitra's yajna.",
-  "last_cliffhanger": "क्या अहिल्या का होगा उद्धार? जानिए अगले एपिसोड में।",
+  "next_episode_number": 12,
+  "total_episodes_published": 11,
+  "last_episode_summary": "Shri Ram successfully defends Siddhashrama and liberates Ahalya from her stone curse while journeying toward Mithila.",
+  "last_cliffhanger": "क्या टूटेगा शिवधनुष और क्या होगा सीता स्वयंवर? जानिए अगले एपिसोड में।",
   "story_memory_summary": [
-    {
-      "episode_number": 6,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Shri Ram and his brothers grow up in Ayodhya, charming everyone with their divine childhood acts and infinite love."
-    },
     {
       "episode_number": 7,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "Shri Ram defeats Tataka and defends Siddhashrama by defeating Subahu to protect Rishi Vishwamitra's yajna."
+    },
+    {
+      "episode_number": 11,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Shri Ram successfully defends Siddhashrama and liberates Ahalya from her stone curse while journeying toward Mithila."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -128,6 +128,15 @@
       "summary": "Shri Ram defeats Tataka and defends Siddhashrama by defeating Subahu to protect Rishi Vishwamitra's yajna.",
       "cliffhanger": "क्या अहिल्या का होगा उद्धार? जानिए अगले एपिसोड में।",
       "video_id": "Z1rjX0-kiE0"
+    },
+    {
+      "episode_number": 11,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "अहिल्या का उद्धार और मिथिला यात्रा! 😱 | Ep 11 #Shorts",
+      "summary": "Shri Ram successfully defends Siddhashrama and liberates Ahalya from her stone curse while journeying toward Mithila.",
+      "cliffhanger": "क्या टूटेगा शिवधनुष और क्या होगा सीता स्वयंवर? जानिए अगले एपिसोड में।",
+      "video_id": "UYR0K6yJkMc"
     }
   ]
 }
