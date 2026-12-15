@@ -91,7 +91,7 @@ class SceneScript(BaseModel):
     image_prompt: str = Field(
         description=(
             "Vivid 3D animated scene composition prompt describing action, emotion, "
-            "rim lighting, and framing without any text or subtitles."
+            "environment, lighting, and vertical 9:16 framing without any text or subtitles."
         )
     )
 
@@ -161,6 +161,15 @@ class EpisodeScript(BaseModel):
     next_arc_ready: bool = Field(
         default=False,
         description="Set true only if this episode concludes the current major chapter.",
+    )
+    character_bible: str = Field(
+        description=(
+            "Mandatory locked character appearance guide for every recurring character in "
+            "this episode (e.g. 'Lord Rama: serene young prince, glowing dusky-blue skin, "
+            "ornate golden mukut crown, saffron silk dhoti, rudraksha mala, holding a "
+            "golden bow; Sage Vishwamitra: elderly radiant rishi with white matted hair, "
+            "long white beard, saffron robes, wooden kamandalu')."
+        )
     )
     scenes: list[SceneScript] = Field(
         min_length=7,
@@ -337,6 +346,7 @@ def _normalize_thumbnail_hook(
     cleaned = " ".join(raw_text.replace('"', "").replace("'", "").split()).strip()
     if not cleaned:
         return fallback
+    had_qmark = cleaned.endswith("?")
     words = cleaned.split()
     if len(words) <= max_words and len(cleaned) <= max_chars:
         return cleaned
@@ -347,7 +357,10 @@ def _normalize_thumbnail_hook(
             kept.append(word)
         else:
             break
-    return " ".join(kept) if kept else cleaned[:max_chars].strip()
+    result = " ".join(kept) if kept else cleaned[:max_chars].strip()
+    if had_qmark and not result.endswith("?"):
+        result = result.rstrip("।,! ") + "?"
+    return result
 
 
 def _ensure_seo_hashtags(description: str, target_count: int = 15) -> str:
@@ -376,7 +389,7 @@ def inject_character_bible(
     script: EpisodeScript,
     character_bible: dict[str, Any],
 ) -> EpisodeScript:
-    """Prepend art_style_anchor and inject locked character visuals across all scenes."""
+    """Lock canonical episode character_bible string and normalize scene metadata."""
     art_anchor = character_bible.get("art_style_anchor", DEFAULT_ART_STYLE_ANCHOR)
     characters = character_bible.get("characters", {})
     alias_map, patterns = _build_character_lookup(character_bible)
@@ -395,23 +408,28 @@ def inject_character_bible(
             if c not in all_episode_chars:
                 all_episode_chars.append(c)
 
-        char_locks = [
-            characters[name]["visual_prompt_lock"]
-            for name in canonical_chars
-            if name in characters and characters[name].get("visual_prompt_lock")
-        ]
+        scene.image_prompt = " ".join(scene.image_prompt.strip().rstrip(".").split())
 
-        base_prompt = scene.image_prompt.strip().rstrip(".")
-        # Avoid duplicating art_anchor if already present
-        if art_anchor.lower() in base_prompt.lower():
-            parts = [base_prompt]
-        else:
-            parts = [art_anchor, base_prompt]
+    bible_text = " ".join((getattr(script, "character_bible", "") or "").split()).strip().strip(";")
+    canonical_entries: list[str] = []
+    for name in all_episode_chars:
+        lock = characters.get(name, {}).get("visual_prompt_lock", "").strip()
+        if not lock:
+            continue
+        if name.lower() not in bible_text.lower():
+            canonical_entries.append(f"{name}: {lock}")
 
-        if char_locks:
-            parts.append("Characters: " + "; ".join(char_locks))
-        parts.append("Vertical 9:16 framing, rich dramatic color grading, strictly no text")
-        scene.image_prompt = ". ".join(parts)
+    if bible_text and canonical_entries:
+        script.character_bible = f"{bible_text}; {'; '.join(canonical_entries)}"
+    elif not bible_text and canonical_entries:
+        script.character_bible = "; ".join(canonical_entries)
+    elif bible_text:
+        script.character_bible = bible_text
+    else:
+        script.character_bible = (
+            "Indian epic 3D animated characters with luminous expressive faces, ornate golden "
+            "crowns and jewelry, flowing traditional silk attire, divine radiant aura"
+        )
 
     thumb_chars = _resolve_characters_in_text(
         all_episode_chars[:2],
@@ -438,8 +456,8 @@ def inject_character_bible(
     script.thumbnail_overlay_text = _clamp_overlay_text(script.thumbnail_overlay_text, max_len=18)
     script.thumbnail_question = _normalize_thumbnail_hook(
         script.thumbnail_question,
-        max_words=11,
-        max_chars=78,
+        max_words=14,
+        max_chars=90,
         fallback="क्या आप जानते हैं इस कथा का असली सच?",
     )
     script.thumbnail_subhook = _normalize_thumbnail_hook(
@@ -546,6 +564,9 @@ def _build_system_instruction(
         "viewers immediately watch the next episode.\n\n"
         "VISUAL & AUDIO CHOREOGRAPHY:\n"
         f"- Use exact canonical names in `characters_present`: {char_names}.\n"
+        "- Populate mandatory `character_bible` with crisp, identical visual locks "
+        "(skin tone, age, crown/hair, clothing colors, signature weapon/props) for every "
+        "recurring character so all 8 scenes share consistent face and costume design.\n"
         "- Alternate `camera_motion` creatively across scenes ('zoom_in', 'zoom_out', "
         "'pan_left', 'pan_right', 'tilt_up', 'tilt_down').\n"
         "- Set `bgm_mood` and per-scene `mood` accurately ('calm', 'intense', 'devotional') "
@@ -753,6 +774,16 @@ def _build_dry_run_fallback_script(
         "and glowing golden aura of Shri Ram, intense facial expressions, high-contrast "
         "fiery orange and divine blue rim lighting, cinematic shallow depth of field"
     )
+    episode_character_bible = (
+        "Ravana: towering obsidian-bronze demon king with fierce glowing amber eyes, "
+        "ornate emerald-gold crown, crimson-black embroidered silk armor; "
+        "King Dasharatha: elderly noble bearded Ayodhya monarch wearing royal crimson-gold robes "
+        "and pearl necklaces; "
+        "Rishi Vashishtha: serene radiant elderly sage with white matted hair, white beard, "
+        "saffron robes, rudraksha mala; "
+        "Shri Ram: serene young divine prince with luminous sky-blue skin, ornate golden "
+        "mukut crown, saffron-gold silk dhoti, holding a gleaming golden bow"
+    )
 
     return EpisodeScript(
         episode_number=ep_num,
@@ -772,6 +803,7 @@ def _build_dry_run_fallback_script(
         ),
         cliffhanger_hook="Ravana's crown trembles in Lanka as Shri Ram's divine birth approaches.",
         next_arc_ready=bool(roadmap_ctx.get("is_chapter_finale", False)),
+        character_bible=episode_character_bible,
         scenes=scenes,
     )
 

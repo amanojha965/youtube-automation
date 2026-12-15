@@ -264,7 +264,7 @@ def main(argv: list[str] | None = None) -> int:
         bgm_dir=BGM_DIR,
     )
 
-    # 5. Automated High-CTR Thumbnail & Metadata Bundle
+    # 5. Automated High-CTR Thumbnail (using HD hero episode image) & Metadata Bundle
     thumbnail_path = generate_thumbnail(
         script=script,
         negative_prompt_rules=negative_rules,
@@ -273,6 +273,7 @@ def main(argv: list[str] | None = None) -> int:
         dry_run=args.dry_run,
         thumbnail_question=script.thumbnail_question,
         thumbnail_subhook=script.thumbnail_subhook,
+        scene_images=image_paths,
     )
     metadata_path = _write_metadata_bundle(script, OUTPUT_ROOT / "metadata.json")
 

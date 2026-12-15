@@ -46,7 +46,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
+          cache: 'pip'
 
       - name: Install FFmpeg, Devanagari Fonts, and Libraqm
         run: |
@@ -62,14 +62,13 @@ jobs:
         env:
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
-          YOUTUBE_PLAYLIST_ID: ${{ secrets.YOUTUBE_PLAYLIST_ID }}
           GEMINI_MODEL: "gemini-3.5-flash"
-          LANGUAGE: ${{ github.event.inputs.language || 'hi' }}
+          LANGUAGE: "hi"
           TTS_PROVIDER: "edge"
           TTS_GENDER: "female"
           TTS_VOICE: "hi-IN-SwaraNeural"

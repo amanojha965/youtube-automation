@@ -14,7 +14,7 @@ from typing import Iterable
 import requests
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps, features
 
-from src.image_generator import compute_scene_seed, generate_single_image
+from src.image_generator import _generate_branded_fallback_card
 from src.security import redact_secrets
 from src.story_generator import EpisodeScript
 from src.voice_generator import resolve_ffmpeg_binary
@@ -151,13 +151,13 @@ def _find_bold_font_path(needs_devanagari: bool) -> tuple[str | None, int]:
 
 
 def _apply_cinematic_scrims(img: Image.Image) -> Image.Image:
-    """Apply subtle radial vignette plus smooth rgba(0,0,0,0.78) top/bottom dark scrims."""
+    """Apply subtle radial vignette plus smooth rgba(0,0,0,0.82) top/bottom dark scrims."""
     width, height = img.size
     rgba = img.convert("RGBA")
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
 
-    max_scrim_alpha = int(round(255 * 0.78))  # 199 (~rgba(0,0,0,0.78))
+    max_scrim_alpha = int(round(255 * 0.82))  # 209 (~rgba(0,0,0,0.82))
 
     # Top dark gradient scrim across upper hook safe zone
     top_band = int(height * (0.31 if height > width else 0.38))
@@ -256,9 +256,9 @@ def _draw_badges_and_logo(img: Image.Image, episode_number: int) -> Image.Image:
 
 
 def _compute_subhook_banner_box(width: int, height: int, subhook_text: str) -> tuple[int, int, int, int]:
-    """Compute pill banner box inside safe zone (y ~ 1380-1520 on 1080x1920)."""
+    """Compute pill banner box inside safe zone (y=1380..1510 on 1080x1920)."""
     if height > width:
-        y_center = int(height * (1450.0 / 1920.0))  # 1450 px (strictly in 1380-1520 zone)
+        y_center = int(height * (1446.0 / 1920.0))  # center 1446 -> [1388..1504] inside 1380..1510
         pill_h = int(height * (116.0 / 1920.0))     # ~116 px tall
         min_w = int(width * 0.58)
         max_w = int(width * 0.88)
@@ -444,7 +444,7 @@ def _burn_curiosity_text_with_pillow(
     max_line_w = int(width * 0.88)
     q_font_size = int(min(width, height) * (0.078 if width < height else 0.095))
     min_q_size = 34
-    stroke_w = 8 if width >= 1000 else 6
+    stroke_w = 10 if width >= 1000 else 7
 
     q_font = _load_font(q_font_size)
     while q_font_size >= min_q_size:
@@ -599,7 +599,7 @@ def _burn_curiosity_text_via_ass(
         "BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, "
         "BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: ThumbQuestion,{font_name},{q_font_size},&H00FFFFFF,&H00FFFFFF,&H00000000,"
-        "&HDC000000,-1,0,0,0,100,100,0,0,1,8,5,8,48,48,20,1\n"
+        "&HDC000000,-1,0,0,0,100,100,0,0,1,10,5,8,48,48,20,1\n"
         f"Style: ThumbSubhook,{font_name},{cta_font_size},&H00FFFFFF,&H00FFFFFF,&H00000028,"
         "&HB4000000,-1,0,0,0,100,100,0,0,1,3,2,5,40,40,20,1\n\n"
         "[Events]\n"
@@ -678,20 +678,77 @@ def _save_jpeg_under_limit(img: Image.Image, output_path: Path) -> Path:
     )
 
 
+def _select_best_hero_scene(
+    script: EpisodeScript,
+    scene_images: list[Path] | None,
+    work_dir: Path,
+    hero_image_path: Path | None = None,
+) -> Path | None:
+    """Pick the strongest HD scene (scene_01 or peak climax) directly from episode visuals."""
+    if hero_image_path and hero_image_path.is_file() and hero_image_path.stat().st_size > 10_000:
+        return hero_image_path
+
+    candidates = [p for p in (scene_images or []) if p.is_file() and p.stat().st_size > 10_000]
+    if not candidates:
+        candidates = [
+            p for p in sorted((work_dir / "images").glob("scene_*.png"))
+            if p.is_file() and p.stat().st_size > 10_000
+        ]
+    if not candidates:
+        return None
+
+    # Prefer genuine >50KB generated hero frames; favor scene_01 or peak climax with characters
+    high_res = [p for p in candidates if p.stat().st_size > 50 * 1024] or candidates
+    climax_scene_id = max(len(script.scenes) - 1, 1)
+    max_bytes = max(p.stat().st_size for p in high_res) or 1
+
+    best_path = high_res[0]
+    best_score = -1.0
+    for idx, img_path in enumerate(candidates):
+        if img_path not in high_res:
+            continue
+        scene = script.scenes[idx] if idx < len(script.scenes) else None
+        score = (img_path.stat().st_size / max_bytes) * 1.5
+        if scene is not None:
+            prompt_l = scene.image_prompt.lower()
+            if scene.scene_id == 1:
+                score += 2.6
+            if scene.scene_id == climax_scene_id:
+                score += 1.6
+            if scene.characters_present:
+                score += 2.5
+            if any(k in prompt_l for k in ("portrait", "close-up", "closeup", "standing", "glowing", "bow")):
+                score += 1.4
+            if any(k in prompt_l for k in ("aerial", "palace", "temple", "clouds", "sky", "landscape", "feet")):
+                score -= 1.5
+            if scene.mood == "intense":
+                score += 1.6
+            elif scene.mood == "devotional":
+                score += 0.6
+            if scene.transition_sfx:
+                score += 0.6
+        if score > best_score:
+            best_score = score
+            best_path = img_path
+    return best_path
+
+
 def generate_thumbnail(
     script: EpisodeScript,
-    negative_prompt_rules: Iterable[str],
-    work_dir: Path,
-    final_output_path: Path,
+    negative_prompt_rules: Iterable[str] | None = None,
+    work_dir: Path | None = None,
+    final_output_path: Path | None = None,
     dry_run: bool = False,
     thumbnail_question: str | None = None,
     thumbnail_subhook: str | None = None,
+    scene_images: list[Path] | None = None,
+    hero_image_path: Path | None = None,
 ) -> Path:
-    """Generate a single-hero curiosity thumbnail with bold Hindi hook, CTA banner, and EP badge."""
+    """Build HD hero thumbnail directly from existing episode visuals without external API calls."""
+    _ = negative_prompt_rules, dry_run  # retained for call-site compatibility
+    active_work_dir = work_dir or (PROJECT_ROOT / "output" / f"episode_{script.episode_number:03d}")
+    output_target = final_output_path or (PROJECT_ROOT / "output" / "thumbnail.jpg")
     width, height = _resolve_thumbnail_dimensions()
-    raw_thumb_path = work_dir / "thumbnail_raw.png"
-    seed = compute_scene_seed(script.episode_number, 999)
-    negative_prompt = ", ".join(negative_prompt_rules)
 
     question_text = (
         thumbnail_question
@@ -704,39 +761,42 @@ def generate_thumbnail(
         or DEFAULT_SUBHOOK
     ).strip()
 
+    chosen_hero = _select_best_hero_scene(
+        script=script,
+        scene_images=scene_images,
+        work_dir=active_work_dir,
+        hero_image_path=hero_image_path,
+    )
+    if chosen_hero is None:
+        chosen_hero = _generate_branded_fallback_card(
+            palette_index=(script.episode_number % 4),
+            seed=script.episode_number,
+            output_path=active_work_dir / "thumbnail_raw.png",
+            width=width,
+            height=height,
+        )
+
     logger.info(
-        "Generating curiosity-hook thumbnail (%dx%d) | hook='%s' | cta='%s'...",
+        "Generating HD hero thumbnail (%dx%d) from %s | hook='%s' | cta='%s'...",
         width,
         height,
+        chosen_hero.name,
         question_text,
         subhook_text,
     )
 
-    fallback_scene = work_dir / "images" / "scene_01.png"
-    saved_raw, _, _ = generate_single_image(
-        prompt=script.thumbnail_prompt,
-        negative_prompt=negative_prompt,
-        seed=seed,
-        output_path=raw_thumb_path,
-        width=width,
-        height=height,
-        dry_run=dry_run,
-        label="Thumbnail",
-        palette_index=(script.episode_number % 4),
-        previous_valid_path=fallback_scene if fallback_scene.is_file() else None,
-    )
-
-    with Image.open(saved_raw) as base:
+    with Image.open(chosen_hero) as base:
         hero = ImageOps.fit(
             base.convert("RGB"),
             (width, height),
             method=Image.Resampling.LANCZOS,
-            centering=(0.5, 0.5),
+            centering=(0.5, 0.45),
         )
 
-    # +15% contrast & color pop + subtle vignette & rgba(0,0,0,0.78) top/bottom scrims
-    hero = ImageEnhance.Contrast(hero).enhance(1.15)
-    hero = ImageEnhance.Color(hero).enhance(1.15)
+    # Subtle contrast, color pop, sharpness boost + vignette & rgba(0,0,0,0.82) scrims
+    hero = ImageEnhance.Contrast(hero).enhance(1.14)
+    hero = ImageEnhance.Color(hero).enhance(1.14)
+    hero = ImageEnhance.Sharpness(hero).enhance(1.15)
     hero = _apply_cinematic_scrims(hero)
     hero = _draw_badges_and_logo(hero, episode_number=script.episode_number)
 
@@ -758,7 +818,7 @@ def generate_thumbnail(
                 question_lines=question_lines,
                 subhook_text=subhook_text,
                 banner_box=banner_box,
-                work_dir=work_dir,
+                work_dir=active_work_dir,
             )
         else:
             hero = _burn_curiosity_text_with_pillow(
@@ -768,8 +828,8 @@ def generate_thumbnail(
                 banner_box=banner_box,
             )
 
-    final_path = _save_jpeg_under_limit(hero, final_output_path)
-    episode_copy = work_dir / "thumbnail.jpg"
+    final_path = _save_jpeg_under_limit(hero, output_target)
+    episode_copy = active_work_dir / "thumbnail.jpg"
     if episode_copy.resolve() != final_path.resolve():
         episode_copy.write_bytes(final_path.read_bytes())
     return final_path

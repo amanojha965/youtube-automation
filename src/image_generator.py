@@ -1,4 +1,4 @@
-"""Bulletproof image generator: authenticated Pollinations -> paced keyless -> HF -> AI Horde -> visual fallback."""
+"""Bulletproof HD image generator: Hugging Face FLUX primary -> paced Pollinations -> AI Horde -> local safety net."""
 
 from __future__ import annotations
 
@@ -30,16 +30,23 @@ UNAUTH_POLLINATIONS_INTERVAL_SEC = 47.0
 
 HF_MODELS = [
     "black-forest-labs/FLUX.1-schnell",
-    "stabilityai/stable-diffusion-xl-base-1.0",
+    "black-forest-labs/FLUX.1-dev",
+    "ByteDance/SDXL-Lightning",
 ]
 
 DEFAULT_ART_STYLE_ANCHOR = (
     "3D stylized cinematic animation, Pixar-meets-Indian-classical-art, "
     "warm volumetric lighting, rich textures, 8k render, consistent character design"
 )
+UNIFIED_ART_STYLE_SUFFIX = (
+    "3D Pixar-meets-Indian-epic cinematic render, Unreal Engine 5 lighting, "
+    "volumetric golden rays, ultra-detailed faces, 8k, no text, no watermark"
+)
 
 _PACING_LOCK = threading.Lock()
 _LAST_UNAUTH_POLLINATIONS_TS = 0.0
+_AUTH_POLLINATIONS_EXHAUSTED = False
+_HF_AUTH_EXHAUSTED = False
 
 
 class ImageGenerationError(RuntimeError):
@@ -51,14 +58,22 @@ MAX_POLLINATIONS_SEED = 2_147_483_647
 
 def _clamp_seed(seed: int) -> int:
     """Normalize any integer seed into Pollinations' signed 32-bit range [1, 2147483647]."""
-    return (abs(int(seed)) % (MAX_POLLINATIONS_SEED - 1)) + 1
+    val = abs(int(seed))
+    if 1 <= val <= MAX_POLLINATIONS_SEED:
+        return val
+    return (val % (MAX_POLLINATIONS_SEED - 1)) + 1
 
 
-def compute_scene_seed(episode_number: int, scene_id: int) -> int:
-    """Derive a deterministic positive integer seed per episode & scene."""
+def compute_scene_seed(episode_number: int, scene_id: int = 0) -> int:
+    """Derive a deterministic positive integer seed per episode (or episode + scene)."""
     offset = int(os.getenv("IMAGE_SEED_OFFSET", "0"))
     digest = hashlib.sha256(f"ep-{episode_number}-scene-{scene_id}-{offset}".encode()).hexdigest()
     return _clamp_seed(int(digest[:8], 16))
+
+
+def compute_episode_base_seed(episode_number: int) -> int:
+    """Derive one locked episode-level base_seed reused across every scene in the episode."""
+    return compute_scene_seed(episode_number, 0)
 
 
 def _load_art_style_anchor() -> str:
@@ -76,24 +91,41 @@ def _load_art_style_anchor() -> str:
     return DEFAULT_ART_STYLE_ANCHOR
 
 
-def _ensure_style_anchor(prompt: str, art_style_anchor: str | None = None) -> str:
-    """Guarantee every image prompt begins with the locked global art_style_anchor."""
-    anchor = (art_style_anchor or _load_art_style_anchor()).strip()
-    clean = prompt.strip()
-    if clean.lower().startswith(anchor[:40].lower()):
-        return clean
-    return f"{anchor}. {clean}"
+def _build_consistent_scene_prompt(
+    prompt: str,
+    character_bible: str = "",
+    art_style_anchor: str | None = None,
+) -> str:
+    """Prepend episode character_bible and append unified Pixar/UE5 style suffix."""
+    _ = art_style_anchor
+    clean_scene = " ".join(prompt.strip().rstrip(".").split())
+    clean_bible = " ".join((character_bible or "").split()).strip().rstrip(".")
+
+    parts: list[str] = []
+    if clean_bible and clean_bible[:40].lower() not in clean_scene.lower():
+        parts.append(f"{clean_bible}")
+    if clean_scene:
+        parts.append(clean_scene)
+    if "pixar-meets-indian-epic" not in clean_scene.lower():
+        parts.append(UNIFIED_ART_STYLE_SUFFIX)
+    return ". ".join(parts)
 
 
-def _sanitize_pollinations_prompt(prompt: str, max_len: int = 200) -> str:
+def _build_pollinations_prompt(prompt: str, character_bible: str = "", max_len: int = 230) -> str:
+    """Build a crisp Pixar-style Pollinations prompt prioritizing framing, style, and characters."""
+    clean_scene = " ".join(re.sub(r"[^A-Za-z0-9\s]", " ", prompt).split())
+    char_summary = ""
+    if character_bible:
+        clean_bible = " ".join(re.sub(r"[^A-Za-z0-9\s]", " ", character_bible).split())
+        char_summary = " ".join(clean_bible.split()[:10])
+    head = "3D Pixar animated Indian mythology medium portrait"
+    combined = f"{head} {char_summary} {clean_scene} golden lighting 8k".strip()
+    return _sanitize_pollinations_prompt(combined, max_len=max_len)
+
+
+def _sanitize_pollinations_prompt(prompt: str, max_len: int = 230) -> str:
     """Keep only alphanumeric words and single spaces (zero punctuation) <= max_len chars."""
-    compact = prompt
-    if len(compact) > max_len:
-        anchor_head = "3D stylized cinematic animation"
-        if compact.lower().startswith(anchor_head.lower()) and "." in compact:
-            _, rest = compact.split(".", 1)
-            compact = f"3D stylized Pixar Indian epic animation warm volumetric lighting {rest}"
-    cleaned = " ".join(re.sub(r"[^A-Za-z0-9\s]", " ", compact).split())
+    cleaned = " ".join(re.sub(r"[^A-Za-z0-9\s]", " ", prompt).split())
     if len(cleaned) <= max_len:
         return cleaned
     truncated = cleaned[:max_len].rsplit(" ", 1)[0].strip()
@@ -105,6 +137,8 @@ def _validate_and_save_image(
     output_path: Path,
     target_width: int = TARGET_WIDTH,
     target_height: int = TARGET_HEIGHT,
+    apply_unsharp: bool = False,
+    crop_bottom_pct: float = 0.0,
 ) -> Path:
     """Validate image integrity, normalize to target RGB PNG dimensions, and verify > 50KB."""
     if not raw_bytes or len(raw_bytes) < 2048:
@@ -115,12 +149,18 @@ def _validate_and_save_image(
 
     with Image.open(io.BytesIO(raw_bytes)) as img:
         rgb = img.convert("RGB")
+        if 0.0 < crop_bottom_pct < 0.25 and rgb.height > 100:
+            keep_h = max(int(rgb.height * (1.0 - crop_bottom_pct)), 64)
+            rgb = rgb.crop((0, 0, rgb.width, keep_h))
+        upscaled = rgb.width < target_width or rgb.height < target_height
         fitted = ImageOps.fit(
             rgb,
             (target_width, target_height),
             method=Image.Resampling.LANCZOS,
             centering=(0.5, 0.5),
         )
+        if apply_unsharp or upscaled:
+            fitted = fitted.filter(ImageFilter.UnsharpMask(radius=1.4, percent=125, threshold=3))
         output_path.parent.mkdir(parents=True, exist_ok=True)
         fitted.save(output_path, format="PNG", optimize=False)
 
@@ -259,7 +299,13 @@ def _fetch_pollinations_authenticated(
             if content_type and "image" not in content_type and "octet-stream" not in content_type:
                 raise ValueError(f"Unexpected Content-Type from Pollinations: {content_type}")
 
-            return _validate_and_save_image(resp.content, output_path, width, height), True
+            return _validate_and_save_image(
+                resp.content,
+                output_path,
+                width,
+                height,
+                crop_bottom_pct=0.055,
+            ), True
         except ImageGenerationError:
             raise
         except Exception as exc:
@@ -303,7 +349,7 @@ def _fetch_pollinations_unauthenticated(
         model_qs = f"&model={chosen_model}" if chosen_model else ""
         url = (
             f"https://image.pollinations.ai/prompt/{encoded_prompt}"
-            f"?width={width}&height={height}&seed={safe_seed}{model_qs}&nologo=true"
+            f"?width={width}&height={height}&seed={safe_seed}{model_qs}&enhance=true&nologo=true"
         )
         if not skip_pacing:
             _wait_for_unauth_pollinations_slot()
@@ -331,13 +377,19 @@ def _fetch_pollinations_unauthenticated(
                 minimal_prompt = _sanitize_pollinations_prompt(raw_prompt, max_len=120)
                 minimal_url = (
                     f"https://image.pollinations.ai/prompt/{quote(minimal_prompt, safe='')}"
-                    "?width=768&height=1344&model=flux&nologo=true"
+                    "?width=768&height=1344&model=flux&enhance=true&nologo=true"
                 )
                 logger.info("Retrying unauthenticated Pollinations once with minimal 768x1344 prompt...")
                 min_resp = requests.get(minimal_url, headers=headers, timeout=75)
                 if min_resp.status_code == 200:
                     _mark_unauth_pollinations_used()
-                    return _validate_and_save_image(min_resp.content, output_path, width, height)
+                    return _validate_and_save_image(
+                        min_resp.content,
+                        output_path,
+                        width,
+                        height,
+                        crop_bottom_pct=0.055,
+                    )
                 logger.warning(
                     "Unauthenticated Pollinations minimal fallback HTTP %d: %s",
                     min_resp.status_code,
@@ -368,7 +420,13 @@ def _fetch_pollinations_unauthenticated(
             if content_type and "image" not in content_type and "octet-stream" not in content_type:
                 raise ValueError(f"Unexpected Content-Type from Pollinations: {content_type}")
 
-            return _validate_and_save_image(resp.content, output_path, width, height)
+            return _validate_and_save_image(
+                resp.content,
+                output_path,
+                width,
+                height,
+                crop_bottom_pct=0.055,
+            )
         except ImageGenerationError:
             raise
         except Exception as exc:
@@ -405,41 +463,58 @@ def _fetch_ai_horde(
         "Client-Agent": "MythologyAutoStudio:1.0:github",
         "Content-Type": "application/json",
     }
-    horde_w, horde_h = (640, 384) if width > height else (384, 640)
+    dim_candidates = (
+        [(896, 512), (640, 384)] if width > height else [(512, 896), (384, 640)]
+    )
     full_prompt = f"{prompt[:900]} ### {negative_prompt[:300]}"
-    payload = {
-        "prompt": full_prompt,
-        "params": {
-            "width": horde_w,
-            "height": horde_h,
-            "steps": 22,
-            "cfg_scale": 7.5,
-            "seed": str(seed),
-            "n": 1,
-        },
-        "nsfw": False,
-        "censor_nsfw": True,
-        "r2": True,
-    }
+    submit_resp = None
+    for horde_w, horde_h in dim_candidates:
+        payload = {
+            "prompt": full_prompt,
+            "params": {
+                "width": horde_w,
+                "height": horde_h,
+                "steps": 22,
+                "cfg_scale": 7.5,
+                "seed": str(seed),
+                "n": 1,
+            },
+            "nsfw": False,
+            "censor_nsfw": True,
+            "r2": True,
+        }
 
-    logger.info(
-        "Requesting AI Horde fallback (%dx%d -> %dx%d, timeout=%ds, seed=%d)...",
-        horde_w,
-        horde_h,
-        width,
-        height,
-        timeout_sec,
-        seed,
-    )
-    submit_resp = requests.post(
-        "https://aihorde.net/api/v2/generate/async",
-        headers=headers,
-        json=payload,
-        timeout=25,
-    )
-    if submit_resp.status_code >= 400:
+        logger.info(
+            "Requesting AI Horde fallback (%dx%d -> %dx%d, timeout=%ds, seed=%d)...",
+            horde_w,
+            horde_h,
+            width,
+            height,
+            timeout_sec,
+            seed,
+        )
+        submit_resp = requests.post(
+            "https://aihorde.net/api/v2/generate/async",
+            headers=headers,
+            json=payload,
+            timeout=25,
+        )
+        if submit_resp.status_code == 403 and (horde_w, horde_h) != dim_candidates[-1]:
+            logger.warning(
+                "AI Horde rejected %dx%d (HTTP 403 kudos limit); retrying %dx%d...",
+                horde_w,
+                horde_h,
+                dim_candidates[-1][0],
+                dim_candidates[-1][1],
+            )
+            continue
+        break
+
+    if submit_resp is None or submit_resp.status_code >= 400:
+        status_code = submit_resp.status_code if submit_resp is not None else 0
+        body_snippet = submit_resp.text[:220] if submit_resp is not None else "no response"
         raise ImageGenerationError(
-            f"AI Horde submit failed HTTP {submit_resp.status_code}: {redact_secrets(submit_resp.text[:220])}"
+            f"AI Horde submit failed HTTP {status_code}: {redact_secrets(body_snippet)}"
         )
 
     job_id = submit_resp.json()["id"]
@@ -475,9 +550,25 @@ def _fetch_ai_horde(
                 import base64
 
                 raw_bytes = base64.b64decode(img_ref)
-            return _validate_and_save_image(raw_bytes, output_path, width, height)
+            return _validate_and_save_image(
+                raw_bytes,
+                output_path,
+                width,
+                height,
+                apply_unsharp=True,
+            )
 
     raise ImageGenerationError(f"AI Horde job {job_id} timed out after {timeout_sec}s.")
+
+
+def _extract_http_status(exc: Exception) -> int | None:
+    """Extract numeric HTTP status code from huggingface_hub / requests exceptions."""
+    resp = getattr(exc, "response", None)
+    status = getattr(resp, "status_code", None)
+    if isinstance(status, int):
+        return status
+    match = re.search(r"\b(400|401|402|403|404|410|422|429|500|502|503|504)\b", str(exc))
+    return int(match.group(1)) if match else None
 
 
 def _fetch_huggingface(
@@ -487,74 +578,116 @@ def _fetch_huggingface(
     output_path: Path,
     width: int = TARGET_WIDTH,
     height: int = TARGET_HEIGHT,
-    max_retries: int = 3,
+    max_retries: int = 2,
 ) -> Path:
-    """Fallback to Hugging Face Inference Router API when HF_TOKEN is configured."""
+    """Generate 1080x1920 image via Hugging Face InferenceClient (FLUX.1-schnell/dev & SDXL-Lightning)."""
+    global _HF_AUTH_EXHAUSTED
     hf_token = os.getenv("HF_TOKEN", "").strip()
     if not hf_token:
         raise ImageGenerationError("HF_TOKEN is not configured.")
+    if _HF_AUTH_EXHAUSTED:
+        raise ImageGenerationError("HF_TOKEN disabled for rest of run due to prior 401/402/403.")
 
-    headers = {
-        "Accept": "image/png",
-        "Authorization": f"Bearer {hf_token}",
-    }
-    hf_w, hf_h = (1344, 768) if width > height else (768, 1344)
+    try:
+        from huggingface_hub import InferenceClient
+    except ImportError as exc:
+        raise ImageGenerationError(f"huggingface_hub not installed: {exc}") from exc
+
+    safe_seed = _clamp_seed(seed)
+    dim_candidates = [(width, height)]
+    fallback_dim = (1344, 768) if width > height else (768, 1344)
+    if fallback_dim != (width, height):
+        dim_candidates.append(fallback_dim)
+
+    provider_plan: list[tuple[str, list[str]]] = [
+        ("hf-inference", list(HF_MODELS)),
+        ("auto", ["black-forest-labs/FLUX.1-schnell", "black-forest-labs/FLUX.1-dev"]),
+    ]
 
     last_error: Exception | None = None
-    for model_id in HF_MODELS:
-        url = f"https://router.huggingface.co/hf-inference/models/{model_id}"
-        payload: dict[str, object] = {
-            "inputs": prompt,
-            "parameters": {
-                "width": hf_w,
-                "height": hf_h,
-                "seed": seed,
-                **({"negative_prompt": negative_prompt} if "xl" in model_id.lower() else {}),
-            },
-        }
+    saw_transient_error = False
 
-        for attempt in range(1, max_retries + 1):
-            try:
-                logger.info(
-                    "Requesting Hugging Face %s (attempt %d/%d)...",
-                    model_id,
-                    attempt,
-                    max_retries,
-                )
-                resp = requests.post(url, headers=headers, json=payload, timeout=75)
-                if resp.status_code == 503:
+    for provider_name, models in provider_plan:
+        client = InferenceClient(provider=provider_name, api_key=hf_token, timeout=75)
+        for model_id in models:
+            is_flux = "flux" in model_id.lower()
+            is_schnell = "schnell" in model_id.lower()
+            for req_w, req_h in dim_candidates:
+                dim_rejected = False
+                for attempt in range(1, max_retries + 1):
                     try:
-                        wait_s = float(resp.json().get("estimated_time", 8))
-                    except Exception:
-                        wait_s = 8.0
-                    wait_s = min(max(wait_s, 3.0), 20.0)
-                    logger.info("HF model %s cold-starting, sleeping %.1fs...", model_id, wait_s)
-                    time.sleep(wait_s)
-                    continue
-                if resp.status_code in (401, 403, 404, 410):
-                    raise requests.HTTPError(
-                        f"HTTP {resp.status_code}: {redact_secrets(resp.text[:200])}"
-                    )
-                if resp.status_code in (429, 500, 502, 504):
-                    raise requests.HTTPError(
-                        f"HTTP {resp.status_code}: {redact_secrets(resp.text[:200])}"
-                    )
-                resp.raise_for_status()
-                return _validate_and_save_image(resp.content, output_path, width, height)
-            except requests.HTTPError as exc:
-                last_error = exc
-                logger.warning("HF %s attempt %d HTTP error: %s", model_id, attempt, redact_secrets(exc))
-                if any(code in str(exc) for code in ("401", "403", "404", "410")):
-                    break
-                if attempt < max_retries:
-                    time.sleep((2 ** attempt) + random.uniform(0.2, 1.2))
-            except Exception as exc:
-                last_error = exc
-                logger.warning("HF %s attempt %d failed: %s", model_id, attempt, redact_secrets(exc))
-                if attempt < max_retries:
-                    time.sleep((2 ** attempt) + random.uniform(0.2, 1.2))
+                        logger.info(
+                            "Requesting HF InferenceClient [%s] %s (%dx%d, attempt %d/%d, seed=%d)...",
+                            provider_name,
+                            model_id,
+                            req_w,
+                            req_h,
+                            attempt,
+                            max_retries,
+                            safe_seed,
+                        )
+                        kwargs: dict[str, object] = {
+                            "prompt": prompt,
+                            "width": req_w,
+                            "height": req_h,
+                            "seed": safe_seed,
+                            "model": model_id,
+                        }
+                        if not is_flux and negative_prompt:
+                            kwargs["negative_prompt"] = negative_prompt
+                        if is_schnell:
+                            kwargs["num_inference_steps"] = 4
 
-    raise ImageGenerationError(f"Hugging Face fallback failed: {redact_secrets(last_error)}")
+                        pil_image = client.text_to_image(**kwargs)
+                        buf = io.BytesIO()
+                        pil_image.convert("RGB").save(buf, format="PNG")
+                        return _validate_and_save_image(
+                            buf.getvalue(),
+                            output_path,
+                            width,
+                            height,
+                            apply_unsharp=(req_w < width or req_h < height),
+                        )
+                    except Exception as exc:
+                        last_error = exc
+                        safe_msg = redact_secrets(exc)
+                        status = _extract_http_status(exc)
+                        logger.warning(
+                            "HF InferenceClient [%s] %s (%dx%d) attempt %d failed%s: %s",
+                            provider_name,
+                            model_id,
+                            req_w,
+                            req_h,
+                            attempt,
+                            f" (HTTP {status})" if status else "",
+                            safe_msg,
+                        )
+                        if _is_dns_or_offline_error(exc):
+                            raise ImageGenerationError(f"Offline DNS error: {safe_msg}") from exc
+                        if status in (401, 402, 403):
+                            _HF_AUTH_EXHAUSTED = True
+                            raise ImageGenerationError(
+                                f"HF token rejected HTTP {status}: {safe_msg}"
+                            ) from exc
+                        if status in (404, 410):
+                            break
+                        if status in (400, 422):
+                            msg_l = safe_msg.lower()
+                            if any(tok in msg_l for tok in ("width", "height", "dimension", "multiple", "size")):
+                                dim_rejected = True
+                            break
+                        saw_transient_error = True
+                        if attempt < max_retries:
+                            wait_s = (
+                                6.0 if status == 503 else min((2 ** attempt) + random.uniform(0.2, 1.0), 12.0)
+                            )
+                            time.sleep(wait_s)
+                if not dim_rejected:
+                    break
+
+    if not saw_transient_error:
+        _HF_AUTH_EXHAUSTED = True
+    raise ImageGenerationError(f"HF InferenceClient failed: {redact_secrets(last_error)}")
 
 
 def _duplicate_previous_scene_variant(
@@ -700,12 +833,20 @@ def generate_single_image(
     art_style_anchor: str | None = None,
     previous_valid_path: Path | None = None,
     allow_auth_pollinations: bool = True,
+    character_bible: str = "",
 ) -> tuple[Path, bool, bool]:
-    """Generate a validated image with zero-crash fallback chain.
+    """Generate a validated 1080x1920 image with HF InferenceClient primary and zero-crash fallbacks.
 
     Returns (output_path, offline_detected, auth_pollinations_still_enabled).
     """
-    anchored_prompt = _ensure_style_anchor(prompt, art_style_anchor)
+    global _AUTH_POLLINATIONS_EXHAUSTED
+    full_prompt = _build_consistent_scene_prompt(
+        prompt=prompt,
+        character_bible=character_bible,
+        art_style_anchor=art_style_anchor,
+    )
+    pollinations_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
+    auth_usable = allow_auth_pollinations and bool(pollinations_key) and not _AUTH_POLLINATIONS_EXHAUSTED
 
     if dry_run and offline_hint:
         return (
@@ -713,26 +854,50 @@ def generate_single_image(
                 previous_valid_path, palette_index, seed, output_path, width, height, label
             ),
             True,
-            allow_auth_pollinations,
+            auth_usable,
         )
 
-    pollinations_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
-    auth_usable = allow_auth_pollinations and bool(pollinations_key)
+    # 1. Primary: Hugging Face InferenceClient (FLUX.1-schnell -> FLUX.1-dev -> SDXL-Lightning)
+    if os.getenv("HF_TOKEN", "").strip() and not _HF_AUTH_EXHAUSTED:
+        try:
+            saved = _fetch_huggingface(
+                full_prompt,
+                negative_prompt,
+                seed,
+                output_path,
+                width=width,
+                height=height,
+                max_retries=2,
+            )
+            return saved, False, auth_usable
+        except Exception as hf_err:
+            logger.warning("%s HF primary generation failed: %s", label, redact_secrets(hf_err))
+            if _is_dns_or_offline_error(hf_err):
+                return (
+                    _apply_local_safety_net(
+                        previous_valid_path, palette_index, seed, output_path, width, height, label
+                    ),
+                    True,
+                    auth_usable,
+                )
 
-    # 1. Primary Authenticated Pollinations endpoint (gen.pollinations.ai)
+    pollinations_prompt = _build_pollinations_prompt(prompt, character_bible=character_bible)
+
+    # 2. Optional Authenticated Pollinations (skipped permanently if empty or HTTP 402)
     if auth_usable:
         try:
             saved, key_ok = _fetch_pollinations_authenticated(
-                raw_prompt=anchored_prompt,
+                raw_prompt=pollinations_prompt,
                 seed=seed,
                 output_path=output_path,
                 api_key=pollinations_key,
                 width=width,
                 height=height,
-                max_retries=2 if dry_run else 3,
+                max_retries=1 if dry_run else 2,
             )
             if key_ok and saved.is_file():
                 return saved, False, True
+            _AUTH_POLLINATIONS_EXHAUSTED = True
             auth_usable = False
         except Exception as auth_err:
             logger.warning("%s authenticated Pollinations failed: %s", label, redact_secrets(auth_err))
@@ -745,10 +910,10 @@ def generate_single_image(
                     auth_usable,
                 )
 
-    # 2. Unauthenticated Paced Pollinations fallback (image.pollinations.ai >= 47s spacing)
+    # 3. Secondary Backup: Unauthenticated Pollinations (model=flux, enhance=true, nologo=true)
     try:
         saved = _fetch_pollinations_unauthenticated(
-            raw_prompt=anchored_prompt,
+            raw_prompt=pollinations_prompt,
             seed=seed,
             output_path=output_path,
             width=width,
@@ -759,7 +924,7 @@ def generate_single_image(
         return saved, False, auth_usable
     except Exception as unauth_err:
         logger.warning(
-            "%s unauthenticated Pollinations unavailable (%s); trying secondary fallbacks.",
+            "%s unauthenticated Pollinations unavailable (%s); trying AI Horde fallback.",
             label,
             redact_secrets(unauth_err),
         )
@@ -772,26 +937,10 @@ def generate_single_image(
                 auth_usable,
             )
 
-    # 3. Hugging Face Router fallback (if HF_TOKEN is set)
-    if os.getenv("HF_TOKEN", "").strip():
-        try:
-            saved = _fetch_huggingface(
-                anchored_prompt,
-                negative_prompt,
-                seed,
-                output_path,
-                width=width,
-                height=height,
-                max_retries=2 if dry_run else 3,
-            )
-            return saved, False, auth_usable
-        except Exception as hf_err:
-            logger.warning("%s Hugging Face fallback failed: %s", label, redact_secrets(hf_err))
-
-    # 4. AI Horde distributed fallback (180s timeout)
+    # 4. Secondary Backup: AI Horde (512x896 upscaled with Lanczos + unsharp mask)
     try:
         saved = _fetch_ai_horde(
-            anchored_prompt,
+            full_prompt,
             negative_prompt,
             seed,
             output_path,
@@ -820,24 +969,32 @@ def generate_scene_images(
     dry_run: bool = False,
     art_style_anchor: str | None = None,
 ) -> list[Path]:
-    """Generate and validate 1080x1920 vertical images for every scene without crashing."""
+    """Generate and validate 1080x1920 vertical images using locked episode base_seed & character_bible."""
     images_dir = output_dir / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
     negative_prompt = ", ".join(negative_prompt_rules)
     anchor = art_style_anchor or _load_art_style_anchor()
+    episode_char_bible = getattr(script, "character_bible", "") or ""
+    base_seed = compute_episode_base_seed(script.episode_number)
+
+    logger.info(
+        "Generating %d scene visuals with locked base_seed=%d and episode character_bible (%d chars).",
+        len(script.scenes),
+        base_seed,
+        len(episode_char_bible),
+    )
 
     image_paths: list[Path] = []
     offline_detected = False
-    auth_pollinations_enabled = bool(os.getenv("POLLINATIONS_API_KEY", "").strip())
+    auth_pollinations_enabled = bool(os.getenv("POLLINATIONS_API_KEY", "").strip()) and not _AUTH_POLLINATIONS_EXHAUSTED
     last_valid_path: Path | None = None
 
     for scene in script.scenes:
         out_path = images_dir / f"scene_{scene.scene_id:02d}.png"
-        seed = compute_scene_seed(script.episode_number, scene.scene_id)
         saved, is_offline, auth_pollinations_enabled = generate_single_image(
             prompt=scene.image_prompt,
             negative_prompt=negative_prompt,
-            seed=seed,
+            seed=base_seed,
             output_path=out_path,
             width=TARGET_WIDTH,
             height=TARGET_HEIGHT,
@@ -848,6 +1005,7 @@ def generate_scene_images(
             art_style_anchor=anchor,
             previous_valid_path=last_valid_path,
             allow_auth_pollinations=auth_pollinations_enabled,
+            character_bible=episode_char_bible,
         )
         offline_detected = offline_detected or is_offline
         last_valid_path = saved
