@@ -1,7 +1,8 @@
-"""Bulletproof HD image generator: Hugging Face FLUX primary -> paced Pollinations -> AI Horde -> local safety net."""
+"""Bulletproof HD image generator: Cloudflare FLUX-1-schnell -> HF InferenceClient -> Pollinations -> AI Horde -> local safety net."""
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
@@ -16,7 +17,7 @@ from typing import Iterable
 from urllib.parse import quote
 
 import requests
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 from src.security import redact_secrets
 from src.story_generator import EpisodeScript
@@ -27,6 +28,7 @@ TARGET_WIDTH = 1080
 TARGET_HEIGHT = 1920
 MIN_VALID_IMAGE_BYTES = 50 * 1024  # 50 KB minimum integrity threshold
 UNAUTH_POLLINATIONS_INTERVAL_SEC = 47.0
+CLOUDFLARE_FLUX_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 
 HF_MODELS = [
     "black-forest-labs/FLUX.1-schnell",
@@ -42,11 +44,16 @@ UNIFIED_ART_STYLE_SUFFIX = (
     "3D Pixar-meets-Indian-epic cinematic render, Unreal Engine 5 lighting, "
     "volumetric golden rays, ultra-detailed faces, 8k, no text, no watermark"
 )
+CLOUDFLARE_STYLE_SUFFIX = (
+    "vertical 9:16 portrait composition, centered subject, cinematic 3D Indian epic "
+    "animation, Unreal Engine 5 lighting, ultra-detailed faces, 8k, no text, no watermark"
+)
 
 _PACING_LOCK = threading.Lock()
 _LAST_UNAUTH_POLLINATIONS_TS = 0.0
 _AUTH_POLLINATIONS_EXHAUSTED = False
 _HF_AUTH_EXHAUSTED = False
+_CF_AUTH_EXHAUSTED = False
 
 
 class ImageGenerationError(RuntimeError):
@@ -95,6 +102,7 @@ def _build_consistent_scene_prompt(
     prompt: str,
     character_bible: str = "",
     art_style_anchor: str | None = None,
+    style_suffix: str = UNIFIED_ART_STYLE_SUFFIX,
 ) -> str:
     """Prepend episode character_bible and append unified Pixar/UE5 style suffix."""
     _ = art_style_anchor
@@ -106,8 +114,8 @@ def _build_consistent_scene_prompt(
         parts.append(f"{clean_bible}")
     if clean_scene:
         parts.append(clean_scene)
-    if "pixar-meets-indian-epic" not in clean_scene.lower():
-        parts.append(UNIFIED_ART_STYLE_SUFFIX)
+    if style_suffix and style_suffix[:28].lower() not in clean_scene.lower():
+        parts.append(style_suffix)
     return ". ".join(parts)
 
 
@@ -152,14 +160,25 @@ def _validate_and_save_image(
         if 0.0 < crop_bottom_pct < 0.25 and rgb.height > 100:
             keep_h = max(int(rgb.height * (1.0 - crop_bottom_pct)), 64)
             rgb = rgb.crop((0, 0, rgb.width, keep_h))
+
+        # Center-crop strictly to target aspect ratio (e.g. 1024x1024 -> 576x1024) without stretching
+        target_ratio = target_width / float(target_height)
+        src_ratio = rgb.width / float(rgb.height)
+        if abs(src_ratio - target_ratio) > 1e-3:
+            if src_ratio > target_ratio:
+                crop_w = max(int(round(rgb.height * target_ratio)), 1)
+                left = max((rgb.width - crop_w) // 2, 0)
+                rgb = rgb.crop((left, 0, left + crop_w, rgb.height))
+            else:
+                crop_h = max(int(round(rgb.width / target_ratio)), 1)
+                top = max((rgb.height - crop_h) // 2, 0)
+                rgb = rgb.crop((0, top, rgb.width, top + crop_h))
+
         upscaled = rgb.width < target_width or rgb.height < target_height
-        fitted = ImageOps.fit(
-            rgb,
-            (target_width, target_height),
-            method=Image.Resampling.LANCZOS,
-            centering=(0.5, 0.5),
-        )
-        if apply_unsharp or upscaled:
+        fitted = rgb.resize((target_width, target_height), Image.Resampling.LANCZOS)
+        if apply_unsharp:
+            fitted = ImageEnhance.Sharpness(fitted).enhance(1.15)
+        elif upscaled:
             fitted = fitted.filter(ImageFilter.UnsharpMask(radius=1.4, percent=125, threshold=3))
         output_path.parent.mkdir(parents=True, exist_ok=True)
         fitted.save(output_path, format="PNG", optimize=False)
@@ -819,6 +838,93 @@ def _apply_local_safety_net(
     return _generate_branded_fallback_card(palette_index, seed, output_path, width, height)
 
 
+def _fetch_cloudflare(
+    full_prompt: str,
+    output_path: Path,
+    width: int = TARGET_WIDTH,
+    height: int = TARGET_HEIGHT,
+    max_retries: int = 2,
+) -> Path:
+    """Generate image via Cloudflare Workers AI FLUX-1-schnell using strictly {prompt, steps}."""
+    global _CF_AUTH_EXHAUSTED
+    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
+    if not account_id or not api_token:
+        raise ImageGenerationError("CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN is not configured.")
+    if _CF_AUTH_EXHAUSTED:
+        raise ImageGenerationError("Cloudflare disabled for rest of run due to prior auth/quota error.")
+
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{CLOUDFLARE_FLUX_MODEL}"
+    headers = {
+        "Authorization": f"Bearer {api_token}",
+        "Content-Type": "application/json",
+    }
+    # Cloudflare Workers AI @cf/black-forest-labs/flux-1-schnell rejects extra properties (e.g. width/height)
+    payload = {
+        "prompt": full_prompt[:1400],
+        "steps": 6,
+    }
+
+    last_error: Exception | None = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            logger.info(
+                "Requesting Cloudflare Workers AI %s (attempt %d/%d, steps=6)...",
+                CLOUDFLARE_FLUX_MODEL,
+                attempt,
+                max_retries,
+            )
+            resp = requests.post(url, headers=headers, json=payload, timeout=75)
+            if resp.status_code in (401, 402, 403):
+                _CF_AUTH_EXHAUSTED = True
+                raise ImageGenerationError(
+                    f"Cloudflare rejected request HTTP {resp.status_code}: {redact_secrets(resp.text[:300])}"
+                )
+            if resp.status_code == 400:
+                raise ImageGenerationError(
+                    f"Cloudflare HTTP 400 Bad Request: {redact_secrets(resp.text[:300])}"
+                )
+            if resp.status_code in (429, 500, 502, 503, 504):
+                last_error = requests.HTTPError(
+                    f"HTTP {resp.status_code}: {redact_secrets(resp.text[:300])}"
+                )
+                logger.warning("Cloudflare attempt %d returned HTTP %d.", attempt, resp.status_code)
+                if attempt < max_retries:
+                    time.sleep(min(2 ** attempt, 10) + random.uniform(0.2, 1.0))
+                continue
+            resp.raise_for_status()
+
+            data = resp.json()
+            b64_img = (data.get("result") or {}).get("image")
+            if not b64_img or not isinstance(b64_img, str):
+                raise ValueError(
+                    f"Cloudflare response missing result['image']: {redact_secrets(resp.text[:250])}"
+                )
+            if "," in b64_img and b64_img.strip().startswith("data:"):
+                b64_img = b64_img.split(",", 1)[1]
+            raw_bytes = base64.b64decode(b64_img)
+
+            return _validate_and_save_image(
+                raw_bytes,
+                output_path,
+                target_width=width,
+                target_height=height,
+                apply_unsharp=True,
+            )
+        except ImageGenerationError:
+            raise
+        except Exception as exc:
+            last_error = exc
+            safe_msg = redact_secrets(exc)
+            logger.warning("Cloudflare attempt %d failed: %s", attempt, safe_msg)
+            if _is_dns_or_offline_error(exc):
+                raise ImageGenerationError(f"Offline DNS error: {safe_msg}") from exc
+            if attempt < max_retries:
+                time.sleep(min(2 ** attempt, 10) + random.uniform(0.2, 1.0))
+
+    raise ImageGenerationError(f"Cloudflare Workers AI failed: {redact_secrets(last_error)}")
+
+
 def generate_single_image(
     prompt: str,
     negative_prompt: str,
@@ -835,15 +941,22 @@ def generate_single_image(
     allow_auth_pollinations: bool = True,
     character_bible: str = "",
 ) -> tuple[Path, bool, bool]:
-    """Generate a validated 1080x1920 image with HF InferenceClient primary and zero-crash fallbacks.
+    """Generate a validated 1080x1920 image with Cloudflare/HF primary and zero-crash fallbacks.
 
     Returns (output_path, offline_detected, auth_pollinations_still_enabled).
     """
     global _AUTH_POLLINATIONS_EXHAUSTED
+    cf_prompt = _build_consistent_scene_prompt(
+        prompt=prompt,
+        character_bible=character_bible,
+        art_style_anchor=art_style_anchor,
+        style_suffix=CLOUDFLARE_STYLE_SUFFIX,
+    )
     full_prompt = _build_consistent_scene_prompt(
         prompt=prompt,
         character_bible=character_bible,
         art_style_anchor=art_style_anchor,
+        style_suffix=UNIFIED_ART_STYLE_SUFFIX,
     )
     pollinations_key = os.getenv("POLLINATIONS_API_KEY", "").strip()
     auth_usable = allow_auth_pollinations and bool(pollinations_key) and not _AUTH_POLLINATIONS_EXHAUSTED
@@ -857,7 +970,29 @@ def generate_single_image(
             auth_usable,
         )
 
-    # 1. Primary: Hugging Face InferenceClient (FLUX.1-schnell -> FLUX.1-dev -> SDXL-Lightning)
+    # 1. Primary (when configured): Cloudflare Workers AI @cf/black-forest-labs/flux-1-schnell
+    if os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.getenv("CLOUDFLARE_API_TOKEN", "").strip() and not _CF_AUTH_EXHAUSTED:
+        try:
+            saved = _fetch_cloudflare(
+                full_prompt=cf_prompt,
+                output_path=output_path,
+                width=width,
+                height=height,
+                max_retries=2,
+            )
+            return saved, False, auth_usable
+        except Exception as cf_err:
+            logger.warning("%s Cloudflare generation failed: %s", label, redact_secrets(cf_err))
+            if _is_dns_or_offline_error(cf_err):
+                return (
+                    _apply_local_safety_net(
+                        previous_valid_path, palette_index, seed, output_path, width, height, label
+                    ),
+                    True,
+                    auth_usable,
+                )
+
+    # 2. Hugging Face InferenceClient (FLUX.1-schnell -> FLUX.1-dev -> SDXL-Lightning)
     if os.getenv("HF_TOKEN", "").strip() and not _HF_AUTH_EXHAUSTED:
         try:
             saved = _fetch_huggingface(
