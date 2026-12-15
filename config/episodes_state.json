@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 10,
-  "total_episodes_published": 9,
-  "last_episode_summary": "Rishi Vishwamitra takes young Shri Ram and Lakshmana to the forest, where Shri Ram defeats the demoness Tataka to protect the sages' yajna.",
+  "next_episode_number": 11,
+  "total_episodes_published": 10,
+  "last_episode_summary": "Shri Ram defeats Tataka and defends Siddhashrama by defeating Subahu to protect Rishi Vishwamitra's yajna.",
   "last_cliffhanger": "क्या अहिल्या का होगा उद्धार? जानिए अगले एपिसोड में।",
   "story_memory_summary": [
-    {
-      "episode_number": 5,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "The four princes grow up in Ayodhya, captivating everyone with their sweet childhood activities and deep brotherly affection, until Maharishi Vishwamitra arrives at the court."
-    },
     {
       "episode_number": 6,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "Rishi Vishwamitra takes young Shri Ram and Lakshmana to the forest, where Shri Ram defeats the demoness Tataka to protect the sages' yajna."
+    },
+    {
+      "episode_number": 10,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Shri Ram defeats Tataka and defends Siddhashrama by defeating Subahu to protect Rishi Vishwamitra's yajna."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -119,6 +119,15 @@
       "summary": "Rishi Vishwamitra takes young Shri Ram and Lakshmana to the forest, where Shri Ram defeats the demoness Tataka to protect the sages' yajna.",
       "cliffhanger": "क्या अहिल्या का होगा उद्धार? जानिए अगले एपिसोड में।",
       "video_id": "bBPDDmrrarE"
+    },
+    {
+      "episode_number": 10,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "ताड़का का अंत और सिद्धआश्रम की रक्षा! 🏹 | Ep 10 #Shorts",
+      "summary": "Shri Ram defeats Tataka and defends Siddhashrama by defeating Subahu to protect Rishi Vishwamitra's yajna.",
+      "cliffhanger": "क्या अहिल्या का होगा उद्धार? जानिए अगले एपिसोड में।",
+      "video_id": "Z1rjX0-kiE0"
     }
   ]
 }
