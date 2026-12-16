@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 16,
-  "total_episodes_published": 15,
-  "last_episode_summary": "Shri Ram lifts, strings, and breaks the divine Shiva Dhanush in Mithila court, fulfilling King Janaka's condition and securing Mata Sita's hand in marriage.",
-  "last_cliffhanger": "क्या शिव धनुष टूटने की टंकार से क्रोधित होकर पधारेंगे भगवान परशुराम? देखिए अगले भाग में!",
+  "next_episode_number": 17,
+  "total_episodes_published": 16,
+  "last_episode_summary": "Shri Ram breaks the Shiva Dhanush, and Mata Sita garlands Him in grand celebration. However, the thunderous sound alerts the wrathful warrior sage Parashurama, who arrives in extreme fury.",
+  "last_cliffhanger": "आखिर क्या परशुराम जी का यह भयानक क्रोध पूरी सभा को खत्म कर देगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 11,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Shri Ram successfully defends Siddhashrama and liberates Ahalya from her stone curse while journeying toward Mithila."
-    },
     {
       "episode_number": 12,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "Shri Ram lifts, strings, and breaks the divine Shiva Dhanush in Mithila court, fulfilling King Janaka's condition and securing Mata Sita's hand in marriage."
+    },
+    {
+      "episode_number": 16,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Shri Ram breaks the Shiva Dhanush, and Mata Sita garlands Him in grand celebration. However, the thunderous sound alerts the wrathful warrior sage Parashurama, who arrives in extreme fury."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -173,6 +173,15 @@
       "summary": "Shri Ram lifts, strings, and breaks the divine Shiva Dhanush in Mithila court, fulfilling King Janaka's condition and securing Mata Sita's hand in marriage.",
       "cliffhanger": "क्या शिव धनुष टूटने की टंकार से क्रोधित होकर पधारेंगे भगवान परशुराम? देखिए अगले भाग में!",
       "video_id": "MysO7hICCDI"
+    },
+    {
+      "episode_number": 16,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "धनुष टूटते ही कौन आया? 😱 | Ep 16 #Shorts",
+      "summary": "Shri Ram breaks the Shiva Dhanush, and Mata Sita garlands Him in grand celebration. However, the thunderous sound alerts the wrathful warrior sage Parashurama, who arrives in extreme fury.",
+      "cliffhanger": "आखिर क्या परशुराम जी का यह भयानक क्रोध पूरी सभा को खत्म कर देगा?",
+      "video_id": "4tdK2oHm0DQ"
     }
   ]
 }
