@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 14,
-  "total_episodes_published": 13,
-  "last_episode_summary": "Mithila's court watches in awe as mighty kings fail to move Lord Shiva's bow, leading Rishi Vishwamitra to order Shri Ram to step up to the challenge.",
-  "last_cliffhanger": "क्या धनुष के टूटते ही थर्रा उठेगी पूरी धरती? देखिए अगले भाग में!",
+  "next_episode_number": 15,
+  "total_episodes_published": 14,
+  "last_episode_summary": "Shri Ram steps forward in the royal court of Mithila at Rishi Vishwamitra's command to lift and string the divine Shiva Dhanush.",
+  "last_cliffhanger": "क्या धनुष के बीच से निकलते ही थर्रा उठेगी पूरी धरती? देखिए अगले भाग में!",
   "story_memory_summary": [
-    {
-      "episode_number": 9,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Rishi Vishwamitra takes young Shri Ram and Lakshmana to the forest, where Shri Ram defeats the demoness Tataka to protect the sages' yajna."
-    },
     {
       "episode_number": 10,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "Mithila's court watches in awe as mighty kings fail to move Lord Shiva's bow, leading Rishi Vishwamitra to order Shri Ram to step up to the challenge."
+    },
+    {
+      "episode_number": 14,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "Shri Ram steps forward in the royal court of Mithila at Rishi Vishwamitra's command to lift and string the divine Shiva Dhanush."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -155,6 +155,15 @@
       "summary": "Mithila's court watches in awe as mighty kings fail to move Lord Shiva's bow, leading Rishi Vishwamitra to order Shri Ram to step up to the challenge.",
       "cliffhanger": "क्या धनुष के टूटते ही थर्रा उठेगी पूरी धरती? देखिए अगले भाग में!",
       "video_id": "lB_hK-eusOg"
+    },
+    {
+      "episode_number": 14,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "राम जी ने उठाया शिव धनुष! 🏹 | Ep 14 #Shorts",
+      "summary": "Shri Ram steps forward in the royal court of Mithila at Rishi Vishwamitra's command to lift and string the divine Shiva Dhanush.",
+      "cliffhanger": "क्या धनुष के बीच से निकलते ही थर्रा उठेगी पूरी धरती? देखिए अगले भाग में!",
+      "video_id": "BqX-CRW8Jxo"
     }
   ]
 }
