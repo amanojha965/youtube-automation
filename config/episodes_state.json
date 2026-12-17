@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Bala Kanda",
-  "next_episode_number": 18,
-  "total_episodes_published": 17,
-  "last_episode_summary": "Shri Ram calmly faces the wrathful warrior sage Parashurama in Mithila after breaking the Shiva Dhanush, leading to a peaceful resolution and the grand royal wedding.",
-  "last_cliffhanger": "आखिर कैसे संपन्न हुआ श्रीराम और माता सीता का यह ऐतिहासिक विवाह?",
+  "next_episode_number": 19,
+  "total_episodes_published": 18,
+  "last_episode_summary": "श्रीराम और माता सीता का ऐतिहासिक और दिव्य विवाह मिथिला में धूमधाम से संपन्न हुआ, जिससे दोनों लोकों में आनंद छा गया।",
+  "last_cliffhanger": "अब जब विवाह संपन्न हो चुका था, तो अयोध्या वापसी पर कौन सी नई परीक्षा इंतजार कर रही थी?",
   "story_memory_summary": [
-    {
-      "episode_number": 13,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Mithila's court watches in awe as mighty kings fail to move Lord Shiva's bow, leading Rishi Vishwamitra to order Shri Ram to step up to the challenge."
-    },
     {
       "episode_number": 14,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "Shri Ram calmly faces the wrathful warrior sage Parashurama in Mithila after breaking the Shiva Dhanush, leading to a peaceful resolution and the grand royal wedding."
+    },
+    {
+      "episode_number": 18,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "श्रीराम और माता सीता का ऐतिहासिक और दिव्य विवाह मिथिला में धूमधाम से संपन्न हुआ, जिससे दोनों लोकों में आनंद छा गया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -191,6 +191,15 @@
       "summary": "Shri Ram calmly faces the wrathful warrior sage Parashurama in Mithila after breaking the Shiva Dhanush, leading to a peaceful resolution and the grand royal wedding.",
       "cliffhanger": "आखिर कैसे संपन्न हुआ श्रीराम और माता सीता का यह ऐतिहासिक विवाह?",
       "video_id": "9ppyatIdZVo"
+    },
+    {
+      "episode_number": 18,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "श्रीराम और माता सीता का दिव्य विवाह! ❤️ | Ep 18 #Shorts",
+      "summary": "श्रीराम और माता सीता का ऐतिहासिक और दिव्य विवाह मिथिला में धूमधाम से संपन्न हुआ, जिससे दोनों लोकों में आनंद छा गया।",
+      "cliffhanger": "अब जब विवाह संपन्न हो चुका था, तो अयोध्या वापसी पर कौन सी नई परीक्षा इंतजार कर रही थी?",
+      "video_id": "Nz911cfteKE"
     }
   ]
 }
