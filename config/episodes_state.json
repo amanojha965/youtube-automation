@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
-  "current_arc": "Bala Kanda",
-  "next_episode_number": 20,
-  "total_episodes_published": 19,
-  "last_episode_summary": "श्रीराम और माता सीता का विवाह संपन्न होने के बाद बारात अयोध्या के लिए रवाना हुई, जहाँ नए रहस्यों का सामना होना था।",
-  "last_cliffhanger": "अयोध्या की सीमा पर पहुँचते ही कौन सा भयानक संकट सामने आ गया था?",
+  "current_arc": "Ayodhya Kanda",
+  "next_episode_number": 21,
+  "total_episodes_published": 20,
+  "last_episode_summary": "श्रीराम और माता सीता के अयोध्या आगमन पर पूरी नगरी दीपों और फूलों से सज गई, लेकिन आने वाले संकट की नींव भी रखी जाने लगी।",
+  "last_cliffhanger": "अयोध्या की खुशियों के बीच कौन सी काली छाया मंडराने वाली थी?",
   "story_memory_summary": [
-    {
-      "episode_number": 15,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Shri Ram lifts, strings, and breaks the divine Shiva Dhanush in Mithila court, fulfilling King Janaka's condition and securing Mata Sita's hand in marriage."
-    },
     {
       "episode_number": 16,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "श्रीराम और माता सीता का विवाह संपन्न होने के बाद बारात अयोध्या के लिए रवाना हुई, जहाँ नए रहस्यों का सामना होना था।"
+    },
+    {
+      "episode_number": 20,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "summary": "श्रीराम और माता सीता के अयोध्या आगमन पर पूरी नगरी दीपों और फूलों से सज गई, लेकिन आने वाले संकट की नींव भी रखी जाने लगी।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -209,6 +209,15 @@
       "summary": "श्रीराम और माता सीता का विवाह संपन्न होने के बाद बारात अयोध्या के लिए रवाना हुई, जहाँ नए रहस्यों का सामना होना था।",
       "cliffhanger": "अयोध्या की सीमा पर पहुँचते ही कौन सा भयानक संकट सामने आ गया था?",
       "video_id": "9SaS-KCtsuE"
+    },
+    {
+      "episode_number": 20,
+      "series": "Ramayana",
+      "arc": "Bala Kanda",
+      "title": "अयोध्या में सीता जी का पहला कदम! 🌸 | Ep 20 #Shorts",
+      "summary": "श्रीराम और माता सीता के अयोध्या आगमन पर पूरी नगरी दीपों और फूलों से सज गई, लेकिन आने वाले संकट की नींव भी रखी जाने लगी।",
+      "cliffhanger": "अयोध्या की खुशियों के बीच कौन सी काली छाया मंडराने वाली थी?",
+      "video_id": "fcEbbt64iw4"
     }
   ]
 }
