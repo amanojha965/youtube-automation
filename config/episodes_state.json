@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 21,
-  "total_episodes_published": 20,
-  "last_episode_summary": "श्रीराम और माता सीता के अयोध्या आगमन पर पूरी नगरी दीपों और फूलों से सज गई, लेकिन आने वाले संकट की नींव भी रखी जाने लगी।",
-  "last_cliffhanger": "अयोध्या की खुशियों के बीच कौन सी काली छाया मंडराने वाली थी?",
+  "next_episode_number": 22,
+  "total_episodes_published": 21,
+  "last_episode_summary": "राजा दशरथ ने श्रीराम के राजतिलक का फैसला किया, लेकिन मंथरा के बहकावे में आकर रानी कैकेयी ने भरत के लिए गद्दी और राम के लिए 14 साल का वनवास मांग लिया।",
+  "last_cliffhanger": "क्या श्रीराम अपने पिता के इस कठिन वचन के लिए अयोध्या का सारा सुख छोड़कर चले जाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 16,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Shri Ram breaks the Shiva Dhanush, and Mata Sita garlands Him in grand celebration. However, the thunderous sound alerts the wrathful warrior sage Parashurama, who arrives in extreme fury."
-    },
     {
       "episode_number": 17,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Bala Kanda",
       "summary": "श्रीराम और माता सीता के अयोध्या आगमन पर पूरी नगरी दीपों और फूलों से सज गई, लेकिन आने वाले संकट की नींव भी रखी जाने लगी।"
+    },
+    {
+      "episode_number": 21,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "राजा दशरथ ने श्रीराम के राजतिलक का फैसला किया, लेकिन मंथरा के बहकावे में आकर रानी कैकेयी ने भरत के लिए गद्दी और राम के लिए 14 साल का वनवास मांग लिया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -218,6 +218,15 @@
       "summary": "श्रीराम और माता सीता के अयोध्या आगमन पर पूरी नगरी दीपों और फूलों से सज गई, लेकिन आने वाले संकट की नींव भी रखी जाने लगी।",
       "cliffhanger": "अयोध्या की खुशियों के बीच कौन सी काली छाया मंडराने वाली थी?",
       "video_id": "fcEbbt64iw4"
+    },
+    {
+      "episode_number": 21,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "अयोध्या का सबसे बड़ा फैसला! 😱 | Ep 21 #Shorts",
+      "summary": "राजा दशरथ ने श्रीराम के राजतिलक का फैसला किया, लेकिन मंथरा के बहकावे में आकर रानी कैकेयी ने भरत के लिए गद्दी और राम के लिए 14 साल का वनवास मांग लिया।",
+      "cliffhanger": "क्या श्रीराम अपने पिता के इस कठिन वचन के लिए अयोध्या का सारा सुख छोड़कर चले जाएंगे?",
+      "video_id": "szrPWY8PIa8"
     }
   ]
 }
