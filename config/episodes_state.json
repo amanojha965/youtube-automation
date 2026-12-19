@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 22,
-  "total_episodes_published": 21,
-  "last_episode_summary": "राजा दशरथ ने श्रीराम के राजतिलक का फैसला किया, लेकिन मंथरा के बहकावे में आकर रानी कैकेयी ने भरत के लिए गद्दी और राम के लिए 14 साल का वनवास मांग लिया।",
-  "last_cliffhanger": "क्या श्रीराम अपने पिता के इस कठिन वचन के लिए अयोध्या का सारा सुख छोड़कर चले जाएंगे?",
+  "next_episode_number": 23,
+  "total_episodes_published": 22,
+  "last_episode_summary": "रानी कैकेयी ने राजा दशरथ से भरत के लिए गद्दी और राम के लिए चौदह साल का वनवास मांगा, जिसे सुनकर राजा दशरथ टूट गए लेकिन श्रीराम ने शांत भाव से वनवास स्वीकार कर लिया।",
+  "last_cliffhanger": "क्या माता सीता और लक्ष्मण, श्रीराम को अकेले वन जाने देंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 17,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "Shri Ram calmly faces the wrathful warrior sage Parashurama in Mithila after breaking the Shiva Dhanush, leading to a peaceful resolution and the grand royal wedding."
-    },
     {
       "episode_number": 18,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "राजा दशरथ ने श्रीराम के राजतिलक का फैसला किया, लेकिन मंथरा के बहकावे में आकर रानी कैकेयी ने भरत के लिए गद्दी और राम के लिए 14 साल का वनवास मांग लिया।"
+    },
+    {
+      "episode_number": 22,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "रानी कैकेयी ने राजा दशरथ से भरत के लिए गद्दी और राम के लिए चौदह साल का वनवास मांगा, जिसे सुनकर राजा दशरथ टूट गए लेकिन श्रीराम ने शांत भाव से वनवास स्वीकार कर लिया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -227,6 +227,15 @@
       "summary": "राजा दशरथ ने श्रीराम के राजतिलक का फैसला किया, लेकिन मंथरा के बहकावे में आकर रानी कैकेयी ने भरत के लिए गद्दी और राम के लिए 14 साल का वनवास मांग लिया।",
       "cliffhanger": "क्या श्रीराम अपने पिता के इस कठिन वचन के लिए अयोध्या का सारा सुख छोड़कर चले जाएंगे?",
       "video_id": "szrPWY8PIa8"
+    },
+    {
+      "episode_number": 22,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "कैकेयी के दो भयंकर वरदान! 😱 | Ep 22 #Shorts",
+      "summary": "रानी कैकेयी ने राजा दशरथ से भरत के लिए गद्दी और राम के लिए चौदह साल का वनवास मांगा, जिसे सुनकर राजा दशरथ टूट गए लेकिन श्रीराम ने शांत भाव से वनवास स्वीकार कर लिया।",
+      "cliffhanger": "क्या माता सीता और लक्ष्मण, श्रीराम को अकेले वन जाने देंगे?",
+      "video_id": "WUU-cr83XTI"
     }
   ]
 }
