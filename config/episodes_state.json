@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 23,
-  "total_episodes_published": 22,
-  "last_episode_summary": "रानी कैकेयी ने राजा दशरथ से भरत के लिए गद्दी और राम के लिए चौदह साल का वनवास मांगा, जिसे सुनकर राजा दशरथ टूट गए लेकिन श्रीराम ने शांत भाव से वनवास स्वीकार कर लिया।",
-  "last_cliffhanger": "क्या माता सीता और लक्ष्मण, श्रीराम को अकेले वन जाने देंगे?",
+  "next_episode_number": 24,
+  "total_episodes_published": 23,
+  "last_episode_summary": "राम के वनवास के आदेश के बाद, माता सीता और लक्ष्मण ने भी उनके साथ चौदह वर्षों के लिए वन जाने का दृढ़ संकल्प लिया।",
+  "last_cliffhanger": "क्या अयोध्यावासी अपने प्रिय राम को चुपचाप वन जाने देंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 18,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "श्रीराम और माता सीता का ऐतिहासिक और दिव्य विवाह मिथिला में धूमधाम से संपन्न हुआ, जिससे दोनों लोकों में आनंद छा गया।"
-    },
     {
       "episode_number": 19,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "रानी कैकेयी ने राजा दशरथ से भरत के लिए गद्दी और राम के लिए चौदह साल का वनवास मांगा, जिसे सुनकर राजा दशरथ टूट गए लेकिन श्रीराम ने शांत भाव से वनवास स्वीकार कर लिया।"
+    },
+    {
+      "episode_number": 23,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "राम के वनवास के आदेश के बाद, माता सीता और लक्ष्मण ने भी उनके साथ चौदह वर्षों के लिए वन जाने का दृढ़ संकल्प लिया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -236,6 +236,15 @@
       "summary": "रानी कैकेयी ने राजा दशरथ से भरत के लिए गद्दी और राम के लिए चौदह साल का वनवास मांगा, जिसे सुनकर राजा दशरथ टूट गए लेकिन श्रीराम ने शांत भाव से वनवास स्वीकार कर लिया।",
       "cliffhanger": "क्या माता सीता और लक्ष्मण, श्रीराम को अकेले वन जाने देंगे?",
       "video_id": "WUU-cr83XTI"
+    },
+    {
+      "episode_number": 23,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "राम, सीता और लक्ष्मण का वनवास! 🌲 | Ep 23 #Shorts",
+      "summary": "राम के वनवास के आदेश के बाद, माता सीता और लक्ष्मण ने भी उनके साथ चौदह वर्षों के लिए वन जाने का दृढ़ संकल्प लिया।",
+      "cliffhanger": "क्या अयोध्यावासी अपने प्रिय राम को चुपचाप वन जाने देंगे?",
+      "video_id": "hapZZ6EUt6o"
     }
   ]
 }
