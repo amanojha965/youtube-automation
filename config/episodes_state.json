@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 26,
-  "total_episodes_published": 25,
-  "last_episode_summary": "श्रीराम के पीछे अयोध्यावासी तमसा नदी तक गए, पर श्रीराम ने प्रजा को दुखी न करने के लिए रात में ही चुपचाप आगे प्रस्थान किया।",
-  "last_cliffhanger": "क्या दुखी अयोध्यावासी अब खाली हाथ महल लौटेंगे या आगे जाएँगे?",
+  "next_episode_number": 27,
+  "total_episodes_published": 26,
+  "last_episode_summary": "प्रजा को दुखी न करने के लिए श्रीराम रात में ही आगे निकल गए, और श्रृंगवेरपुर में निषादराज गुह ने उनका भावुक स्वागत किया जहाँ राम ने साधु जीवन अपनाया।",
+  "last_cliffhanger": "अगली सुबह गंगा पार करने के लिए श्रीराम ने किसे पुकारा?",
   "story_memory_summary": [
-    {
-      "episode_number": 21,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "राजा दशरथ ने श्रीराम के राजतिलक का फैसला किया, लेकिन मंथरा के बहकावे में आकर रानी कैकेयी ने भरत के लिए गद्दी और राम के लिए 14 साल का वनवास मांग लिया।"
-    },
     {
       "episode_number": 22,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "श्रीराम के पीछे अयोध्यावासी तमसा नदी तक गए, पर श्रीराम ने प्रजा को दुखी न करने के लिए रात में ही चुपचाप आगे प्रस्थान किया।"
+    },
+    {
+      "episode_number": 26,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "प्रजा को दुखी न करने के लिए श्रीराम रात में ही आगे निकल गए, और श्रृंगवेरपुर में निषादराज गुह ने उनका भावुक स्वागत किया जहाँ राम ने साधु जीवन अपनाया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -263,6 +263,15 @@
       "summary": "श्रीराम के पीछे अयोध्यावासी तमसा नदी तक गए, पर श्रीराम ने प्रजा को दुखी न करने के लिए रात में ही चुपचाप आगे प्रस्थान किया।",
       "cliffhanger": "क्या दुखी अयोध्यावासी अब खाली हाथ महल लौटेंगे या आगे जाएँगे?",
       "video_id": "ozdxdkPUGrs"
+    },
+    {
+      "episode_number": 26,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "जब श्रीराम ने निषादराज को लगाया गले! 🥹 | Ep 26 #Shorts",
+      "summary": "प्रजा को दुखी न करने के लिए श्रीराम रात में ही आगे निकल गए, और श्रृंगवेरपुर में निषादराज गुह ने उनका भावुक स्वागत किया जहाँ राम ने साधु जीवन अपनाया।",
+      "cliffhanger": "अगली सुबह गंगा पार करने के लिए श्रीराम ने किसे पुकारा?",
+      "video_id": "ObL4mjy98rA"
     }
   ]
 }
