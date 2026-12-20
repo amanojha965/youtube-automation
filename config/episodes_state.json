@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 24,
-  "total_episodes_published": 23,
-  "last_episode_summary": "राम के वनवास के आदेश के बाद, माता सीता और लक्ष्मण ने भी उनके साथ चौदह वर्षों के लिए वन जाने का दृढ़ संकल्प लिया।",
-  "last_cliffhanger": "क्या अयोध्यावासी अपने प्रिय राम को चुपचाप वन जाने देंगे?",
+  "next_episode_number": 25,
+  "total_episodes_published": 24,
+  "last_episode_summary": "श्रीराम, माता सीता और लक्ष्मण ने वनवास के लिए साधारण वस्त्र धारण किए और राजा दशरथ तथा पूरी अयोध्या नगरी आंसुओं में डूब गई।",
+  "last_cliffhanger": "क्या अयोध्या के लोग श्रीराम को नगर छोड़कर जाने देंगे या रथ को रोक लेंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 19,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "श्रीराम और माता सीता का विवाह संपन्न होने के बाद बारात अयोध्या के लिए रवाना हुई, जहाँ नए रहस्यों का सामना होना था।"
-    },
     {
       "episode_number": 20,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "राम के वनवास के आदेश के बाद, माता सीता और लक्ष्मण ने भी उनके साथ चौदह वर्षों के लिए वन जाने का दृढ़ संकल्प लिया।"
+    },
+    {
+      "episode_number": 24,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "श्रीराम, माता सीता और लक्ष्मण ने वनवास के लिए साधारण वस्त्र धारण किए और राजा दशरथ तथा पूरी अयोध्या नगरी आंसुओं में डूब गई।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -245,6 +245,15 @@
       "summary": "राम के वनवास के आदेश के बाद, माता सीता और लक्ष्मण ने भी उनके साथ चौदह वर्षों के लिए वन जाने का दृढ़ संकल्प लिया।",
       "cliffhanger": "क्या अयोध्यावासी अपने प्रिय राम को चुपचाप वन जाने देंगे?",
       "video_id": "hapZZ6EUt6o"
+    },
+    {
+      "episode_number": 24,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "अयोध्या का सबसे बड़ा दुख! 😱 | Ep 24 #Shorts",
+      "summary": "श्रीराम, माता सीता और लक्ष्मण ने वनवास के लिए साधारण वस्त्र धारण किए और राजा दशरथ तथा पूरी अयोध्या नगरी आंसुओं में डूब गई।",
+      "cliffhanger": "क्या अयोध्या के लोग श्रीराम को नगर छोड़कर जाने देंगे या रथ को रोक लेंगे?",
+      "video_id": "gLsvP6xphNI"
     }
   ]
 }
