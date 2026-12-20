@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 25,
-  "total_episodes_published": 24,
-  "last_episode_summary": "श्रीराम, माता सीता और लक्ष्मण ने वनवास के लिए साधारण वस्त्र धारण किए और राजा दशरथ तथा पूरी अयोध्या नगरी आंसुओं में डूब गई।",
-  "last_cliffhanger": "क्या अयोध्या के लोग श्रीराम को नगर छोड़कर जाने देंगे या रथ को रोक लेंगे?",
+  "next_episode_number": 26,
+  "total_episodes_published": 25,
+  "last_episode_summary": "श्रीराम के पीछे अयोध्यावासी तमसा नदी तक गए, पर श्रीराम ने प्रजा को दुखी न करने के लिए रात में ही चुपचाप आगे प्रस्थान किया।",
+  "last_cliffhanger": "क्या दुखी अयोध्यावासी अब खाली हाथ महल लौटेंगे या आगे जाएँगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 20,
-      "series": "Ramayana",
-      "arc": "Bala Kanda",
-      "summary": "श्रीराम और माता सीता के अयोध्या आगमन पर पूरी नगरी दीपों और फूलों से सज गई, लेकिन आने वाले संकट की नींव भी रखी जाने लगी।"
-    },
     {
       "episode_number": 21,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "श्रीराम, माता सीता और लक्ष्मण ने वनवास के लिए साधारण वस्त्र धारण किए और राजा दशरथ तथा पूरी अयोध्या नगरी आंसुओं में डूब गई।"
+    },
+    {
+      "episode_number": 25,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "श्रीराम के पीछे अयोध्यावासी तमसा नदी तक गए, पर श्रीराम ने प्रजा को दुखी न करने के लिए रात में ही चुपचाप आगे प्रस्थान किया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -254,6 +254,15 @@
       "summary": "श्रीराम, माता सीता और लक्ष्मण ने वनवास के लिए साधारण वस्त्र धारण किए और राजा दशरथ तथा पूरी अयोध्या नगरी आंसुओं में डूब गई।",
       "cliffhanger": "क्या अयोध्या के लोग श्रीराम को नगर छोड़कर जाने देंगे या रथ को रोक लेंगे?",
       "video_id": "gLsvP6xphNI"
+    },
+    {
+      "episode_number": 25,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "श्रीराम ने छोड़ा अयोध्या नगर! 😱 | Ep 25 #Shorts",
+      "summary": "श्रीराम के पीछे अयोध्यावासी तमसा नदी तक गए, पर श्रीराम ने प्रजा को दुखी न करने के लिए रात में ही चुपचाप आगे प्रस्थान किया।",
+      "cliffhanger": "क्या दुखी अयोध्यावासी अब खाली हाथ महल लौटेंगे या आगे जाएँगे?",
+      "video_id": "ozdxdkPUGrs"
     }
   ]
 }
