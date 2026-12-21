@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 27,
-  "total_episodes_published": 26,
-  "last_episode_summary": "प्रजा को दुखी न करने के लिए श्रीराम रात में ही आगे निकल गए, और श्रृंगवेरपुर में निषादराज गुह ने उनका भावुक स्वागत किया जहाँ राम ने साधु जीवन अपनाया।",
-  "last_cliffhanger": "अगली सुबह गंगा पार करने के लिए श्रीराम ने किसे पुकारा?",
+  "next_episode_number": 28,
+  "total_episodes_published": 27,
+  "last_episode_summary": "श्रीराम, सीता और लक्ष्मण ने श्रृंगवेरपुर में गंगा तट पर रात्रि बिताई और अगली सुबह गंगा पार करने की तैयारी की।",
+  "last_cliffhanger": "गंगा पार कराने के लिए केवट ने राम जी के सामने कौन सी अनोखी शर्त रखी?",
   "story_memory_summary": [
-    {
-      "episode_number": 22,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "रानी कैकेयी ने राजा दशरथ से भरत के लिए गद्दी और राम के लिए चौदह साल का वनवास मांगा, जिसे सुनकर राजा दशरथ टूट गए लेकिन श्रीराम ने शांत भाव से वनवास स्वीकार कर लिया।"
-    },
     {
       "episode_number": 23,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "प्रजा को दुखी न करने के लिए श्रीराम रात में ही आगे निकल गए, और श्रृंगवेरपुर में निषादराज गुह ने उनका भावुक स्वागत किया जहाँ राम ने साधु जीवन अपनाया।"
+    },
+    {
+      "episode_number": 27,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "श्रीराम, सीता और लक्ष्मण ने श्रृंगवेरपुर में गंगा तट पर रात्रि बिताई और अगली सुबह गंगा पार करने की तैयारी की।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -272,6 +272,15 @@
       "summary": "प्रजा को दुखी न करने के लिए श्रीराम रात में ही आगे निकल गए, और श्रृंगवेरपुर में निषादराज गुह ने उनका भावुक स्वागत किया जहाँ राम ने साधु जीवन अपनाया।",
       "cliffhanger": "अगली सुबह गंगा पार करने के लिए श्रीराम ने किसे पुकारा?",
       "video_id": "ObL4mjy98rA"
+    },
+    {
+      "episode_number": 27,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "गंगा पार करने का रहस्य! 🌊 | Ep 27 #Shorts",
+      "summary": "श्रीराम, सीता और लक्ष्मण ने श्रृंगवेरपुर में गंगा तट पर रात्रि बिताई और अगली सुबह गंगा पार करने की तैयारी की।",
+      "cliffhanger": "गंगा पार कराने के लिए केवट ने राम जी के सामने कौन सी अनोखी शर्त रखी?",
+      "video_id": "J7S9GwxJC4w"
     }
   ]
 }
