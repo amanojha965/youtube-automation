@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 28,
-  "total_episodes_published": 27,
-  "last_episode_summary": "श्रीराम, सीता और लक्ष्मण ने श्रृंगवेरपुर में गंगा तट पर रात्रि बिताई और अगली सुबह गंगा पार करने की तैयारी की।",
-  "last_cliffhanger": "गंगा पार कराने के लिए केवट ने राम जी के सामने कौन सी अनोखी शर्त रखी?",
+  "next_episode_number": 29,
+  "total_episodes_published": 28,
+  "last_episode_summary": "केवट ने गंगा पार कराने के लिए श्रीराम के चरणों को धोने की अपनी अनोखी इच्छा प्रकट की।",
+  "last_cliffhanger": "क्या राम जी ने केवट को अपने चरण धोने की अनुमति दी?",
   "story_memory_summary": [
-    {
-      "episode_number": 23,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "राम के वनवास के आदेश के बाद, माता सीता और लक्ष्मण ने भी उनके साथ चौदह वर्षों के लिए वन जाने का दृढ़ संकल्प लिया।"
-    },
     {
       "episode_number": 24,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "श्रीराम, सीता और लक्ष्मण ने श्रृंगवेरपुर में गंगा तट पर रात्रि बिताई और अगली सुबह गंगा पार करने की तैयारी की।"
+    },
+    {
+      "episode_number": 28,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "केवट ने गंगा पार कराने के लिए श्रीराम के चरणों को धोने की अपनी अनोखी इच्छा प्रकट की।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -281,6 +281,15 @@
       "summary": "श्रीराम, सीता और लक्ष्मण ने श्रृंगवेरपुर में गंगा तट पर रात्रि बिताई और अगली सुबह गंगा पार करने की तैयारी की।",
       "cliffhanger": "गंगा पार कराने के लिए केवट ने राम जी के सामने कौन सी अनोखी शर्त रखी?",
       "video_id": "J7S9GwxJC4w"
+    },
+    {
+      "episode_number": 28,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "केवट की अनोखी शर्त! 😱 | Ep 28 #Shorts",
+      "summary": "केवट ने गंगा पार कराने के लिए श्रीराम के चरणों को धोने की अपनी अनोखी इच्छा प्रकट की।",
+      "cliffhanger": "क्या राम जी ने केवट को अपने चरण धोने की अनुमति दी?",
+      "video_id": "kv04ne1YvMM"
     }
   ]
 }
