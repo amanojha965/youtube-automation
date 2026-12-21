@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 29,
-  "total_episodes_published": 28,
-  "last_episode_summary": "केवट ने गंगा पार कराने के लिए श्रीराम के चरणों को धोने की अपनी अनोखी इच्छा प्रकट की।",
-  "last_cliffhanger": "क्या राम जी ने केवट को अपने चरण धोने की अनुमति दी?",
+  "next_episode_number": 30,
+  "total_episodes_published": 29,
+  "last_episode_summary": "केवट ने श्रीराम के चरणों को धोया और अपनी नाव में उन्हें सुरक्षित गंगा पार कराया।",
+  "last_cliffhanger": "गंगा पार करने के बाद श्रीराम और सीता ने आगे के विकट वन में क्या कदम उठाया?",
   "story_memory_summary": [
-    {
-      "episode_number": 24,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "श्रीराम, माता सीता और लक्ष्मण ने वनवास के लिए साधारण वस्त्र धारण किए और राजा दशरथ तथा पूरी अयोध्या नगरी आंसुओं में डूब गई।"
-    },
     {
       "episode_number": 25,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "केवट ने गंगा पार कराने के लिए श्रीराम के चरणों को धोने की अपनी अनोखी इच्छा प्रकट की।"
+    },
+    {
+      "episode_number": 29,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "केवट ने श्रीराम के चरणों को धोया और अपनी नाव में उन्हें सुरक्षित गंगा पार कराया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -290,6 +290,15 @@
       "summary": "केवट ने गंगा पार कराने के लिए श्रीराम के चरणों को धोने की अपनी अनोखी इच्छा प्रकट की।",
       "cliffhanger": "क्या राम जी ने केवट को अपने चरण धोने की अनुमति दी?",
       "video_id": "kv04ne1YvMM"
+    },
+    {
+      "episode_number": 29,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "केवट और श्रीराम की अनोखी लीला! 🌊 | Ep 29 #Shorts",
+      "summary": "केवट ने श्रीराम के चरणों को धोया और अपनी नाव में उन्हें सुरक्षित गंगा पार कराया।",
+      "cliffhanger": "गंगा पार करने के बाद श्रीराम और सीता ने आगे के विकट वन में क्या कदम उठाया?",
+      "video_id": "GLlu2_tnkDM"
     }
   ]
 }
