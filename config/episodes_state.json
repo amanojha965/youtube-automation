@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 32,
-  "total_episodes_published": 31,
-  "last_episode_summary": "श्रीराम, सीता और लक्ष्मण ने महर्षि भारद्वाज के आश्रम पहुंचकर उनका आशीर्वाद प्राप्त किया।",
-  "last_cliffhanger": "उधर अयोध्या में राजा दशरथ के प्राण त्यागने की घड़ी आ चुकी थी, आगे क्या हुआ?",
+  "next_episode_number": 33,
+  "total_episodes_published": 32,
+  "last_episode_summary": "Shri Ram, Sita, and Lakshmana journey towards Chitrakoot while back in Ayodhya, King Dasharatha remembers Shravan Kumar's curse and passes away in deep grief of separation from Ram.",
+  "last_cliffhanger": "राजा दशरथ के प्राण त्यागने के बाद क्या भरत अयोध्या वापस लौटकर राजगद्दी स्वीकार करेंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 27,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "श्रीराम, सीता और लक्ष्मण ने श्रृंगवेरपुर में गंगा तट पर रात्रि बिताई और अगली सुबह गंगा पार करने की तैयारी की।"
-    },
     {
       "episode_number": 28,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "श्रीराम, सीता और लक्ष्मण ने महर्षि भारद्वाज के आश्रम पहुंचकर उनका आशीर्वाद प्राप्त किया।"
+    },
+    {
+      "episode_number": 32,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Shri Ram, Sita, and Lakshmana journey towards Chitrakoot while back in Ayodhya, King Dasharatha remembers Shravan Kumar's curse and passes away in deep grief of separation from Ram."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -317,6 +317,15 @@
       "summary": "श्रीराम, सीता और लक्ष्मण ने महर्षि भारद्वाज के आश्रम पहुंचकर उनका आशीर्वाद प्राप्त किया।",
       "cliffhanger": "उधर अयोध्या में राजा दशरथ के प्राण त्यागने की घड़ी आ चुकी थी, आगे क्या हुआ?",
       "video_id": "bE2kfWAYYvM"
+    },
+    {
+      "episode_number": 32,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "राजा दशरथ की अंतिम सांस! 😭 | Ep 32 #Shorts",
+      "summary": "Shri Ram, Sita, and Lakshmana journey towards Chitrakoot while back in Ayodhya, King Dasharatha remembers Shravan Kumar's curse and passes away in deep grief of separation from Ram.",
+      "cliffhanger": "राजा दशरथ के प्राण त्यागने के बाद क्या भरत अयोध्या वापस लौटकर राजगद्दी स्वीकार करेंगे?",
+      "video_id": "xPA4JDatz1c"
     }
   ]
 }
