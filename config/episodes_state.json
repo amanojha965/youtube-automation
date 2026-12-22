@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 31,
-  "total_episodes_published": 30,
-  "last_episode_summary": "गंगा पार करने के बाद श्रीराम ने निषादराज गुह को विदा किया और सीता व लक्ष्मण के साथ महर्षि भारद्वाज के आश्रम की ओर प्रस्थान किया।",
-  "last_cliffhanger": "उधर दुखी अयोध्या में राजा दशरथ के साथ क्या भयानक बात होने वाली थी?",
+  "next_episode_number": 32,
+  "total_episodes_published": 31,
+  "last_episode_summary": "श्रीराम, सीता और लक्ष्मण ने महर्षि भारद्वाज के आश्रम पहुंचकर उनका आशीर्वाद प्राप्त किया।",
+  "last_cliffhanger": "उधर अयोध्या में राजा दशरथ के प्राण त्यागने की घड़ी आ चुकी थी, आगे क्या हुआ?",
   "story_memory_summary": [
-    {
-      "episode_number": 26,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "प्रजा को दुखी न करने के लिए श्रीराम रात में ही आगे निकल गए, और श्रृंगवेरपुर में निषादराज गुह ने उनका भावुक स्वागत किया जहाँ राम ने साधु जीवन अपनाया।"
-    },
     {
       "episode_number": 27,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "गंगा पार करने के बाद श्रीराम ने निषादराज गुह को विदा किया और सीता व लक्ष्मण के साथ महर्षि भारद्वाज के आश्रम की ओर प्रस्थान किया।"
+    },
+    {
+      "episode_number": 31,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "श्रीराम, सीता और लक्ष्मण ने महर्षि भारद्वाज के आश्रम पहुंचकर उनका आशीर्वाद प्राप्त किया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -308,6 +308,15 @@
       "summary": "गंगा पार करने के बाद श्रीराम ने निषादराज गुह को विदा किया और सीता व लक्ष्मण के साथ महर्षि भारद्वाज के आश्रम की ओर प्रस्थान किया।",
       "cliffhanger": "उधर दुखी अयोध्या में राजा दशरथ के साथ क्या भयानक बात होने वाली थी?",
       "video_id": "A-vTcm2vXX4"
+    },
+    {
+      "episode_number": 31,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "राम जी का अद्भुत मिलन! 😱 | Ep 31 #Shorts",
+      "summary": "श्रीराम, सीता और लक्ष्मण ने महर्षि भारद्वाज के आश्रम पहुंचकर उनका आशीर्वाद प्राप्त किया।",
+      "cliffhanger": "उधर अयोध्या में राजा दशरथ के प्राण त्यागने की घड़ी आ चुकी थी, आगे क्या हुआ?",
+      "video_id": "bE2kfWAYYvM"
     }
   ]
 }
