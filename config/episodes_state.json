@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 30,
-  "total_episodes_published": 29,
-  "last_episode_summary": "केवट ने श्रीराम के चरणों को धोया और अपनी नाव में उन्हें सुरक्षित गंगा पार कराया।",
-  "last_cliffhanger": "गंगा पार करने के बाद श्रीराम और सीता ने आगे के विकट वन में क्या कदम उठाया?",
+  "next_episode_number": 31,
+  "total_episodes_published": 30,
+  "last_episode_summary": "गंगा पार करने के बाद श्रीराम ने निषादराज गुह को विदा किया और सीता व लक्ष्मण के साथ महर्षि भारद्वाज के आश्रम की ओर प्रस्थान किया।",
+  "last_cliffhanger": "उधर दुखी अयोध्या में राजा दशरथ के साथ क्या भयानक बात होने वाली थी?",
   "story_memory_summary": [
-    {
-      "episode_number": 25,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "श्रीराम के पीछे अयोध्यावासी तमसा नदी तक गए, पर श्रीराम ने प्रजा को दुखी न करने के लिए रात में ही चुपचाप आगे प्रस्थान किया।"
-    },
     {
       "episode_number": 26,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "केवट ने श्रीराम के चरणों को धोया और अपनी नाव में उन्हें सुरक्षित गंगा पार कराया।"
+    },
+    {
+      "episode_number": 30,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "गंगा पार करने के बाद श्रीराम ने निषादराज गुह को विदा किया और सीता व लक्ष्मण के साथ महर्षि भारद्वाज के आश्रम की ओर प्रस्थान किया।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -299,6 +299,15 @@
       "summary": "केवट ने श्रीराम के चरणों को धोया और अपनी नाव में उन्हें सुरक्षित गंगा पार कराया।",
       "cliffhanger": "गंगा पार करने के बाद श्रीराम और सीता ने आगे के विकट वन में क्या कदम उठाया?",
       "video_id": "GLlu2_tnkDM"
+    },
+    {
+      "episode_number": 30,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "गंगा पार श्रीराम का फैसला! 😱 | Ep 30 #Shorts",
+      "summary": "गंगा पार करने के बाद श्रीराम ने निषादराज गुह को विदा किया और सीता व लक्ष्मण के साथ महर्षि भारद्वाज के आश्रम की ओर प्रस्थान किया।",
+      "cliffhanger": "उधर दुखी अयोध्या में राजा दशरथ के साथ क्या भयानक बात होने वाली थी?",
+      "video_id": "A-vTcm2vXX4"
     }
   ]
 }
