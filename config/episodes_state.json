@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 34,
-  "total_episodes_published": 33,
-  "last_episode_summary": "Bharata returns to Ayodhya, learns of King Dasharatha's death and Ram's exile, angrily rejects the crown, and marches towards Chitrakoot to bring Shri Ram back.",
-  "last_cliffhanger": "क्या श्रीराम अपने भाई भरत के आग्रह पर वापस अयोध्या लौटेंगे?",
+  "next_episode_number": 35,
+  "total_episodes_published": 34,
+  "last_episode_summary": "Bharata arrives at Chitrakoot to meet Shri Ram. Lakshmana initially suspects Bharata's motives, but Ram calms him down. Bharata emotionally meets Ram and breaks the news of King Dasharatha's demise.",
+  "last_cliffhanger": "पिता दशरथ के निधन की खबर सुनकर श्रीराम पर क्या बीतेगी?",
   "story_memory_summary": [
-    {
-      "episode_number": 29,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "केवट ने श्रीराम के चरणों को धोया और अपनी नाव में उन्हें सुरक्षित गंगा पार कराया।"
-    },
     {
       "episode_number": 30,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata returns to Ayodhya, learns of King Dasharatha's death and Ram's exile, angrily rejects the crown, and marches towards Chitrakoot to bring Shri Ram back."
+    },
+    {
+      "episode_number": 34,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata arrives at Chitrakoot to meet Shri Ram. Lakshmana initially suspects Bharata's motives, but Ram calms him down. Bharata emotionally meets Ram and breaks the news of King Dasharatha's demise."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -335,6 +335,15 @@
       "summary": "Bharata returns to Ayodhya, learns of King Dasharatha's death and Ram's exile, angrily rejects the crown, and marches towards Chitrakoot to bring Shri Ram back.",
       "cliffhanger": "क्या श्रीराम अपने भाई भरत के आग्रह पर वापस अयोध्या लौटेंगे?",
       "video_id": "28cGuT-2vak"
+    },
+    {
+      "episode_number": 34,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "क्या भरत श्रीराम को वापस ला पाएंगे? 😱 | Ep 34 #Shorts",
+      "summary": "Bharata arrives at Chitrakoot to meet Shri Ram. Lakshmana initially suspects Bharata's motives, but Ram calms him down. Bharata emotionally meets Ram and breaks the news of King Dasharatha's demise.",
+      "cliffhanger": "पिता दशरथ के निधन की खबर सुनकर श्रीराम पर क्या बीतेगी?",
+      "video_id": "v1UXF_vNPoI"
     }
   ]
 }
