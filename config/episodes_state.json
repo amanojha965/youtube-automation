@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 33,
-  "total_episodes_published": 32,
-  "last_episode_summary": "Shri Ram, Sita, and Lakshmana journey towards Chitrakoot while back in Ayodhya, King Dasharatha remembers Shravan Kumar's curse and passes away in deep grief of separation from Ram.",
-  "last_cliffhanger": "राजा दशरथ के प्राण त्यागने के बाद क्या भरत अयोध्या वापस लौटकर राजगद्दी स्वीकार करेंगे?",
+  "next_episode_number": 34,
+  "total_episodes_published": 33,
+  "last_episode_summary": "Bharata returns to Ayodhya, learns of King Dasharatha's death and Ram's exile, angrily rejects the crown, and marches towards Chitrakoot to bring Shri Ram back.",
+  "last_cliffhanger": "क्या श्रीराम अपने भाई भरत के आग्रह पर वापस अयोध्या लौटेंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 28,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "केवट ने गंगा पार कराने के लिए श्रीराम के चरणों को धोने की अपनी अनोखी इच्छा प्रकट की।"
-    },
     {
       "episode_number": 29,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Shri Ram, Sita, and Lakshmana journey towards Chitrakoot while back in Ayodhya, King Dasharatha remembers Shravan Kumar's curse and passes away in deep grief of separation from Ram."
+    },
+    {
+      "episode_number": 33,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata returns to Ayodhya, learns of King Dasharatha's death and Ram's exile, angrily rejects the crown, and marches towards Chitrakoot to bring Shri Ram back."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -326,6 +326,15 @@
       "summary": "Shri Ram, Sita, and Lakshmana journey towards Chitrakoot while back in Ayodhya, King Dasharatha remembers Shravan Kumar's curse and passes away in deep grief of separation from Ram.",
       "cliffhanger": "राजा दशरथ के प्राण त्यागने के बाद क्या भरत अयोध्या वापस लौटकर राजगद्दी स्वीकार करेंगे?",
       "video_id": "xPA4JDatz1c"
+    },
+    {
+      "episode_number": 33,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "भरत का अटूट भाई-प्रेम! 🥺 | Ep 33 #Shorts",
+      "summary": "Bharata returns to Ayodhya, learns of King Dasharatha's death and Ram's exile, angrily rejects the crown, and marches towards Chitrakoot to bring Shri Ram back.",
+      "cliffhanger": "क्या श्रीराम अपने भाई भरत के आग्रह पर वापस अयोध्या लौटेंगे?",
+      "video_id": "28cGuT-2vak"
     }
   ]
 }
