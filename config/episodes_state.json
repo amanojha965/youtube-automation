@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 35,
-  "total_episodes_published": 34,
-  "last_episode_summary": "Bharata arrives at Chitrakoot to meet Shri Ram. Lakshmana initially suspects Bharata's motives, but Ram calms him down. Bharata emotionally meets Ram and breaks the news of King Dasharatha's demise.",
-  "last_cliffhanger": "पिता दशरथ के निधन की खबर सुनकर श्रीराम पर क्या बीतेगी?",
+  "next_episode_number": 36,
+  "total_episodes_published": 35,
+  "last_episode_summary": "In Chitrakoot, Shri Ram performs rituals for King Dasharatha. When Bharata begs him to return to Ayodhya, Ram steadfastly refuses to break their father's vow, leading Bharata to accept Ram's wooden sandals instead.",
+  "last_cliffhanger": "अब क्या भरत इन खड़ाऊं को सिंहासन पर रखकर चौदह साल तक राज चलाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 30,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "गंगा पार करने के बाद श्रीराम ने निषादराज गुह को विदा किया और सीता व लक्ष्मण के साथ महर्षि भारद्वाज के आश्रम की ओर प्रस्थान किया।"
-    },
     {
       "episode_number": 31,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata arrives at Chitrakoot to meet Shri Ram. Lakshmana initially suspects Bharata's motives, but Ram calms him down. Bharata emotionally meets Ram and breaks the news of King Dasharatha's demise."
+    },
+    {
+      "episode_number": 35,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "In Chitrakoot, Shri Ram performs rituals for King Dasharatha. When Bharata begs him to return to Ayodhya, Ram steadfastly refuses to break their father's vow, leading Bharata to accept Ram's wooden sandals instead."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -344,6 +344,15 @@
       "summary": "Bharata arrives at Chitrakoot to meet Shri Ram. Lakshmana initially suspects Bharata's motives, but Ram calms him down. Bharata emotionally meets Ram and breaks the news of King Dasharatha's demise.",
       "cliffhanger": "पिता दशरथ के निधन की खबर सुनकर श्रीराम पर क्या बीतेगी?",
       "video_id": "v1UXF_vNPoI"
+    },
+    {
+      "episode_number": 35,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "श्रीराम का बड़ा फैसला! 😱 | Ep 35 #Shorts",
+      "summary": "In Chitrakoot, Shri Ram performs rituals for King Dasharatha. When Bharata begs him to return to Ayodhya, Ram steadfastly refuses to break their father's vow, leading Bharata to accept Ram's wooden sandals instead.",
+      "cliffhanger": "अब क्या भरत इन खड़ाऊं को सिंहासन पर रखकर चौदह साल तक राज चलाएंगे?",
+      "video_id": "PazsDjZRi7M"
     }
   ]
 }
