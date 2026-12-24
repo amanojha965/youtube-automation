@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 36,
-  "total_episodes_published": 35,
-  "last_episode_summary": "In Chitrakoot, Shri Ram performs rituals for King Dasharatha. When Bharata begs him to return to Ayodhya, Ram steadfastly refuses to break their father's vow, leading Bharata to accept Ram's wooden sandals instead.",
-  "last_cliffhanger": "अब क्या भरत इन खड़ाऊं को सिंहासन पर रखकर चौदह साल तक राज चलाएंगे?",
+  "next_episode_number": 37,
+  "total_episodes_published": 36,
+  "last_episode_summary": "Shri Ram steadfastly refuses to return to Ayodhya to honor King Dasharatha's vow. Bharata tearfully accepts Shri Ram's wooden sandals (Padukas), places them on his head, and vows to rule Ayodhya as a humble servant from Nandigram.",
+  "last_cliffhanger": "क्या भरत चौदह वर्षों तक बिना किसी स्वार्थ के यह कठिन साधना पूरी कर पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 31,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "श्रीराम, सीता और लक्ष्मण ने महर्षि भारद्वाज के आश्रम पहुंचकर उनका आशीर्वाद प्राप्त किया।"
-    },
     {
       "episode_number": 32,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "In Chitrakoot, Shri Ram performs rituals for King Dasharatha. When Bharata begs him to return to Ayodhya, Ram steadfastly refuses to break their father's vow, leading Bharata to accept Ram's wooden sandals instead."
+    },
+    {
+      "episode_number": 36,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Shri Ram steadfastly refuses to return to Ayodhya to honor King Dasharatha's vow. Bharata tearfully accepts Shri Ram's wooden sandals (Padukas), places them on his head, and vows to rule Ayodhya as a humble servant from Nandigram."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -353,6 +353,15 @@
       "summary": "In Chitrakoot, Shri Ram performs rituals for King Dasharatha. When Bharata begs him to return to Ayodhya, Ram steadfastly refuses to break their father's vow, leading Bharata to accept Ram's wooden sandals instead.",
       "cliffhanger": "अब क्या भरत इन खड़ाऊं को सिंहासन पर रखकर चौदह साल तक राज चलाएंगे?",
       "video_id": "PazsDjZRi7M"
+    },
+    {
+      "episode_number": 36,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "भरत ने सिर पर क्यों रखी श्रीराम की खड़ाऊँ? 😱 | Ep 36 #Shorts",
+      "summary": "Shri Ram steadfastly refuses to return to Ayodhya to honor King Dasharatha's vow. Bharata tearfully accepts Shri Ram's wooden sandals (Padukas), places them on his head, and vows to rule Ayodhya as a humble servant from Nandigram.",
+      "cliffhanger": "क्या भरत चौदह वर्षों तक बिना किसी स्वार्थ के यह कठिन साधना पूरी कर पाएंगे?",
+      "video_id": "w8RXQe4PeVg"
     }
   ]
 }
