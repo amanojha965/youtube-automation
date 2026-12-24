@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 37,
-  "total_episodes_published": 36,
-  "last_episode_summary": "Shri Ram steadfastly refuses to return to Ayodhya to honor King Dasharatha's vow. Bharata tearfully accepts Shri Ram's wooden sandals (Padukas), places them on his head, and vows to rule Ayodhya as a humble servant from Nandigram.",
-  "last_cliffhanger": "क्या भरत चौदह वर्षों तक बिना किसी स्वार्थ के यह कठिन साधना पूरी कर पाएंगे?",
+  "next_episode_number": 38,
+  "total_episodes_published": 37,
+  "last_episode_summary": "Bharata returns to Nandigram, places Shri Ram's wooden sandals on the throne, and lives as an ascetic while Ram, Sita, and Lakshmana move deeper into the forest.",
+  "last_cliffhanger": "क्या भरत चौदह वर्षों तक इस कठिन तपस्या को संभाल कर रख पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 32,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Shri Ram, Sita, and Lakshmana journey towards Chitrakoot while back in Ayodhya, King Dasharatha remembers Shravan Kumar's curse and passes away in deep grief of separation from Ram."
-    },
     {
       "episode_number": 33,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Shri Ram steadfastly refuses to return to Ayodhya to honor King Dasharatha's vow. Bharata tearfully accepts Shri Ram's wooden sandals (Padukas), places them on his head, and vows to rule Ayodhya as a humble servant from Nandigram."
+    },
+    {
+      "episode_number": 37,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata returns to Nandigram, places Shri Ram's wooden sandals on the throne, and lives as an ascetic while Ram, Sita, and Lakshmana move deeper into the forest."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -362,6 +362,15 @@
       "summary": "Shri Ram steadfastly refuses to return to Ayodhya to honor King Dasharatha's vow. Bharata tearfully accepts Shri Ram's wooden sandals (Padukas), places them on his head, and vows to rule Ayodhya as a humble servant from Nandigram.",
       "cliffhanger": "क्या भरत चौदह वर्षों तक बिना किसी स्वार्थ के यह कठिन साधना पूरी कर पाएंगे?",
       "video_id": "w8RXQe4PeVg"
+    },
+    {
+      "episode_number": 37,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "भरत का अनोखा त्याग! 😱 | Ep 37 #Shorts",
+      "summary": "Bharata returns to Nandigram, places Shri Ram's wooden sandals on the throne, and lives as an ascetic while Ram, Sita, and Lakshmana move deeper into the forest.",
+      "cliffhanger": "क्या भरत चौदह वर्षों तक इस कठिन तपस्या को संभाल कर रख पाएंगे?",
+      "video_id": "AYGVmgaDO4E"
     }
   ]
 }
