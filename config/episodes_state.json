@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 39,
-  "total_episodes_published": 38,
-  "last_episode_summary": "Bharata refuses the crown of Ayodhya, places Ram's wooden sandals on the throne at Nandigram, while Shri Ram, Sita, and Lakshmana move deeper into the forest toward Sage Atri's hermitage.",
-  "last_cliffhanger": "पर क्या आगे घने जंगलों में छिपे भयानक राक्षस राम जी को रोक पाएंगे?",
+  "next_episode_number": 40,
+  "total_episodes_published": 39,
+  "last_episode_summary": "Bharata accepts Shri Ram's wooden Padukas, places them on the throne at Nandigram to rule as a servant, while Ram, Sita, and Lakshmana venture deeper into the forest.",
+  "last_cliffhanger": "पर क्या घने जंगलों में छिपे भयानक राक्षस राम जी को नुकसान पहुंचा पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 34,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata arrives at Chitrakoot to meet Shri Ram. Lakshmana initially suspects Bharata's motives, but Ram calms him down. Bharata emotionally meets Ram and breaks the news of King Dasharatha's demise."
-    },
     {
       "episode_number": 35,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata refuses the crown of Ayodhya, places Ram's wooden sandals on the throne at Nandigram, while Shri Ram, Sita, and Lakshmana move deeper into the forest toward Sage Atri's hermitage."
+    },
+    {
+      "episode_number": 39,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata accepts Shri Ram's wooden Padukas, places them on the throne at Nandigram to rule as a servant, while Ram, Sita, and Lakshmana venture deeper into the forest."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -380,6 +380,15 @@
       "summary": "Bharata refuses the crown of Ayodhya, places Ram's wooden sandals on the throne at Nandigram, while Shri Ram, Sita, and Lakshmana move deeper into the forest toward Sage Atri's hermitage.",
       "cliffhanger": "पर क्या आगे घने जंगलों में छिपे भयानक राक्षस राम जी को रोक पाएंगे?",
       "video_id": "-A1o9BuBGHw"
+    },
+    {
+      "episode_number": 39,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "अयोध्या का असली राजा कौन था? 😱 | Ep 39 #Shorts",
+      "summary": "Bharata accepts Shri Ram's wooden Padukas, places them on the throne at Nandigram to rule as a servant, while Ram, Sita, and Lakshmana venture deeper into the forest.",
+      "cliffhanger": "पर क्या घने जंगलों में छिपे भयानक राक्षस राम जी को नुकसान पहुंचा पाएंगे?",
+      "video_id": "ZcPGef55I4Q"
     }
   ]
 }
