@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 40,
-  "total_episodes_published": 39,
-  "last_episode_summary": "Bharata accepts Shri Ram's wooden Padukas, places them on the throne at Nandigram to rule as a servant, while Ram, Sita, and Lakshmana venture deeper into the forest.",
+  "next_episode_number": 41,
+  "total_episodes_published": 40,
+  "last_episode_summary": "Bharata places Shri Ram's wooden Padukas on the throne of Nandigram and begins ruling Ayodhya as a humble servant.",
   "last_cliffhanger": "पर क्या घने जंगलों में छिपे भयानक राक्षस राम जी को नुकसान पहुंचा पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 35,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "In Chitrakoot, Shri Ram performs rituals for King Dasharatha. When Bharata begs him to return to Ayodhya, Ram steadfastly refuses to break their father's vow, leading Bharata to accept Ram's wooden sandals instead."
-    },
     {
       "episode_number": 36,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata accepts Shri Ram's wooden Padukas, places them on the throne at Nandigram to rule as a servant, while Ram, Sita, and Lakshmana venture deeper into the forest."
+    },
+    {
+      "episode_number": 40,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Nandigram and begins ruling Ayodhya as a humble servant."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -389,6 +389,15 @@
       "summary": "Bharata accepts Shri Ram's wooden Padukas, places them on the throne at Nandigram to rule as a servant, while Ram, Sita, and Lakshmana venture deeper into the forest.",
       "cliffhanger": "पर क्या घने जंगलों में छिपे भयानक राक्षस राम जी को नुकसान पहुंचा पाएंगे?",
       "video_id": "ZcPGef55I4Q"
+    },
+    {
+      "episode_number": 40,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "राम जी की खड़ाऊं और नंदीग्राम का रहस्य! 🛕 | Ep 40 #Shorts",
+      "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Nandigram and begins ruling Ayodhya as a humble servant.",
+      "cliffhanger": "पर क्या घने जंगलों में छिपे भयानक राक्षस राम जी को नुकसान पहुंचा पाएंगे?",
+      "video_id": "X1EQZKuSE1o"
     }
   ]
 }
