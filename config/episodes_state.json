@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 38,
-  "total_episodes_published": 37,
-  "last_episode_summary": "Bharata returns to Nandigram, places Shri Ram's wooden sandals on the throne, and lives as an ascetic while Ram, Sita, and Lakshmana move deeper into the forest.",
-  "last_cliffhanger": "क्या भरत चौदह वर्षों तक इस कठिन तपस्या को संभाल कर रख पाएंगे?",
+  "next_episode_number": 39,
+  "total_episodes_published": 38,
+  "last_episode_summary": "Bharata refuses the crown of Ayodhya, places Ram's wooden sandals on the throne at Nandigram, while Shri Ram, Sita, and Lakshmana move deeper into the forest toward Sage Atri's hermitage.",
+  "last_cliffhanger": "पर क्या आगे घने जंगलों में छिपे भयानक राक्षस राम जी को रोक पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 33,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata returns to Ayodhya, learns of King Dasharatha's death and Ram's exile, angrily rejects the crown, and marches towards Chitrakoot to bring Shri Ram back."
-    },
     {
       "episode_number": 34,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata returns to Nandigram, places Shri Ram's wooden sandals on the throne, and lives as an ascetic while Ram, Sita, and Lakshmana move deeper into the forest."
+    },
+    {
+      "episode_number": 38,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata refuses the crown of Ayodhya, places Ram's wooden sandals on the throne at Nandigram, while Shri Ram, Sita, and Lakshmana move deeper into the forest toward Sage Atri's hermitage."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -371,6 +371,15 @@
       "summary": "Bharata returns to Nandigram, places Shri Ram's wooden sandals on the throne, and lives as an ascetic while Ram, Sita, and Lakshmana move deeper into the forest.",
       "cliffhanger": "क्या भरत चौदह वर्षों तक इस कठिन तपस्या को संभाल कर रख पाएंगे?",
       "video_id": "AYGVmgaDO4E"
+    },
+    {
+      "episode_number": 38,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "भरत का अनोखा त्याग! 😱 | Ep 38 #Shorts",
+      "summary": "Bharata refuses the crown of Ayodhya, places Ram's wooden sandals on the throne at Nandigram, while Shri Ram, Sita, and Lakshmana move deeper into the forest toward Sage Atri's hermitage.",
+      "cliffhanger": "पर क्या आगे घने जंगलों में छिपे भयानक राक्षस राम जी को रोक पाएंगे?",
+      "video_id": "-A1o9BuBGHw"
     }
   ]
 }
