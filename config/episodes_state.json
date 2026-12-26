@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 41,
-  "total_episodes_published": 40,
-  "last_episode_summary": "Bharata places Shri Ram's wooden Padukas on the throne of Nandigram and begins ruling Ayodhya as a humble servant.",
-  "last_cliffhanger": "पर क्या घने जंगलों में छिपे भयानक राक्षस राम जी को नुकसान पहुंचा पाएंगे?",
+  "next_episode_number": 42,
+  "total_episodes_published": 41,
+  "last_episode_summary": "Bharata places Shri Ram's wooden Padukas on the throne of Ayodhya at Nandigram and lives as an ascetic servant, while Shri Ram, Sita, and Lakshmana visit Rishi Atri and Mata Anasuya's hermitage.",
+  "last_cliffhanger": "पर अब घने दंडकारण्य के खतरनाक जंगलों में उनका सामना किस भयानक राक्षस से होने वाला था?",
   "story_memory_summary": [
-    {
-      "episode_number": 36,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Shri Ram steadfastly refuses to return to Ayodhya to honor King Dasharatha's vow. Bharata tearfully accepts Shri Ram's wooden sandals (Padukas), places them on his head, and vows to rule Ayodhya as a humble servant from Nandigram."
-    },
     {
       "episode_number": 37,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Nandigram and begins ruling Ayodhya as a humble servant."
+    },
+    {
+      "episode_number": 41,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Ayodhya at Nandigram and lives as an ascetic servant, while Shri Ram, Sita, and Lakshmana visit Rishi Atri and Mata Anasuya's hermitage."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -398,6 +398,15 @@
       "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Nandigram and begins ruling Ayodhya as a humble servant.",
       "cliffhanger": "पर क्या घने जंगलों में छिपे भयानक राक्षस राम जी को नुकसान पहुंचा पाएंगे?",
       "video_id": "X1EQZKuSE1o"
+    },
+    {
+      "episode_number": 41,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "खड़ाऊं रखकर किया राज! 😱 | Ep 41 #Shorts",
+      "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Ayodhya at Nandigram and lives as an ascetic servant, while Shri Ram, Sita, and Lakshmana visit Rishi Atri and Mata Anasuya's hermitage.",
+      "cliffhanger": "पर अब घने दंडकारण्य के खतरनाक जंगलों में उनका सामना किस भयानक राक्षस से होने वाला था?",
+      "video_id": "GWFKi7iqdEo"
     }
   ]
 }
