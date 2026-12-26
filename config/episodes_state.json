@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
-  "current_arc": "Ayodhya Kanda",
-  "next_episode_number": 42,
-  "total_episodes_published": 41,
-  "last_episode_summary": "Bharata places Shri Ram's wooden Padukas on the throne of Ayodhya at Nandigram and lives as an ascetic servant, while Shri Ram, Sita, and Lakshmana visit Rishi Atri and Mata Anasuya's hermitage.",
-  "last_cliffhanger": "पर अब घने दंडकारण्य के खतरनाक जंगलों में उनका सामना किस भयानक राक्षस से होने वाला था?",
+  "current_arc": "Aranya Kanda",
+  "next_episode_number": 43,
+  "total_episodes_published": 42,
+  "last_episode_summary": "Bharata receives Shri Ram's wooden Padukas with devotion, returns to Ayodhya, and places them on the throne at Nandigram to rule as a servant, while Shri Ram, Sita, and Lakshmana move deeper into the forests of Dandakaranya.",
+  "last_cliffhanger": "पर अब इस जंगल में उनका सामना किस भयानक राक्षस से होने वाला था?",
   "story_memory_summary": [
-    {
-      "episode_number": 37,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata returns to Nandigram, places Shri Ram's wooden sandals on the throne, and lives as an ascetic while Ram, Sita, and Lakshmana move deeper into the forest."
-    },
     {
       "episode_number": 38,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Ayodhya at Nandigram and lives as an ascetic servant, while Shri Ram, Sita, and Lakshmana visit Rishi Atri and Mata Anasuya's hermitage."
+    },
+    {
+      "episode_number": 42,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "summary": "Bharata receives Shri Ram's wooden Padukas with devotion, returns to Ayodhya, and places them on the throne at Nandigram to rule as a servant, while Shri Ram, Sita, and Lakshmana move deeper into the forests of Dandakaranya."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -407,6 +407,15 @@
       "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Ayodhya at Nandigram and lives as an ascetic servant, while Shri Ram, Sita, and Lakshmana visit Rishi Atri and Mata Anasuya's hermitage.",
       "cliffhanger": "पर अब घने दंडकारण्य के खतरनाक जंगलों में उनका सामना किस भयानक राक्षस से होने वाला था?",
       "video_id": "GWFKi7iqdEo"
+    },
+    {
+      "episode_number": 42,
+      "series": "Ramayana",
+      "arc": "Ayodhya Kanda",
+      "title": "चरण पादुका का राज! 😱 | Ep 42 #Shorts",
+      "summary": "Bharata receives Shri Ram's wooden Padukas with devotion, returns to Ayodhya, and places them on the throne at Nandigram to rule as a servant, while Shri Ram, Sita, and Lakshmana move deeper into the forests of Dandakaranya.",
+      "cliffhanger": "पर अब इस जंगल में उनका सामना किस भयानक राक्षस से होने वाला था?",
+      "video_id": "ETDl_PQNSCM"
     }
   ]
 }
