@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 43,
-  "total_episodes_published": 42,
-  "last_episode_summary": "Bharata receives Shri Ram's wooden Padukas with devotion, returns to Ayodhya, and places them on the throne at Nandigram to rule as a servant, while Shri Ram, Sita, and Lakshmana move deeper into the forests of Dandakaranya.",
-  "last_cliffhanger": "पर अब इस जंगल में उनका सामना किस भयानक राक्षस से होने वाला था?",
+  "next_episode_number": 44,
+  "total_episodes_published": 43,
+  "last_episode_summary": "Shri Ram, Sita, and Lakshmana reach Rishi Agastya's ashram in Dandakaranya, where the sage welcomes them and presents Ram with the divine Vaishnava bow, inexhaustible quivers, and a celestial sword.",
+  "last_cliffhanger": "लेकिन क्या ये दिव्य हथियार रावण की शक्ति के आगे टिक पाएंगे, जानने के लिए देखते रहिए!",
   "story_memory_summary": [
-    {
-      "episode_number": 38,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata refuses the crown of Ayodhya, places Ram's wooden sandals on the throne at Nandigram, while Shri Ram, Sita, and Lakshmana move deeper into the forest toward Sage Atri's hermitage."
-    },
     {
       "episode_number": 39,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Ayodhya Kanda",
       "summary": "Bharata receives Shri Ram's wooden Padukas with devotion, returns to Ayodhya, and places them on the throne at Nandigram to rule as a servant, while Shri Ram, Sita, and Lakshmana move deeper into the forests of Dandakaranya."
+    },
+    {
+      "episode_number": 43,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram, Sita, and Lakshmana reach Rishi Agastya's ashram in Dandakaranya, where the sage welcomes them and presents Ram with the divine Vaishnava bow, inexhaustible quivers, and a celestial sword."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -416,6 +416,15 @@
       "summary": "Bharata receives Shri Ram's wooden Padukas with devotion, returns to Ayodhya, and places them on the throne at Nandigram to rule as a servant, while Shri Ram, Sita, and Lakshmana move deeper into the forests of Dandakaranya.",
       "cliffhanger": "पर अब इस जंगल में उनका सामना किस भयानक राक्षस से होने वाला था?",
       "video_id": "ETDl_PQNSCM"
+    },
+    {
+      "episode_number": 43,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "श्रीराम को मिला दिव्य अस्त्र! 🏹 | Ep 43 #Shorts",
+      "summary": "Shri Ram, Sita, and Lakshmana reach Rishi Agastya's ashram in Dandakaranya, where the sage welcomes them and presents Ram with the divine Vaishnava bow, inexhaustible quivers, and a celestial sword.",
+      "cliffhanger": "लेकिन क्या ये दिव्य हथियार रावण की शक्ति के आगे टिक पाएंगे, जानने के लिए देखते रहिए!",
+      "video_id": "SxnADCvX_Bg"
     }
   ]
 }
