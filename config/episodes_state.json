@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 45,
-  "total_episodes_published": 44,
-  "last_episode_summary": "Shri Ram receives the celestial Vaishnava bow and inexhaustible quivers from Sage Agastya, who guides them to build their ashram at Panchavati on the banks of Godavari.",
-  "last_cliffhanger": "पर क्या यह दिव्य धनुष पंचवटी में आने वाले भयानक संकट को रोक पाएगा?",
+  "next_episode_number": 46,
+  "total_episodes_published": 45,
+  "last_episode_summary": "Shri Ram, Sita, and Lakshmana arrive at Panchavati on the banks of Godavari to build their forest hermitage.",
+  "last_cliffhanger": "पर क्या यह शांत कुटिया किसी बड़े खतरे का संकेत थी?",
   "story_memory_summary": [
-    {
-      "episode_number": 40,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Nandigram and begins ruling Ayodhya as a humble servant."
-    },
     {
       "episode_number": 41,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram receives the celestial Vaishnava bow and inexhaustible quivers from Sage Agastya, who guides them to build their ashram at Panchavati on the banks of Godavari."
+    },
+    {
+      "episode_number": 45,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram, Sita, and Lakshmana arrive at Panchavati on the banks of Godavari to build their forest hermitage."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -434,6 +434,15 @@
       "summary": "Shri Ram receives the celestial Vaishnava bow and inexhaustible quivers from Sage Agastya, who guides them to build their ashram at Panchavati on the banks of Godavari.",
       "cliffhanger": "पर क्या यह दिव्य धनुष पंचवटी में आने वाले भयानक संकट को रोक पाएगा?",
       "video_id": "8CRvPVFaHkc"
+    },
+    {
+      "episode_number": 45,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "पंचवटी का रहस्य और दिव्य अस्त्र! 🏹 | Ep 45 #Shorts",
+      "summary": "Shri Ram, Sita, and Lakshmana arrive at Panchavati on the banks of Godavari to build their forest hermitage.",
+      "cliffhanger": "पर क्या यह शांत कुटिया किसी बड़े खतरे का संकेत थी?",
+      "video_id": "Z8tY67GXckQ"
     }
   ]
 }
