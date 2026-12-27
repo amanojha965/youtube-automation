@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 44,
-  "total_episodes_published": 43,
-  "last_episode_summary": "Shri Ram, Sita, and Lakshmana reach Rishi Agastya's ashram in Dandakaranya, where the sage welcomes them and presents Ram with the divine Vaishnava bow, inexhaustible quivers, and a celestial sword.",
-  "last_cliffhanger": "लेकिन क्या ये दिव्य हथियार रावण की शक्ति के आगे टिक पाएंगे, जानने के लिए देखते रहिए!",
+  "next_episode_number": 45,
+  "total_episodes_published": 44,
+  "last_episode_summary": "Shri Ram receives the celestial Vaishnava bow and inexhaustible quivers from Sage Agastya, who guides them to build their ashram at Panchavati on the banks of Godavari.",
+  "last_cliffhanger": "पर क्या यह दिव्य धनुष पंचवटी में आने वाले भयानक संकट को रोक पाएगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 39,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata accepts Shri Ram's wooden Padukas, places them on the throne at Nandigram to rule as a servant, while Ram, Sita, and Lakshmana venture deeper into the forest."
-    },
     {
       "episode_number": 40,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram, Sita, and Lakshmana reach Rishi Agastya's ashram in Dandakaranya, where the sage welcomes them and presents Ram with the divine Vaishnava bow, inexhaustible quivers, and a celestial sword."
+    },
+    {
+      "episode_number": 44,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram receives the celestial Vaishnava bow and inexhaustible quivers from Sage Agastya, who guides them to build their ashram at Panchavati on the banks of Godavari."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -425,6 +425,15 @@
       "summary": "Shri Ram, Sita, and Lakshmana reach Rishi Agastya's ashram in Dandakaranya, where the sage welcomes them and presents Ram with the divine Vaishnava bow, inexhaustible quivers, and a celestial sword.",
       "cliffhanger": "लेकिन क्या ये दिव्य हथियार रावण की शक्ति के आगे टिक पाएंगे, जानने के लिए देखते रहिए!",
       "video_id": "SxnADCvX_Bg"
+    },
+    {
+      "episode_number": 44,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "श्रीराम को मिला सबसे शक्तिशाली धनुष! 🏹 | Ep 44 #Shorts",
+      "summary": "Shri Ram receives the celestial Vaishnava bow and inexhaustible quivers from Sage Agastya, who guides them to build their ashram at Panchavati on the banks of Godavari.",
+      "cliffhanger": "पर क्या यह दिव्य धनुष पंचवटी में आने वाले भयानक संकट को रोक पाएगा?",
+      "video_id": "8CRvPVFaHkc"
     }
   ]
 }
