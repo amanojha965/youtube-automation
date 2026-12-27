@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 46,
-  "total_episodes_published": 45,
-  "last_episode_summary": "Shri Ram, Sita, and Lakshmana arrive at Panchavati on the banks of Godavari to build their forest hermitage.",
-  "last_cliffhanger": "पर क्या यह शांत कुटिया किसी बड़े खतरे का संकेत थी?",
+  "next_episode_number": 47,
+  "total_episodes_published": 46,
+  "last_episode_summary": "Shri Ram, Mata Sita, and Lakshmana settle happily in their newly constructed leaf cottage at Panchavati, but sinister demonic forces begin lurking in the surrounding dark forests of Dandakaranya.",
+  "last_cliffhanger": "क्या श्री राम पंचवटी को इस आने वाले बड़े खतरे से बचा पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 41,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata places Shri Ram's wooden Padukas on the throne of Ayodhya at Nandigram and lives as an ascetic servant, while Shri Ram, Sita, and Lakshmana visit Rishi Atri and Mata Anasuya's hermitage."
-    },
     {
       "episode_number": 42,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram, Sita, and Lakshmana arrive at Panchavati on the banks of Godavari to build their forest hermitage."
+    },
+    {
+      "episode_number": 46,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram, Mata Sita, and Lakshmana settle happily in their newly constructed leaf cottage at Panchavati, but sinister demonic forces begin lurking in the surrounding dark forests of Dandakaranya."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -443,6 +443,15 @@
       "summary": "Shri Ram, Sita, and Lakshmana arrive at Panchavati on the banks of Godavari to build their forest hermitage.",
       "cliffhanger": "पर क्या यह शांत कुटिया किसी बड़े खतरे का संकेत थी?",
       "video_id": "Z8tY67GXckQ"
+    },
+    {
+      "episode_number": 46,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "पंचवटी पर मंडराया भयानक खतरा! 😱 | Ep 46 #Shorts",
+      "summary": "Shri Ram, Mata Sita, and Lakshmana settle happily in their newly constructed leaf cottage at Panchavati, but sinister demonic forces begin lurking in the surrounding dark forests of Dandakaranya.",
+      "cliffhanger": "क्या श्री राम पंचवटी को इस आने वाले बड़े खतरे से बचा पाएंगे?",
+      "video_id": "li3VqOBY51o"
     }
   ]
 }
