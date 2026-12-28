@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 48,
-  "total_episodes_published": 47,
-  "last_episode_summary": "Shri Ram, Sita, and Lakshmana live peacefully at Panchavati, protected by the divine Vaishnava bow, but dark demonic forces led by Shurpanakha begin watching their ashram.",
-  "last_cliffhanger": "क्या श्री राम पंचवटी को राक्षसों के इस बहुत बड़े संकट से बचा पाएंगे?",
+  "next_episode_number": 49,
+  "total_episodes_published": 48,
+  "last_episode_summary": "Shurpanakha arrives at Panchavati, attempts to attack Mata Sita, and gets her nose cut off by Lakshmana. Khara and Dushana launch a ferocious attack with 14,000 rakshasas against Shri Ram.",
+  "last_cliffhanger": "क्या अकेले श्री राम चौदह हजार राक्षसों को हरा पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 43,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Shri Ram, Sita, and Lakshmana reach Rishi Agastya's ashram in Dandakaranya, where the sage welcomes them and presents Ram with the divine Vaishnava bow, inexhaustible quivers, and a celestial sword."
-    },
     {
       "episode_number": 44,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram, Sita, and Lakshmana live peacefully at Panchavati, protected by the divine Vaishnava bow, but dark demonic forces led by Shurpanakha begin watching their ashram."
+    },
+    {
+      "episode_number": 48,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shurpanakha arrives at Panchavati, attempts to attack Mata Sita, and gets her nose cut off by Lakshmana. Khara and Dushana launch a ferocious attack with 14,000 rakshasas against Shri Ram."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -461,6 +461,15 @@
       "summary": "Shri Ram, Sita, and Lakshmana live peacefully at Panchavati, protected by the divine Vaishnava bow, but dark demonic forces led by Shurpanakha begin watching their ashram.",
       "cliffhanger": "क्या श्री राम पंचवटी को राक्षसों के इस बहुत बड़े संकट से बचा पाएंगे?",
       "video_id": "mBvfEMsZXSA"
+    },
+    {
+      "episode_number": 48,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "राक्षसी की एक भूल और भयानक युद्ध! 😱 | Ep 48 #Shorts",
+      "summary": "Shurpanakha arrives at Panchavati, attempts to attack Mata Sita, and gets her nose cut off by Lakshmana. Khara and Dushana launch a ferocious attack with 14,000 rakshasas against Shri Ram.",
+      "cliffhanger": "क्या अकेले श्री राम चौदह हजार राक्षसों को हरा पाएंगे?",
+      "video_id": "kdcrBGprikM"
     }
   ]
 }
