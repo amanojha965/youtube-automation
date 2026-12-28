@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 49,
-  "total_episodes_published": 48,
-  "last_episode_summary": "Shurpanakha arrives at Panchavati, attempts to attack Mata Sita, and gets her nose cut off by Lakshmana. Khara and Dushana launch a ferocious attack with 14,000 rakshasas against Shri Ram.",
-  "last_cliffhanger": "क्या अकेले श्री राम चौदह हजार राक्षसों को हरा पाएंगे?",
+  "next_episode_number": 50,
+  "total_episodes_published": 49,
+  "last_episode_summary": "Shri Ram single-handedly annihilates Khara, Dushana, and their army of 14,000 demons in Panchavati. A wounded Shurpanakha flees to Lanka, provoking Ravana to seek vengeance.",
+  "last_cliffhanger": "अपनी बहन का यह हाल देखकर क्या अब रावण खुद मैदान में उतरेगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 44,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Shri Ram receives the celestial Vaishnava bow and inexhaustible quivers from Sage Agastya, who guides them to build their ashram at Panchavati on the banks of Godavari."
-    },
     {
       "episode_number": 45,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shurpanakha arrives at Panchavati, attempts to attack Mata Sita, and gets her nose cut off by Lakshmana. Khara and Dushana launch a ferocious attack with 14,000 rakshasas against Shri Ram."
+    },
+    {
+      "episode_number": 49,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram single-handedly annihilates Khara, Dushana, and their army of 14,000 demons in Panchavati. A wounded Shurpanakha flees to Lanka, provoking Ravana to seek vengeance."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -470,6 +470,15 @@
       "summary": "Shurpanakha arrives at Panchavati, attempts to attack Mata Sita, and gets her nose cut off by Lakshmana. Khara and Dushana launch a ferocious attack with 14,000 rakshasas against Shri Ram.",
       "cliffhanger": "क्या अकेले श्री राम चौदह हजार राक्षसों को हरा पाएंगे?",
       "video_id": "kdcrBGprikM"
+    },
+    {
+      "episode_number": 49,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "14 हजार राक्षसों का अकेला सामना! 😱 | Ep 49 #Shorts",
+      "summary": "Shri Ram single-handedly annihilates Khara, Dushana, and their army of 14,000 demons in Panchavati. A wounded Shurpanakha flees to Lanka, provoking Ravana to seek vengeance.",
+      "cliffhanger": "अपनी बहन का यह हाल देखकर क्या अब रावण खुद मैदान में उतरेगा?",
+      "video_id": "-d6WlFFVm_s"
     }
   ]
 }
