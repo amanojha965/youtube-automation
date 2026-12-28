@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 47,
-  "total_episodes_published": 46,
-  "last_episode_summary": "Shri Ram, Mata Sita, and Lakshmana settle happily in their newly constructed leaf cottage at Panchavati, but sinister demonic forces begin lurking in the surrounding dark forests of Dandakaranya.",
-  "last_cliffhanger": "क्या श्री राम पंचवटी को इस आने वाले बड़े खतरे से बचा पाएंगे?",
+  "next_episode_number": 48,
+  "total_episodes_published": 47,
+  "last_episode_summary": "Shri Ram, Sita, and Lakshmana live peacefully at Panchavati, protected by the divine Vaishnava bow, but dark demonic forces led by Shurpanakha begin watching their ashram.",
+  "last_cliffhanger": "क्या श्री राम पंचवटी को राक्षसों के इस बहुत बड़े संकट से बचा पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 42,
-      "series": "Ramayana",
-      "arc": "Ayodhya Kanda",
-      "summary": "Bharata receives Shri Ram's wooden Padukas with devotion, returns to Ayodhya, and places them on the throne at Nandigram to rule as a servant, while Shri Ram, Sita, and Lakshmana move deeper into the forests of Dandakaranya."
-    },
     {
       "episode_number": 43,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram, Mata Sita, and Lakshmana settle happily in their newly constructed leaf cottage at Panchavati, but sinister demonic forces begin lurking in the surrounding dark forests of Dandakaranya."
+    },
+    {
+      "episode_number": 47,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram, Sita, and Lakshmana live peacefully at Panchavati, protected by the divine Vaishnava bow, but dark demonic forces led by Shurpanakha begin watching their ashram."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -452,6 +452,15 @@
       "summary": "Shri Ram, Mata Sita, and Lakshmana settle happily in their newly constructed leaf cottage at Panchavati, but sinister demonic forces begin lurking in the surrounding dark forests of Dandakaranya.",
       "cliffhanger": "क्या श्री राम पंचवटी को इस आने वाले बड़े खतरे से बचा पाएंगे?",
       "video_id": "li3VqOBY51o"
+    },
+    {
+      "episode_number": 47,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "पंचवटी पर मंडराया भयानक खतरा! 😱 | Ep 47 #Shorts",
+      "summary": "Shri Ram, Sita, and Lakshmana live peacefully at Panchavati, protected by the divine Vaishnava bow, but dark demonic forces led by Shurpanakha begin watching their ashram.",
+      "cliffhanger": "क्या श्री राम पंचवटी को राक्षसों के इस बहुत बड़े संकट से बचा पाएंगे?",
+      "video_id": "mBvfEMsZXSA"
     }
   ]
 }
