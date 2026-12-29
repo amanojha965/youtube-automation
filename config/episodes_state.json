@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 50,
-  "total_episodes_published": 49,
-  "last_episode_summary": "Shri Ram single-handedly annihilates Khara, Dushana, and their army of 14,000 demons in Panchavati. A wounded Shurpanakha flees to Lanka, provoking Ravana to seek vengeance.",
-  "last_cliffhanger": "अपनी बहन का यह हाल देखकर क्या अब रावण खुद मैदान में उतरेगा?",
+  "next_episode_number": 51,
+  "total_episodes_published": 50,
+  "last_episode_summary": "After Khara and Dushana's defeat, a disfigured Shurpanakha flees to Lanka and incites Ravana's anger by describing Sita's beauty. Enraged, Ravana vows revenge against Shri Ram and sets off to consult Maricha.",
+  "last_cliffhanger": "क्या मारीच रावण का साथ देने के लिए तैयार होगा, या वह राम के तेज से डर जाएगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 45,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Shri Ram, Sita, and Lakshmana arrive at Panchavati on the banks of Godavari to build their forest hermitage."
-    },
     {
       "episode_number": 46,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram single-handedly annihilates Khara, Dushana, and their army of 14,000 demons in Panchavati. A wounded Shurpanakha flees to Lanka, provoking Ravana to seek vengeance."
+    },
+    {
+      "episode_number": 50,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "After Khara and Dushana's defeat, a disfigured Shurpanakha flees to Lanka and incites Ravana's anger by describing Sita's beauty. Enraged, Ravana vows revenge against Shri Ram and sets off to consult Maricha."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -479,6 +479,15 @@
       "summary": "Shri Ram single-handedly annihilates Khara, Dushana, and their army of 14,000 demons in Panchavati. A wounded Shurpanakha flees to Lanka, provoking Ravana to seek vengeance.",
       "cliffhanger": "अपनी बहन का यह हाल देखकर क्या अब रावण खुद मैदान में उतरेगा?",
       "video_id": "-d6WlFFVm_s"
+    },
+    {
+      "episode_number": 50,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "रावण का भयंकर षड्यंत्र! 😱 | Ep 50 #Shorts",
+      "summary": "After Khara and Dushana's defeat, a disfigured Shurpanakha flees to Lanka and incites Ravana's anger by describing Sita's beauty. Enraged, Ravana vows revenge against Shri Ram and sets off to consult Maricha.",
+      "cliffhanger": "क्या मारीच रावण का साथ देने के लिए तैयार होगा, या वह राम के तेज से डर जाएगा?",
+      "video_id": "JUW290FeZ58"
     }
   ]
 }
