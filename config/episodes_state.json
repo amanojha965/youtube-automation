@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 51,
-  "total_episodes_published": 50,
-  "last_episode_summary": "After Khara and Dushana's defeat, a disfigured Shurpanakha flees to Lanka and incites Ravana's anger by describing Sita's beauty. Enraged, Ravana vows revenge against Shri Ram and sets off to consult Maricha.",
-  "last_cliffhanger": "क्या मारीच रावण का साथ देने के लिए तैयार होगा, या वह राम के तेज से डर जाएगा?",
+  "next_episode_number": 52,
+  "total_episodes_published": 51,
+  "last_episode_summary": "Enraged by Shurpanakha's defeat, Ravana forces the demon Maricha to disguise himself as a golden deer to lure Ram away from the Panchavati hut.",
+  "last_cliffhanger": "क्या मारीच का यह सुनहरा हिरन राम और लक्ष्मण को धोखा दे पाएगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 46,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Shri Ram, Mata Sita, and Lakshmana settle happily in their newly constructed leaf cottage at Panchavati, but sinister demonic forces begin lurking in the surrounding dark forests of Dandakaranya."
-    },
     {
       "episode_number": 47,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "After Khara and Dushana's defeat, a disfigured Shurpanakha flees to Lanka and incites Ravana's anger by describing Sita's beauty. Enraged, Ravana vows revenge against Shri Ram and sets off to consult Maricha."
+    },
+    {
+      "episode_number": 51,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Enraged by Shurpanakha's defeat, Ravana forces the demon Maricha to disguise himself as a golden deer to lure Ram away from the Panchavati hut."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -488,6 +488,15 @@
       "summary": "After Khara and Dushana's defeat, a disfigured Shurpanakha flees to Lanka and incites Ravana's anger by describing Sita's beauty. Enraged, Ravana vows revenge against Shri Ram and sets off to consult Maricha.",
       "cliffhanger": "क्या मारीच रावण का साथ देने के लिए तैयार होगा, या वह राम के तेज से डर जाएगा?",
       "video_id": "JUW290FeZ58"
+    },
+    {
+      "episode_number": 51,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "रावण की सबसे बड़ी भूल! 😱 | Ep 51 #Shorts",
+      "summary": "Enraged by Shurpanakha's defeat, Ravana forces the demon Maricha to disguise himself as a golden deer to lure Ram away from the Panchavati hut.",
+      "cliffhanger": "क्या मारीच का यह सुनहरा हिरन राम और लक्ष्मण को धोखा दे पाएगा?",
+      "video_id": "QLlkfdEQOvM"
     }
   ]
 }
