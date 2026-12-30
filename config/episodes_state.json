@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 53,
-  "total_episodes_published": 52,
-  "last_episode_summary": "Maricha transforms into a golden deer to entice Mata Sita, prompting Shri Ram to hunt it down, leading into Maricha's deceptive final cry.",
-  "last_cliffhanger": "क्या मारीच की झूठी पुकार सुनकर लक्ष्मण माता सीता को अकेला छोड़कर जंगल की ओर चले जाएंगे?",
+  "next_episode_number": 54,
+  "total_episodes_published": 53,
+  "last_episode_summary": "Maricha's deceptive cry forces Lakshmana to leave Sita guarded by a mystical safety barrier, allowing Ravana to arrive disguised as a hermit.",
+  "last_cliffhanger": "क्या माता सीता लक्ष्मण रेखा पार करके रावण के जाल में फँस जाएँगी?",
   "story_memory_summary": [
-    {
-      "episode_number": 48,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Shurpanakha arrives at Panchavati, attempts to attack Mata Sita, and gets her nose cut off by Lakshmana. Khara and Dushana launch a ferocious attack with 14,000 rakshasas against Shri Ram."
-    },
     {
       "episode_number": 49,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Maricha transforms into a golden deer to entice Mata Sita, prompting Shri Ram to hunt it down, leading into Maricha's deceptive final cry."
+    },
+    {
+      "episode_number": 53,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Maricha's deceptive cry forces Lakshmana to leave Sita guarded by a mystical safety barrier, allowing Ravana to arrive disguised as a hermit."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -506,6 +506,15 @@
       "summary": "Maricha transforms into a golden deer to entice Mata Sita, prompting Shri Ram to hunt it down, leading into Maricha's deceptive final cry.",
       "cliffhanger": "क्या मारीच की झूठी पुकार सुनकर लक्ष्मण माता सीता को अकेला छोड़कर जंगल की ओर चले जाएंगे?",
       "video_id": "vd1L2m8lSy0"
+    },
+    {
+      "episode_number": 53,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "रावण की सबसे बड़ी चाल! 😱 | Ep 53 #Shorts",
+      "summary": "Maricha's deceptive cry forces Lakshmana to leave Sita guarded by a mystical safety barrier, allowing Ravana to arrive disguised as a hermit.",
+      "cliffhanger": "क्या माता सीता लक्ष्मण रेखा पार करके रावण के जाल में फँस जाएँगी?",
+      "video_id": "aFXFrPSyVLw"
     }
   ]
 }
