@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 52,
-  "total_episodes_published": 51,
-  "last_episode_summary": "Enraged by Shurpanakha's defeat, Ravana forces the demon Maricha to disguise himself as a golden deer to lure Ram away from the Panchavati hut.",
-  "last_cliffhanger": "क्या मारीच का यह सुनहरा हिरन राम और लक्ष्मण को धोखा दे पाएगा?",
+  "next_episode_number": 53,
+  "total_episodes_published": 52,
+  "last_episode_summary": "Maricha transforms into a golden deer to entice Mata Sita, prompting Shri Ram to hunt it down, leading into Maricha's deceptive final cry.",
+  "last_cliffhanger": "क्या मारीच की झूठी पुकार सुनकर लक्ष्मण माता सीता को अकेला छोड़कर जंगल की ओर चले जाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 47,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Shri Ram, Sita, and Lakshmana live peacefully at Panchavati, protected by the divine Vaishnava bow, but dark demonic forces led by Shurpanakha begin watching their ashram."
-    },
     {
       "episode_number": 48,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Enraged by Shurpanakha's defeat, Ravana forces the demon Maricha to disguise himself as a golden deer to lure Ram away from the Panchavati hut."
+    },
+    {
+      "episode_number": 52,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Maricha transforms into a golden deer to entice Mata Sita, prompting Shri Ram to hunt it down, leading into Maricha's deceptive final cry."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -497,6 +497,15 @@
       "summary": "Enraged by Shurpanakha's defeat, Ravana forces the demon Maricha to disguise himself as a golden deer to lure Ram away from the Panchavati hut.",
       "cliffhanger": "क्या मारीच का यह सुनहरा हिरन राम और लक्ष्मण को धोखा दे पाएगा?",
       "video_id": "QLlkfdEQOvM"
+    },
+    {
+      "episode_number": 52,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "सोने के हिरन का सबसे बड़ा धोखा! 😱 | Ep 52 #Shorts",
+      "summary": "Maricha transforms into a golden deer to entice Mata Sita, prompting Shri Ram to hunt it down, leading into Maricha's deceptive final cry.",
+      "cliffhanger": "क्या मारीच की झूठी पुकार सुनकर लक्ष्मण माता सीता को अकेला छोड़कर जंगल की ओर चले जाएंगे?",
+      "video_id": "vd1L2m8lSy0"
     }
   ]
 }
