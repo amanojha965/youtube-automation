@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 55,
-  "total_episodes_published": 54,
-  "last_episode_summary": "Ravana disguised as a hermit tricks Mata Sita into stepping across the protective Lakshman Rekha to offer alms, revealing his true giant form and carrying her away.",
-  "last_cliffhanger": "क्या कोई वीर माता सीता को रावण के उड़ते रथ से बचा पाएगा?",
+  "next_episode_number": 56,
+  "total_episodes_published": 55,
+  "last_episode_summary": "Ravana abducts Mata Sita in his flying chariot, but the elderly divine eagle Jatayu hears her cries and courageously attacks Ravana in the sky.",
+  "last_cliffhanger": "क्या पक्षीराज जटायु दुष्ट रावण के घातक प्रहार से बच पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 50,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "After Khara and Dushana's defeat, a disfigured Shurpanakha flees to Lanka and incites Ravana's anger by describing Sita's beauty. Enraged, Ravana vows revenge against Shri Ram and sets off to consult Maricha."
-    },
     {
       "episode_number": 51,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Ravana disguised as a hermit tricks Mata Sita into stepping across the protective Lakshman Rekha to offer alms, revealing his true giant form and carrying her away."
+    },
+    {
+      "episode_number": 55,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Ravana abducts Mata Sita in his flying chariot, but the elderly divine eagle Jatayu hears her cries and courageously attacks Ravana in the sky."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -524,6 +524,15 @@
       "summary": "Ravana disguised as a hermit tricks Mata Sita into stepping across the protective Lakshman Rekha to offer alms, revealing his true giant form and carrying her away.",
       "cliffhanger": "क्या कोई वीर माता सीता को रावण के उड़ते रथ से बचा पाएगा?",
       "video_id": "g1AFRXsMV-k"
+    },
+    {
+      "episode_number": 55,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "रावण से भिड़े जटायु! 😱 | Ep 55 #Shorts",
+      "summary": "Ravana abducts Mata Sita in his flying chariot, but the elderly divine eagle Jatayu hears her cries and courageously attacks Ravana in the sky.",
+      "cliffhanger": "क्या पक्षीराज जटायु दुष्ट रावण के घातक प्रहार से बच पाएंगे?",
+      "video_id": "_WFDEQcTjFI"
     }
   ]
 }
