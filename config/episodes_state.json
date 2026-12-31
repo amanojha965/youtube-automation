@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 56,
-  "total_episodes_published": 55,
-  "last_episode_summary": "Ravana abducts Mata Sita in his flying chariot, but the elderly divine eagle Jatayu hears her cries and courageously attacks Ravana in the sky.",
-  "last_cliffhanger": "क्या पक्षीराज जटायु दुष्ट रावण के घातक प्रहार से बच पाएंगे?",
+  "next_episode_number": 57,
+  "total_episodes_published": 56,
+  "last_episode_summary": "P पक्षीराज जटायु आसमान में रावण के रथ पर हमला करके माता सीता को बचाने की कोशिश करते हैं, लेकिन रावण तलवार से जटायु के पंख काट देता है और जटायु धरती पर गिर पड़ते हैं।",
+  "last_cliffhanger": "क्या श्री राम समय पर पहुंचकर अपनी सीता को बचा पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 51,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Enraged by Shurpanakha's defeat, Ravana forces the demon Maricha to disguise himself as a golden deer to lure Ram away from the Panchavati hut."
-    },
     {
       "episode_number": 52,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Ravana abducts Mata Sita in his flying chariot, but the elderly divine eagle Jatayu hears her cries and courageously attacks Ravana in the sky."
+    },
+    {
+      "episode_number": 56,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "P पक्षीराज जटायु आसमान में रावण के रथ पर हमला करके माता सीता को बचाने की कोशिश करते हैं, लेकिन रावण तलवार से जटायु के पंख काट देता है और जटायु धरती पर गिर पड़ते हैं।"
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -533,6 +533,15 @@
       "summary": "Ravana abducts Mata Sita in his flying chariot, but the elderly divine eagle Jatayu hears her cries and courageously attacks Ravana in the sky.",
       "cliffhanger": "क्या पक्षीराज जटायु दुष्ट रावण के घातक प्रहार से बच पाएंगे?",
       "video_id": "_WFDEQcTjFI"
+    },
+    {
+      "episode_number": 56,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "जटायु और रावण का भयानक युद्ध! 😱 | Ep 56 #Shorts",
+      "summary": "P पक्षीराज जटायु आसमान में रावण के रथ पर हमला करके माता सीता को बचाने की कोशिश करते हैं, लेकिन रावण तलवार से जटायु के पंख काट देता है और जटायु धरती पर गिर पड़ते हैं।",
+      "cliffhanger": "क्या श्री राम समय पर पहुंचकर अपनी सीता को बचा पाएंगे?",
+      "video_id": "Szv8KB7mrRE"
     }
   ]
 }
