@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 54,
-  "total_episodes_published": 53,
-  "last_episode_summary": "Maricha's deceptive cry forces Lakshmana to leave Sita guarded by a mystical safety barrier, allowing Ravana to arrive disguised as a hermit.",
-  "last_cliffhanger": "क्या माता सीता लक्ष्मण रेखा पार करके रावण के जाल में फँस जाएँगी?",
+  "next_episode_number": 55,
+  "total_episodes_published": 54,
+  "last_episode_summary": "Ravana disguised as a hermit tricks Mata Sita into stepping across the protective Lakshman Rekha to offer alms, revealing his true giant form and carrying her away.",
+  "last_cliffhanger": "क्या कोई वीर माता सीता को रावण के उड़ते रथ से बचा पाएगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 49,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Shri Ram single-handedly annihilates Khara, Dushana, and their army of 14,000 demons in Panchavati. A wounded Shurpanakha flees to Lanka, provoking Ravana to seek vengeance."
-    },
     {
       "episode_number": 50,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Maricha's deceptive cry forces Lakshmana to leave Sita guarded by a mystical safety barrier, allowing Ravana to arrive disguised as a hermit."
+    },
+    {
+      "episode_number": 54,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Ravana disguised as a hermit tricks Mata Sita into stepping across the protective Lakshman Rekha to offer alms, revealing his true giant form and carrying her away."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -515,6 +515,15 @@
       "summary": "Maricha's deceptive cry forces Lakshmana to leave Sita guarded by a mystical safety barrier, allowing Ravana to arrive disguised as a hermit.",
       "cliffhanger": "क्या माता सीता लक्ष्मण रेखा पार करके रावण के जाल में फँस जाएँगी?",
       "video_id": "aFXFrPSyVLw"
+    },
+    {
+      "episode_number": 54,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "माता सीता की सबसे बड़ी परीक्षा! 😱 | Ep 54 #Shorts",
+      "summary": "Ravana disguised as a hermit tricks Mata Sita into stepping across the protective Lakshman Rekha to offer alms, revealing his true giant form and carrying her away.",
+      "cliffhanger": "क्या कोई वीर माता सीता को रावण के उड़ते रथ से बचा पाएगा?",
+      "video_id": "g1AFRXsMV-k"
     }
   ]
 }
