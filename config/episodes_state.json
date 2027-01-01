@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 58,
-  "total_episodes_published": 57,
-  "last_episode_summary": "Ravana cuts Jatayu's wings and escapes with Mata Sita, but Sita drops her ornaments as clues. Shri Ram and Lakshmana return to a deserted hermitage and find dying Jatayu, who names Ravana before passing.",
-  "last_cliffhanger": "क्या श्री राम जटायु की बात सुनकर रावण का विनाश कर पाएंगे?",
+  "next_episode_number": 59,
+  "total_episodes_published": 58,
+  "last_episode_summary": "Brave bird Jatayu sacrifices his life after fighting Ravana in the sky to save Mata Sita, leaving behind a crucial clue for Shri Ram.",
+  "last_cliffhanger": "अब क्या श्री राम और लक्ष्मण पा सकेंगे माता सीता का सुराग?",
   "story_memory_summary": [
-    {
-      "episode_number": 53,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Maricha's deceptive cry forces Lakshmana to leave Sita guarded by a mystical safety barrier, allowing Ravana to arrive disguised as a hermit."
-    },
     {
       "episode_number": 54,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Ravana cuts Jatayu's wings and escapes with Mata Sita, but Sita drops her ornaments as clues. Shri Ram and Lakshmana return to a deserted hermitage and find dying Jatayu, who names Ravana before passing."
+    },
+    {
+      "episode_number": 58,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Brave bird Jatayu sacrifices his life after fighting Ravana in the sky to save Mata Sita, leaving behind a crucial clue for Shri Ram."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -551,6 +551,15 @@
       "summary": "Ravana cuts Jatayu's wings and escapes with Mata Sita, but Sita drops her ornaments as clues. Shri Ram and Lakshmana return to a deserted hermitage and find dying Jatayu, who names Ravana before passing.",
       "cliffhanger": "क्या श्री राम जटायु की बात सुनकर रावण का विनाश कर पाएंगे?",
       "video_id": "JrOFsKlQvOI"
+    },
+    {
+      "episode_number": 58,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "जटायु का बलिदान और रावण की चाल! 😱 | Ep 58 #Shorts",
+      "summary": "Brave bird Jatayu sacrifices his life after fighting Ravana in the sky to save Mata Sita, leaving behind a crucial clue for Shri Ram.",
+      "cliffhanger": "अब क्या श्री राम और लक्ष्मण पा सकेंगे माता सीता का सुराग?",
+      "video_id": "ETWtsDMGzoY"
     }
   ]
 }
