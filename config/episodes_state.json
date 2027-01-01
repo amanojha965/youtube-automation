@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 57,
-  "total_episodes_published": 56,
-  "last_episode_summary": "P पक्षीराज जटायु आसमान में रावण के रथ पर हमला करके माता सीता को बचाने की कोशिश करते हैं, लेकिन रावण तलवार से जटायु के पंख काट देता है और जटायु धरती पर गिर पड़ते हैं।",
-  "last_cliffhanger": "क्या श्री राम समय पर पहुंचकर अपनी सीता को बचा पाएंगे?",
+  "next_episode_number": 58,
+  "total_episodes_published": 57,
+  "last_episode_summary": "Ravana cuts Jatayu's wings and escapes with Mata Sita, but Sita drops her ornaments as clues. Shri Ram and Lakshmana return to a deserted hermitage and find dying Jatayu, who names Ravana before passing.",
+  "last_cliffhanger": "क्या श्री राम जटायु की बात सुनकर रावण का विनाश कर पाएंगे?",
   "story_memory_summary": [
-    {
-      "episode_number": 52,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Maricha transforms into a golden deer to entice Mata Sita, prompting Shri Ram to hunt it down, leading into Maricha's deceptive final cry."
-    },
     {
       "episode_number": 53,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "P पक्षीराज जटायु आसमान में रावण के रथ पर हमला करके माता सीता को बचाने की कोशिश करते हैं, लेकिन रावण तलवार से जटायु के पंख काट देता है और जटायु धरती पर गिर पड़ते हैं।"
+    },
+    {
+      "episode_number": 57,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Ravana cuts Jatayu's wings and escapes with Mata Sita, but Sita drops her ornaments as clues. Shri Ram and Lakshmana return to a deserted hermitage and find dying Jatayu, who names Ravana before passing."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -542,6 +542,15 @@
       "summary": "P पक्षीराज जटायु आसमान में रावण के रथ पर हमला करके माता सीता को बचाने की कोशिश करते हैं, लेकिन रावण तलवार से जटायु के पंख काट देता है और जटायु धरती पर गिर पड़ते हैं।",
       "cliffhanger": "क्या श्री राम समय पर पहुंचकर अपनी सीता को बचा पाएंगे?",
       "video_id": "Szv8KB7mrRE"
+    },
+    {
+      "episode_number": 57,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "रावण की सबसे बड़ी भूल! 😱 | Ep 57 #Shorts",
+      "summary": "Ravana cuts Jatayu's wings and escapes with Mata Sita, but Sita drops her ornaments as clues. Shri Ram and Lakshmana return to a deserted hermitage and find dying Jatayu, who names Ravana before passing.",
+      "cliffhanger": "क्या श्री राम जटायु की बात सुनकर रावण का विनाश कर पाएंगे?",
+      "video_id": "JrOFsKlQvOI"
     }
   ]
 }
