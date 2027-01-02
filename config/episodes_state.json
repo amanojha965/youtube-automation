@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 61,
-  "total_episodes_published": 60,
-  "last_episode_summary": "Shri Ram and Lakshmana sever the arms of the giant demon Kabandha, liberating his soul. Kabandha directs them to seek Sugriva's help via Shabari's ashram.",
-  "last_cliffhanger": "अब श्री राम माता शबरी के आश्रम की तरफ बढ़ रहे हैं, आगे क्या होगा?",
+  "next_episode_number": 62,
+  "total_episodes_published": 61,
+  "last_episode_summary": "Shri Ram and Lakshmana visit devoted Shabari, who joyfully offers them tasted sweet berries.",
+  "last_cliffhanger": "शबरी के मार्गदर्शन से अब श्री राम किष्किंधा की ओर बढ़ रहे हैं, आगे क्या होगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 56,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "P पक्षीराज जटायु आसमान में रावण के रथ पर हमला करके माता सीता को बचाने की कोशिश करते हैं, लेकिन रावण तलवार से जटायु के पंख काट देता है और जटायु धरती पर गिर पड़ते हैं।"
-    },
     {
       "episode_number": 57,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram and Lakshmana sever the arms of the giant demon Kabandha, liberating his soul. Kabandha directs them to seek Sugriva's help via Shabari's ashram."
+    },
+    {
+      "episode_number": 61,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram and Lakshmana visit devoted Shabari, who joyfully offers them tasted sweet berries."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -578,6 +578,15 @@
       "summary": "Shri Ram and Lakshmana sever the arms of the giant demon Kabandha, liberating his soul. Kabandha directs them to seek Sugriva's help via Shabari's ashram.",
       "cliffhanger": "अब श्री राम माता शबरी के आश्रम की तरफ बढ़ रहे हैं, आगे क्या होगा?",
       "video_id": "VkWKTYQe96g"
+    },
+    {
+      "episode_number": 61,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "माता शबरी के जूठे बेर! 🥹 | Ep 61 #Shorts",
+      "summary": "Shri Ram and Lakshmana visit devoted Shabari, who joyfully offers them tasted sweet berries.",
+      "cliffhanger": "शबरी के मार्गदर्शन से अब श्री राम किष्किंधा की ओर बढ़ रहे हैं, आगे क्या होगा?",
+      "video_id": "Xsakw-fgFtI"
     }
   ]
 }
