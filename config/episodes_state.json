@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 62,
-  "total_episodes_published": 61,
-  "last_episode_summary": "Shri Ram and Lakshmana visit devoted Shabari, who joyfully offers them tasted sweet berries.",
-  "last_cliffhanger": "शबरी के मार्गदर्शन से अब श्री राम किष्किंधा की ओर बढ़ रहे हैं, आगे क्या होगा?",
+  "next_episode_number": 63,
+  "total_episodes_published": 62,
+  "last_episode_summary": "Shri Ram and Lakshmana receive Shabari's pure devotion and proceed towards Kishkindha to find Sugriva.",
+  "last_cliffhanger": "अब किष्किंधा के द्वार पर सुग्रीव से मिलने जा रहे हैं श्री राम, क्या होगी अगली मुलाकात?",
   "story_memory_summary": [
-    {
-      "episode_number": 57,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Ravana cuts Jatayu's wings and escapes with Mata Sita, but Sita drops her ornaments as clues. Shri Ram and Lakshmana return to a deserted hermitage and find dying Jatayu, who names Ravana before passing."
-    },
     {
       "episode_number": 58,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Shri Ram and Lakshmana visit devoted Shabari, who joyfully offers them tasted sweet berries."
+    },
+    {
+      "episode_number": 62,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram and Lakshmana receive Shabari's pure devotion and proceed towards Kishkindha to find Sugriva."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -587,6 +587,15 @@
       "summary": "Shri Ram and Lakshmana visit devoted Shabari, who joyfully offers them tasted sweet berries.",
       "cliffhanger": "शबरी के मार्गदर्शन से अब श्री राम किष्किंधा की ओर बढ़ रहे हैं, आगे क्या होगा?",
       "video_id": "Xsakw-fgFtI"
+    },
+    {
+      "episode_number": 62,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "शबरी के जूठे बेर और राम! 😱 | Ep 62 #Shorts",
+      "summary": "Shri Ram and Lakshmana receive Shabari's pure devotion and proceed towards Kishkindha to find Sugriva.",
+      "cliffhanger": "अब किष्किंधा के द्वार पर सुग्रीव से मिलने जा रहे हैं श्री राम, क्या होगी अगली मुलाकात?",
+      "video_id": "f54vZRKsokw"
     }
   ]
 }
