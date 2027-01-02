@@ -1,17 +1,11 @@
 {
   "current_series": "Ramayana",
   "current_arc": "Aranya Kanda",
-  "next_episode_number": 60,
-  "total_episodes_published": 59,
-  "last_episode_summary": "Jatayu reveals Ravana's identity and direction to Shri Ram before passing away. Shri Ram performs Jatayu's last rites and enters deeper into the forest, encountering the giant demon Kabandha.",
-  "last_cliffhanger": "क्या श्री राम इस भयानक राक्षस का अंत करके सीता तक पहुंच पाएंगे?",
+  "next_episode_number": 61,
+  "total_episodes_published": 60,
+  "last_episode_summary": "Shri Ram and Lakshmana sever the arms of the giant demon Kabandha, liberating his soul. Kabandha directs them to seek Sugriva's help via Shabari's ashram.",
+  "last_cliffhanger": "अब श्री राम माता शबरी के आश्रम की तरफ बढ़ रहे हैं, आगे क्या होगा?",
   "story_memory_summary": [
-    {
-      "episode_number": 55,
-      "series": "Ramayana",
-      "arc": "Aranya Kanda",
-      "summary": "Ravana abducts Mata Sita in his flying chariot, but the elderly divine eagle Jatayu hears her cries and courageously attacks Ravana in the sky."
-    },
     {
       "episode_number": 56,
       "series": "Ramayana",
@@ -35,6 +29,12 @@
       "series": "Ramayana",
       "arc": "Aranya Kanda",
       "summary": "Jatayu reveals Ravana's identity and direction to Shri Ram before passing away. Shri Ram performs Jatayu's last rites and enters deeper into the forest, encountering the giant demon Kabandha."
+    },
+    {
+      "episode_number": 60,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "summary": "Shri Ram and Lakshmana sever the arms of the giant demon Kabandha, liberating his soul. Kabandha directs them to seek Sugriva's help via Shabari's ashram."
     }
   ],
   "story_bible_notes": "Follow the 365-episode multi-saga roadmap chronologically in 55-60s original scripts rooted strictly in public-domain ancient Sanskrit epics.",
@@ -569,6 +569,15 @@
       "summary": "Jatayu reveals Ravana's identity and direction to Shri Ram before passing away. Shri Ram performs Jatayu's last rites and enters deeper into the forest, encountering the giant demon Kabandha.",
       "cliffhanger": "क्या श्री राम इस भयानक राक्षस का अंत करके सीता तक पहुंच पाएंगे?",
       "video_id": "hgVmWgtUJZ4"
+    },
+    {
+      "episode_number": 60,
+      "series": "Ramayana",
+      "arc": "Aranya Kanda",
+      "title": "राक्षस कबंध का अंत! 😱 | Ep 60 #Shorts",
+      "summary": "Shri Ram and Lakshmana sever the arms of the giant demon Kabandha, liberating his soul. Kabandha directs them to seek Sugriva's help via Shabari's ashram.",
+      "cliffhanger": "अब श्री राम माता शबरी के आश्रम की तरफ बढ़ रहे हैं, आगे क्या होगा?",
+      "video_id": "VkWKTYQe96g"
     }
   ]
 }
